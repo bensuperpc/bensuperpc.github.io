@@ -8,6 +8,7 @@ title = "Bensuperpc"
 description = "Bensuperpc website, talk about software and hardware stuff." #for SEO aim for 140-180 Characters
 theme = "abridge"
 
+author = "Bensuperpc" # Used by the Atom feeds
 default_language = "en"
 compile_sass = true
 minify_html = false
@@ -43,12 +44,13 @@ external_links_no_referrer = false # rel="noreferrer"
 smart_punctuation = false          # `...` to `…`, `"quote"` to `“curly”` etc
 
 [markdown.highlighting]
-theme = "synthwave-84"
+theme = "plastic" # colors are defined by abridge.scss ($color-syntax), so they follow light/dark mode
+style = "class"
 
 # Any Extra language you do not use, delete or comment out the extra language sections:
 [languages.fr]
 title = "Bensuperpc"
-description = "Le site de Bensuperpc, logiciels et de matériel informatique."
+description = "Le site de Bensuperpc, logiciels et matériel informatique."
 generate_feeds = true
 build_search_index = true
 search.include_title = true # include title of page/section in index
@@ -156,13 +158,13 @@ copyright_override = '$CURRENT_YEAR $SITE_TITLE • <a rel="noopener" target="_b
 ###############################################################################
 
 title_separator = "|"  # Separator between title and title_addition, set as |, -, _, etc
-title_addition = "Bensuperpc s website, talk about software and hardware stuff." # a default value for title addition (for SEO aim for 50-70 characters including the title and separator 'Abridge | title_addition')
+title_addition = "Bensuperpc's website, talk about software and hardware stuff." # a default value for title addition (for SEO aim for 50-70 characters including the title and separator 'Abridge | title_addition')
 author = "Bensuperpc" # Put Your Name here
-keywords = "Abridge, Abridge.css, Zola, Theme, Zola Theme, getzola, Semantic Html, Fast, lightweight" # used for the primary site index
+#keywords = "Abridge, Abridge.css, Zola, Theme, Zola Theme, getzola, Semantic Html, Fast, lightweight" # used for the primary site index
 banner = "images/apple-touch-icon.png" # Used as default image for OpenGraph/Twitter if page specific image is undefined.
 twitter_meta = "bensuperpc" # for SEO: twitter:site and twitter:creator
-google = "Your Google Site verification code."
-bing = "Your Bing Site verification code."
+#google = "Your Google Site verification code."
+#bing = "Your Bing Site verification code."
 seo = true  # enable or disable seo-related meta tags: opengraph, facebook, twitter
 #dev = false # development mode, if true then robots.txt should prevent search indexing.
 
@@ -180,9 +182,9 @@ seo = true  # enable or disable seo-related meta tags: opengraph, facebook, twit
 feed = true # this adds the RSS feed icon in the footer.
 mail = "bensuperpc@gmail.com"
 mastodon = "https://mastodon.social/@bensuperpc"
-element = "matrix.example.com"
+#element = "matrix.example.com"
 buymeacoffee = "bensuperpc"
-kofi = "discord"
+#kofi = "your-kofi-name"
 discord = "https://discord.com/invite/etzX79VS" # https://discord.com/invite/my-server  *or*  https://discord.com/servers/my-server-id
 twitter = "bensuperpc"
 #facebook = "bensuperpc"
@@ -199,7 +201,7 @@ docker = "bensuperpc"
 #pixelfed = "https://pixelfed.example.com/" # Heaviest icon, off by default
 #pinterest = "your-user-name"
 twitch = "bensuperpc"
-youtube = "channel/bensuperpc"
+youtube = "@bensuperpc"
 #peertube = "https://peertube.example.com/@username"
 #researchgate = "your-profile-id"
 telegram = "bensuperpc"
@@ -235,7 +237,7 @@ js_switcher_default = "dark" # default nojs switcher mode: dark, light (make sur
 search_library = "elasticlunr"
 stylesheets = ["abridge.css"]
 
-webmanifest = "manifest.min.json" # Required for PWAs
+#webmanifest = "manifest.min.json" # Required for PWAs
 
 
 ###############################################################################
@@ -248,7 +250,7 @@ webmanifest = "manifest.min.json" # Required for PWAs
 ###  The options below other than pwa=true, only come into play when the npm/node script is ran.
 ###############################################################################
 
-pwa = true # true to load the service worker
+pwa = false # true needs the theme's npm script, otherwise sw.min.js caches the theme demo's files and fails to install
 pwa_VER = '3.12.1' # Service Worker cache version. (increment if you need to force a new cache)
 
 ### 3600=1hour, 28800=8hours, 86400=1day, 604800=1week, 1209600=2weeks
@@ -290,11 +292,16 @@ favicon16 = "images/favicon-16x16.png" # favicon-16x16.png
 ###############################################################################
 ### Commenting System for visitors to leave comments on pages.
 ###   hyvor talk
+###   remark42
 ###############################################################################
+
+#comment_system = "hyvor" # valid values are: "hyvor", "remark42"
 
 #comments.hyvor = "9366" # hyvor website id, comment out to disable.
 #comments.hyvorcolor = "os" # set the color property for hyvor
 
+#comments.remark42 = "https://comments.example.com" # remark42 server url, comment out to disable.
+#comments.remark42_site_id = "remark" # remark42 site id
 
 ###############################################################################
 ### Icons

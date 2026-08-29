@@ -73,9 +73,9 @@ Dans cette section, nous allons examiner les principaux composants des PC SFF.
 
 ### CPU (Central Processing Unit)
 
-Je recommande d'utiliser des **CPU sur socket**, car ils permettent de futures mises à niveau vers des modèles plus puissants (dans la même plage de TDP), par exemple, sur un ThinkCentre Tiny M720q, vous pouvez passer d'un **Intel Celeron G4900T** à un **Intel i9-9900T** sans aucun problème (il faut parfois seulement mettre à jour l'Intel ME et le BIOS).
+Je recommande d'utiliser des **CPU sur socket**, car ils permettent de futures mises à niveau vers des modèles plus puissants (dans la même plage de TDP), ex sur un ThinkCentre Tiny M720q, vous pouvez passer d'un **Intel Celeron G4900T** à un **Intel i9-9900T** sans aucun problème (il faut parfois seulement mettre à jour l'Intel ME et le BIOS).
 
-La plupart des PC SFF sont livrés avec des **CPU de 35 W ou 65 W**, **Je recommande fortement d'éviter les CPU dont le TDP est supérieur à ce que le système prend en charge**, car cela peut provoquer une surchauffe et potentiellement endommager la carte mère ou le PSU.
+La plupart des PC SFF sont livrés avec des **CPU de 35 W ou 65 W**, **Je recommande fortement d'éviter les CPU dont le TDP est supérieur à ce que le système prend en charge**, car cela peut provoquer des surchauffes et potentiellement endommager la carte mère ou le PSU.
 
 De nombreux logiciels modernes utilisent les instructions **AVX2**, qui peuvent améliorer considérablement les performances dans des tâches comme l'encodage/décodage vidéo, la compression, le chiffrement, etc, tous les CPU depuis **Intel Haswell** (2013) et **AMD Zen** (2017) prennent en charge AVX2, à l'exception de certains modèles d'entrée de gamme comme les **Intel Celeron/Pentium/Atom** et les **AMD Athlon**.
 
@@ -139,7 +139,7 @@ Voici quelques recommandations générales (en 2026) :
 
 - **4GB** : serveur Linux minimaliste, applications légères (hébergement de petit site web, routeur, NAS)
 - **8GB** : applications légères à moyennes (navigation web, bureautique, petits serveurs)
-- **16GB** : recommandé pour la plupart des usages (serveur de jeu basique, serveur de build CI, développement léger)
+- **16GB** : recommandé pour la plupart des usages (serveur de jeu léger, serveur de build CI, développement léger)
 - **32GB+** : optimal pour le multitâche (jeux AAA, montage vidéo/photo, rendu)
 - **64GB+** : multitâche intensif (virtualisation, machine learning, calcul scientifique, CAO)
 
@@ -153,7 +153,7 @@ Les PC SFF disposent de **quatre principales options de stockage** (selon le mod
 - **HDD 2.5" SATA** : très lent et généralement déconseillé, mais peut être remplacé par un SSD.
 - **eMMC embarquée** : stockage soudé sur la carte mère, **à éviter** : lent, limité et **non remplaçable**.
 
-Je recommande d'utiliser des **SSD M.2 NVMe**, faites attention à la taille (2242, 2260, 2280), au type de connecteur (B, M, B+M) et au fait que le SSD soit simple ou double-face.
+Je recommande d'utiliser des **SSD M.2 NVMe**, faites attention à la taille (2242, 2260, 2280), au type de connecteur (B, M, B+M) et au fait que le SSD soit simple ou double-face (puces des deux côtés).
 
 Vous pouvez utiliser des SSD **PCIe 4.0 x4** sur des slots **PCIe 3.0 x2** ou **x4** et inversement, **le SSD s'ajustera automatiquement à la vitesse maximale supportée par les deux éléments.**
 
@@ -180,7 +180,7 @@ Voici quelques repères généraux :
 - **90W** : CPU 65W ou CPU 35W + lecteur DVD/extension
 - **135W** : CPU 65W + GPU 45W ou CPU 100W
 
-Vous pouvez obtenir de **petits gains de performance** en utilisant un PSU surdimensionné, surtout depuis les CPU Intel **Comet Lake** et plus récents.
+Vous pouvez obtenir de **petits gains de performance** en utilisant un PSU surdimensionné, surtout depuis les CPU Intel **i5/i7 Comet Lake** et plus récents.
 
 ### Carte mère
 
@@ -188,14 +188,14 @@ Comme pour le PSU, la plupart des PC SFF ont une **carte mère propriétaire**, 
 
 ### Système d'exploitation
 
-Tous les PC SFF basés sur x86 sont compatibles avec la plupart des systèmes d'exploitation (Linux, Windows, FreeBSD, même macOS x86, etc.), je recommande fortement d'utiliser **Linux** ou **FreeBSD** en raison de leur faible consommation de ressources, de leurs meilleures performances, de leur sécurité et de leur compatibilité avec le matériel plus ancien.
+Tous les PC SFF basés sur x86 sont compatibles avec la plupart des systèmes d'exploitation (Linux, Windows, FreeBSD, même macOS x86, etc.), je recommande fortement d'utiliser **Linux** ou **FreeBSD** en raison de leur faible consommation de ressources, de leur sécurité et de leur compatibilité avec le matériel plus ancien.
 
 Voici quelques distributions Linux que je recommande pour les PC SFF:
 
 Distributions Linux standard :
 
 - **Debian** : stable, bien supportée, vaste dépôt logiciel, cycle de mise à jour d'environ 2 ans.
-- **Ubuntu** : conviviale, grande communauté, basée sur Debian avec le bureau GNOME.
+- **Ubuntu** : grande communauté, basée sur Debian avec le bureau GNOME.
 - **Arch Linux** : rolling release et logiciels de pointe, très personnalisable mais courbe d'apprentissage élevée.
 - **NixOS** : configuration entièrement déclarative et reproductible, système de gestion de paquets unique, apprentissage difficile mais très puissant.
 
@@ -204,6 +204,7 @@ Distributions Linux légères :
 - **Lubuntu** : Ubuntu avec l'interface LXQt.
 - **Xubuntu** : Ubuntu avec l'interface XFCE.
 - **SliTaz** : extrêmement léger, peut tourner sur du matériel très ancien mais avec des noyaux et logiciels anciens.
+- **Tiny Core Linux** : extrêmement léger, mais nécessite des connaissances pour l'installation et la configuration.
 
 Distributions Linux orientées multimédia :
 
@@ -257,7 +258,7 @@ Simulateur de BIOS/UEFI Lenovo : [Simulateur](https://download.lenovo.com/bsco/i
 
 #### Ports
 
-{{ img(src="/images/articles/SSF-PC/lenovo-thinkcentre-m710q-front.webp" class="" alt="Face avant du M710q" caption="Face avant du M710q" link="") }}
+{{<img src="/images/articles/SSF-PC/lenovo-thinkcentre-m710q-front.webp" class="" alt="Face avant du M710q" caption="Face avant du M710q" link="" page={page} config={config} />}}
 
 Sur la face avant :
 
@@ -265,7 +266,7 @@ Sur la face avant :
 - 1x prise casque audio
 - 1x prise micro audio
 
-{{ img(src="/images/articles/SSF-PC/lenovo-thinkcentre-m710q-back.webp" class="" alt="Face arrière du M710q" caption="Face arrière du M710q" link="") }}
+{{<img src="/images/articles/SSF-PC/lenovo-thinkcentre-m710q-back.webp" class="" alt="Face arrière du M710q" caption="Face arrière du M710q" link="" page={page} config={config} />}}
 
 Sur la face arrière :
 
@@ -276,19 +277,19 @@ Sur la face arrière :
 - 1x connecteur d'alimentation propriétaire Lenovo
 - 2x port propriétaire pour accessoires (VGA, HDMI, DP, USB-C, etc.)
 
-Le M710q/M910q ne prend pas en charge le HDR via HDMI (1.4) ou DisplayPort (1.2a), mais la profondeur de couleur 10 bits est supportée.
+Le M710q/M910q ne prend pas en charge le HDR via HDMI (1.4) ou DisplayPort (1.2a), mais supporte les couleurs 10 bits.
 
 #### CPU
 
-Le M710q/M910q prend en charge tous les CPU Intel 35 W de **6e** et **7e** génération (modèles avec le suffixe **T**), je recommande la 7e génération pour le support de l'encodage/décodage matériel HEVC 10 bits.
+Le M710q/M910q prend en charge tous les CPU Intel 35 W de **6xxx** et **7xxx** génération (modèles avec le suffixe **T**), je recommande les processeurs **7xxx** pour le support de l'encodage/décodage matériel HEVC 10 bits.
 
 #### RAM
 
-Le M710q/M910q dispose de **deux slots SODIMM DDR4** avec une capacité maximale de **32GB** (2x16GB), la fréquence maximale est de **2133MHz**, ou **2400MHz** sur la **7e** génération.
+Le M710q/M910q dispose de **deux slots SODIMM DDR4** avec une capacité maximale de **32GB** (2x16GB), la fréquence maximale est de **2133MHz**, ou **2400MHz** sur les CPU **7xxx**.
 
 #### BIOS
 
-Vous **devriez** mettre à jour votre BIOS pour améliorer la compatibilité avec le matériel récent, les anciennes versions du BIOS posent problème avec certains SSD NVMe : [reddit](https://www.reddit.com/r/Lenovo/comments/1jzxnp4/m710q_tiny_what_nvme_ssd_works/?show=original)
+Vous **devriez** mettre à jour votre BIOS pour améliorer la compatibilité avec le matériel récent, les anciennes versions du BIOS posent parfois problème avec certains SSD NVMe : [reddit](https://www.reddit.com/r/Lenovo/comments/1jzxnp4/m710q_tiny_what_nvme_ssd_works/?show=original)
 
 #### Dépannage
 
@@ -296,7 +297,7 @@ Vous **devriez** mettre à jour votre BIOS pour améliorer la compatibilité ave
 
 #### Ports
 
-{{ img(src="/images/articles/SSF-PC/lenovo-thinkcentre-m720q-front.webp" class="" alt="Face avant du M720q" caption="Face avant du M720q" link="") }}
+{{<img src="/images/articles/SSF-PC/lenovo-thinkcentre-m720q-front.webp" class="" alt="Face avant du M720q" caption="Face avant du M720q" link="" page={page} config={config} />}}
 
 Sur la face avant :
 
@@ -306,7 +307,7 @@ Sur la face avant :
 - 1x USB-C 3.1 Gen 1
 - 1x USB 3.1 Gen 1
 
-{{ img(src="/images/articles/SSF-PC/lenovo-thinkcentre-m720q-back.webp" class="" alt="Face arrière du M720q" caption="Face arrière du M720q" link="") }}
+{{<img src="/images/articles/SSF-PC/lenovo-thinkcentre-m720q-back.webp" class="" alt="Face arrière du M720q" caption="Face arrière du M720q" link="" page={page} config={config} />}}
 
 Sur la face arrière :
 
@@ -318,11 +319,11 @@ Sur la face arrière :
 - 1x Ethernet RJ45
 - 2x port pour accessoires propriétaires (VGA, HDMI, DP, USB-C, etc.)
 
-Le M720q/M920q ne prend pas en charge le HDR via HDMI (1.4) ou DisplayPort (1.2a), mais la profondeur de couleur 10 bits est supportée.
+Le M720q/M920q ne prend pas en charge le HDR via HDMI (1.4) ou DisplayPort (1.2a), mais supporte les couleurs 10 bits.
 
 #### CPU
 
-Le M720q/M920q prend en charge tous les CPU Intel 35 W de **8e** et **9e** génération (modèles avec le suffixe **T**), l'**i7-9900T** est le CPU le plus puissant disponible pour ce modèle, mais il est très cher et difficile à trouver, les i3-8100T, i3-9100T, i5-8500T, i5-8600T, i5-9500T, i5-9600T, i7-8700T et i7-9700T sont bien plus courants, abordables et offrent malgré tout de bonnes performances.
+Le M720q/M920q prend en charge tous les CPU Intel 35 W des **8xxx** et **9xxx** génération (modèles avec le suffixe **T**), l'**i7-9900T** est le CPU le plus puissant disponible pour ce modèle, mais il est très cher et difficile à trouver, les i3-8100T, i3-9100T, i5-8500T, i5-8600T, i5-9500T, i5-9600T, i7-8700T et i7-9700T sont bien plus courants, abordables et offrent de bonnes performances.
 
 Évitez les Celeron et Pentium, ils sont assez lents (dépourvus d'AVX2, FMA3, etc.), **N'utilisez pas de CPU dont le TDP dépasse 35 W (65 W sur le M920x)**, cela peut provoquer une surchauffe et potentiellement endommager votre carte mère (comme les VRM) ou le PSU.
 
@@ -341,7 +342,7 @@ Il manque le NVMe sur le **second slot M.2** des M720q/M920q ; vous pouvez soude
 
 #### GPU
 
-Tous les CPU compatibles disposent d'un GPU intégré, si cela ne suffit pas, vous pouvez ajouter un GPU **low-profile** via une **carte riser PCIe propriétaire** ; vous êtes limité au PCIe 3.0 x8 et à un TDP de 45 W (il faut aussi un PSU de 135 W).
+Tous les CPU compatibles disposent d'un GPU intégré, vous pouvez ajouter un GPU **low-profile** via une **carte riser PCIe propriétaire** ; vous êtes limité au PCIe 3.0 x8 et à un TDP de 45 W (il faut aussi un PSU de 135 W).
 
 #### PSU
 

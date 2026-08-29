@@ -83,7 +83,7 @@ Here is the project structure:
 4 directories, 10 files
 ```
 
-You can download the sample project: {{ static_link(label="tuto_coverage.7z", file="/tutorial/sources/tuto_coverage.7z") }}
+You can download the sample project: {{<static_link label="tuto_coverage.7z" file="/tutorial/sources/tuto_coverage.7z" />}}
 
 ### Compilation with Coverage
 
@@ -165,9 +165,9 @@ Once the HTML report is generated, you can open it in your browser to visualize 
 
 Here is the rendering of the report in the browser:
 
-{{ img(src="/tutorial/images/Screenshot_20250807_100908.webp" class="b1" alt="Main Page" caption="Main Page" link="") }}
+{{<img src="/tutorial/images/Screenshot_20250807_100908.webp" class="b1" alt="Main Page" caption="Main Page" link="" page={page} config={config} />}}
 
-{{ img(src="/tutorial/images/Screenshot_20250807_101010.webp" class="b1" alt="Secondary Page" caption="Secondary Page" link="") }}
+{{<img src="/tutorial/images/Screenshot_20250807_101010.webp" class="b1" alt="Secondary Page" caption="Secondary Page" link="" page={page} config={config} />}}
 
 #### XML or JSON Report
 

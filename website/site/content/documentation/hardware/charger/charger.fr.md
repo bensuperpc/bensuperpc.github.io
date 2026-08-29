@@ -47,7 +47,7 @@ series = "Features"
 
 - [Anker](https://www.anker.com/)
 - [A2148.pdf](/articles/manuals/anker/A2148.pdf)
-- {{ static_link(label="A2343.pdf", file="/articles/manuals/anker/A2343.pdf") }}
+- {{<static_link label="A2343.pdf" file="/articles/manuals/anker/A2343.pdf" />}}
 - [A2688.pdf](/articles/manuals/anker/A2688.pdf)
 - [A2688](https://www.smartzone.de/anker-prime-100w-faltbares-gan-ladegeraet-im-test-ein-heisses-teil/)
 - [A2697](https://www.smartzone.de/anker-140w-ladegeraet-mit-display-im-test/)

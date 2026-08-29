@@ -21,21 +21,21 @@ My main desktop is a custom build, I use it for gaming and somtimes for work.
 
 Specifications:
 
-- {{ fontawesome(icon="fa-computer") }} Custom build
-- {{ fontawesome(icon="fa-microchip") }} AMD Ryzen 7 5700X 8c16t
-- {{ fontawesome(icon="fa-fan") }} Zalman CNPS20X
-- {{ fontawesome(icon="fa-memory") }} 4x16GB Corsair Vengeance DDR4 3200MHz
-- {{ fontawesome(icon="fa-chess-board") }} MSI B550M Mortar WiFi
-- {{ fontawesome(icon="fa-hard-drive") }} 1TB Samsung 980 Pro NVMe PCIe 4.0 SSD (Linux)
-- {{ fontawesome(icon="fa-hard-drive") }} 2TB Samsung 970 EVO Plus NVMe PCIe 3.0 SSD (Windows)
-- {{ fontawesome(icon="fa-hard-drive") }} 4TB Crucial X6 USB 3.2 Gen 2 SSD (Steam library)
-- {{ fontawesome(icon="fa-square-caret-right") }} XFX Radeon RX 9060 XT 16GB
-- {{ fontawesome(icon="fa-bolt") }} MSI MPG A1000G PCIe 5.0 80+ Gold
-- {{ fontawesome(icon="fa-box") }} Logitech G502 Hero
-- {{ fontawesome(icon="fa-desktop") }} Samsung Odyssey G7 32" 1440p 240Hz
-- {{ fontawesome(icon="fa-desktop") }} Dell S2721DGF 27" 1440p 165Hz
-- {{ fontawesome(icon="fa-microphone") }} NEAT Bumblebee II
-- {{ fontawesome(icon="fa-headphones") }} HyperX Cloud II
+- {{<fontawesome icon="fa-computer" />}} Custom build
+- {{<fontawesome icon="fa-microchip" />}} AMD Ryzen 7 5700X 8c16t
+- {{<fontawesome icon="fa-fan" />}} Zalman CNPS20X
+- {{<fontawesome icon="fa-memory" />}} 4x16GB Corsair Vengeance DDR4 3200MHz
+- {{<fontawesome icon="fa-chess-board" />}} MSI B550M Mortar WiFi
+- {{<fontawesome icon="fa-hard-drive" />}} 1TB Samsung 980 Pro NVMe PCIe 4.0 SSD (Linux)
+- {{<fontawesome icon="fa-hard-drive" />}} 2TB Samsung 970 EVO Plus NVMe PCIe 3.0 SSD (Windows)
+- {{<fontawesome icon="fa-hard-drive" />}} 4TB Crucial X6 USB 3.2 Gen 2 SSD (Steam library)
+- {{<fontawesome icon="fa-square-caret-right" />}} XFX Radeon RX 9060 XT 16GB
+- {{<fontawesome icon="fa-bolt" />}} MSI MPG A1000G PCIe 5.0 80+ Gold
+- {{<fontawesome icon="fa-box" />}} Logitech G502 Hero
+- {{<fontawesome icon="fa-desktop" />}} Samsung Odyssey G7 32" 1440p 240Hz
+- {{<fontawesome icon="fa-desktop" />}} Dell S2721DGF 27" 1440p 165Hz
+- {{<fontawesome icon="fa-microphone" />}} NEAT Bumblebee II
+- {{<fontawesome icon="fa-headphones" />}} HyperX Cloud II
 
 ### Main server
 
@@ -43,13 +43,13 @@ My main server is a thinkcentre M720q, I use it for my game servers, web servers
 
 Specifications:
 
-- {{ fontawesome(icon="fa-computer") }} Lenovo ThinkCentre M70q Gen 5
-- {{ fontawesome(icon="fa-microchip") }} Intel i5 14500T 14c20t
-- {{ fontawesome(icon="fa-memory") }} 2x32GB DDR5 5600MHz (Downclocked to 4800MHz)
-- {{ fontawesome(icon="fa-square-caret-right") }} Intel UHD 770
-- {{ fontawesome(icon="fa-chess-board") }} Lenovo ThinkCentre M70q Gen 5 motherboard
-- {{ fontawesome(icon="fa-hard-drive") }} 2TB Samsung 990 Pro NVMe PCIe 4.0 SSD
-- {{ fontawesome(icon="fa-bolt") }} Lenovo proprietary charger 135W
+- {{<fontawesome icon="fa-computer" />}} Lenovo ThinkCentre M70q Gen 5
+- {{<fontawesome icon="fa-microchip" />}} Intel i5 14500T 14c20t
+- {{<fontawesome icon="fa-memory" />}} 2x32GB DDR5 5600MHz (Downclocked to 4800MHz)
+- {{<fontawesome icon="fa-square-caret-right" />}} Intel UHD 770
+- {{<fontawesome icon="fa-chess-board" />}} Lenovo ThinkCentre M70q Gen 5 motherboard
+- {{<fontawesome icon="fa-hard-drive" />}} 2TB Samsung 990 Pro NVMe PCIe 4.0 SSD
+- {{<fontawesome icon="fa-bolt" />}} Lenovo proprietary charger 135W
 
 ### Main laptop
 
@@ -57,14 +57,14 @@ My main laptop is a Framework Laptop 13, I use it mainly for my work and my pers
 
 Specifications:
 
-- {{ fontawesome(icon="fa-laptop") }} Framework Laptop 13 (2023)
-- {{ fontawesome(icon="fa-microchip") }} AMD Ryzen 7 7840U 8c16t
-- {{ fontawesome(icon="fa-memory") }} 2x32GB Corsair Fury impact PnP DDR5 5600MHz
-- {{ fontawesome(icon="fa-square-caret-right") }} AMD Radeon 780M
-- {{ fontawesome(icon="fa-hard-drive") }} 2TB Samsung 990 PRO NVMe PCIe 4.0 SSD
-- {{ fontawesome(icon="fa-bolt") }} Anker Prime 100W 2023
-- {{ fontawesome(icon="fa-desktop") }} Built-in 13.5" 2.8K 120Hz
-- {{ fontawesome(icon="fa-microphone") }} Built-in
+- {{<fontawesome icon="fa-laptop" />}} Framework Laptop 13 (2023)
+- {{<fontawesome icon="fa-microchip" />}} AMD Ryzen 7 7840U 8c16t
+- {{<fontawesome icon="fa-memory" />}} 2x32GB Corsair Fury impact PnP DDR5 5600MHz
+- {{<fontawesome icon="fa-square-caret-right" />}} AMD Radeon 780M
+- {{<fontawesome icon="fa-hard-drive" />}} 2TB Samsung 990 PRO NVMe PCIe 4.0 SSD
+- {{<fontawesome icon="fa-bolt" />}} Anker Prime 100W 2023
+- {{<fontawesome icon="fa-desktop" />}} Built-in 13.5" 2.8K 120Hz
+- {{<fontawesome icon="fa-microphone" />}} Built-in
 
 ### Secondary laptop
 
@@ -72,15 +72,15 @@ My secondary laptop is a Lenovo ThinkPad T480, for personal projects only.
 
 Specifications:
 
-- {{ fontawesome(icon="fa-laptop") }} Lenovo ThinkPad T480 (2018)
-- {{ fontawesome(icon="fa-microchip") }} Intel i5 8350U 4c8t
-- {{ fontawesome(icon="fa-memory") }} 2x16GB Corsair Vengeance DDR4 2400MHz
-- {{ fontawesome(icon="fa-square-caret-right") }} Intel UHD 620
-- {{ fontawesome(icon="fa-hard-drive") }} 512Go Samsung 970 PRO NVMe PCIe 3.0 SSD
-- {{ fontawesome(icon="fa-hard-drive") }} 128Go Western Digital NVMe PCIe 3.0 SSD
-- {{ fontawesome(icon="fa-bolt") }} Anker Prime 100W 2023
-- {{ fontawesome(icon="fa-desktop") }} Built-in 14" 1080p 60Hz
-- {{ fontawesome(icon="fa-microphone") }} Built-in
+- {{<fontawesome icon="fa-laptop" />}} Lenovo ThinkPad T480 (2018)
+- {{<fontawesome icon="fa-microchip" />}} Intel i5 8350U 4c8t
+- {{<fontawesome icon="fa-memory" />}} 2x16GB Corsair Vengeance DDR4 2400MHz
+- {{<fontawesome icon="fa-square-caret-right" />}} Intel UHD 620
+- {{<fontawesome icon="fa-hard-drive" />}} 512Go Samsung 970 PRO NVMe PCIe 3.0 SSD
+- {{<fontawesome icon="fa-hard-drive" />}} 128Go Western Digital NVMe PCIe 3.0 SSD
+- {{<fontawesome icon="fa-bolt" />}} Anker Prime 100W 2023
+- {{<fontawesome icon="fa-desktop" />}} Built-in 14" 1080p 60Hz
+- {{<fontawesome icon="fa-microphone" />}} Built-in
   
 ### Main phone
 
@@ -88,13 +88,13 @@ My main phone is a Fairephone Gen 6
 
 Specifications:
 
-- {{ fontawesome(icon="fa-mobile") }} Fairphone Gen 6 (2025)
-- {{ fontawesome(icon="fa-microchip") }} Qualcomm 7s Gen 3
-- {{ fontawesome(icon="fa-memory") }} 8GB LPDDR5
-- {{ fontawesome(icon="fa-square-caret-right") }} Adreno 810
-- {{ fontawesome(icon="fa-hard-drive") }} 256GB
-- {{ fontawesome(icon="fa-bolt") }} 30W USB PD 3.0
-- {{ fontawesome(icon="fa-desktop") }} Built-in 6.31" 1080p 120Hz
+- {{<fontawesome icon="fa-mobile" />}} Fairphone Gen 6 (2025)
+- {{<fontawesome icon="fa-microchip" />}} Qualcomm 7s Gen 3
+- {{<fontawesome icon="fa-memory" />}} 8GB LPDDR5
+- {{<fontawesome icon="fa-square-caret-right" />}} Adreno 810
+- {{<fontawesome icon="fa-hard-drive" />}} 256GB
+- {{<fontawesome icon="fa-bolt" />}} 30W USB PD 3.0
+- {{<fontawesome icon="fa-desktop" />}} Built-in 6.31" 1080p 120Hz
 
 ### Hardware evolution
 
@@ -170,9 +170,9 @@ The history of the evolution of my main computer operating system:
 
 ## My cats
 
-{{ img(src="/images/IMG_20190711_205103.webp" class="b1" alt="My cat Daisy" caption="Daisy" link="") }}
+{{<img src="/images/IMG_20190711_205103.webp" class="b1" alt="My cat Daisy" caption="Daisy" link="" page={page} config={config} />}}
 
-{{ img(src="/images/DlCNaHuXgAAoL7L.webp" class="b1" alt="My cat Minette" caption="Minette" link="") }}
+{{<img src="/images/DlCNaHuXgAAoL7L.webp" class="b1" alt="My cat Minette" caption="Minette" link="" page={page} config={config} />}}
 
 ## My friends
 

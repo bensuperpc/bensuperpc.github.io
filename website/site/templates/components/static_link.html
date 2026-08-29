@@ -1,0 +1,3 @@
+{% component static_link(label: string, file: string) -%}
+<a href="{{ get_url(path = file) }}" target="_blank">{{ label }}</a>
+{%- endcomponent static_link %}

@@ -6,9 +6,7 @@ draft = false
 aliases = ["en/links", "en/useful-links", "fr/links"]
 +++
 
-{{ mermaid() }}
-
-# Useful links
+{{<mermaid config={config} />}}
 
 Here is a list of useful links.
 
@@ -33,7 +31,7 @@ Here is a list of useful links.
   - [ZTT PSU Tier List](https://docs.google.com/spreadsheets/d/1akCHL7Vhzk_EhrpIGkz8zTEvYfLDcaSpZRB6Xt6JWkc/edit?gid=1719706335#gid=1719706335) - PSU quality rankings
   - [PSU Tier List (Outdated)](https://cultists.network/140/psu-tier-list/)
 - **PC**
-  - [ZTT Build help](https://www.zachstechturf.com/buildhelp)
+  - [ZTT Build help](https://zttbuilds.com/pages/build-help)
 
 ## Linux & Open-Source News
 
@@ -42,7 +40,6 @@ Here is a list of useful links.
 
 ## General Tech News & Reviews
 
-- [AnandTech](https://www.anandtech.com/) - Hardware reviews and news
 - [Tom’s Hardware](https://www.tomshardware.com/) - Hardware reviews and news
 - [TechPowerUp](https://www.techpowerup.com/) - Hardware reviews and news
 - [Chips And Cheese](https://chipsandcheese.com/) - Chip architecture analysis and reviews
@@ -88,21 +85,21 @@ Here is a list of useful links.
   - [FlightAware](https://flightaware.com/) - Flight tracking and aviation data
 - **Miscellaneous**
   - [it-tools](https://it-tools.tech/) - Admin tools and utilities
-  - [CyberChef](https://gchq.github.io/CyberChef/) - Admin tools and utilities
+  - [CyberChef](https://gchq.github.io/CyberChef/) - Data encoding, decoding and analysis
   - [Omnitools](https://omnitools.app/) - Multi-purpose tool
   - [Lenovo Bios](https://download.lenovo.com/bsco/index.html#/) - Lenovo BIOS simulator
-- [Regex101](https://regex101.com/) - Online regex tester and debugger
-- [Wayback Machine](https://web.archive.org/) - Archive of web pages
-- [temp-mail](https://temp-mail.org/) - Temporary email service
-- [Ventusky](https://www.ventusky.com/) - Weather map with wind, temperature, and precipitation
-- [Shadertoy](https://www.shadertoy.com/view/3XdXWX) - Online shader editor and community
+  - [Wayback Machine](https://web.archive.org/) - Archive of web pages
+  - [temp-mail](https://temp-mail.org/) - Temporary email service
+  - [Ventusky](https://www.ventusky.com/) - Weather map with wind, temperature, and precipitation
+  - [Shadertoy](https://www.shadertoy.com/view/3XdXWX) - Online shader editor and community
 - **Code**
   - [Godbolt](https://godbolt.org/) - Compiler Explorer for comparing code output
+  - [Regex101](https://regex101.com/) - Online regex tester and debugger
 
 ## Maps & Geolocation
 
 - [OpenStreetMap](https://www.openstreetmap.org/) - Collaborative mapping project
-- [OpenTopoMap](https://opentopomap.org/) - Topographic maps based
+- [OpenTopoMap](https://opentopomap.org/) - Topographic maps based on OpenStreetMap
 - [OpenCycleMap](https://www.opencyclemap.org/) - Cycling maps based on OpenStreetMap
 - [OpenRailwayMap](https://www.openrailwaymap.org/) - Railway maps
 
@@ -115,7 +112,7 @@ Here is a list of useful links.
 
 ## Music & Media
 
-- [Peritune](http://peritune.com/freematerial_list/) - Nice free music
+- [Peritune](https://peritune.com/freematerial_list/) - Nice free music
 
 ## Have been pwned?
 - [Have I Been Pwned](https://haveibeenpwned.com/) - Check if your email has been compromised in data breaches

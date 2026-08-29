@@ -1,0 +1,7 @@
+{% extends "abridge/templates/base.html" %}
+
+{#- Theme bug (abridge ef81556): on non-default languages the <span> around the
+    copyright year is HTML-escaped and shows up as text #}
+{%- block footer %}
+{{ super() | replace(from="&lt;span id=&quot;year&quot;&gt;", to="") | replace(from="&lt;/span&gt;", to="") | safe }}
+{%- endblock footer %}
