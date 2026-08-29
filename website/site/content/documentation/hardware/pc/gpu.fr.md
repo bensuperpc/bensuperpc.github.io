@@ -29,18 +29,18 @@ Vous trouverez ci-dessous une liste des architectures GPU et de leurs pilotes Me
 | 2005-2006   | GFX2         | -                 | Radeon X1300, Radeon X1600, Radeon X1800, Radeon X1900, Radeon X1950        | 2.1        | N/A        | N/A        |
 | 2007-2008   | GFX3         | Ultra-Threaded SE | Radeon HD 2xxx, Radeon HD 3xxx                                              | 3.3        | N/A        | N/A        |
 | 2008-2009   | GFX3         | TeraScale 1       | Radeon HD 4xxx                                                              | 3.3        | 1.1        | N/A        |
-| 2009-2011   | GFX4         | TeraScale 2       | Radeon HD 5xxx, Radeon HD 6xxx                                              | 4.x        | 1.2        | N/A        |
-| 2010-2012   | GFX5         | TeraScale 3       | Radeon HD 69xx, Radeon HD 7xxx (Trinity/Richland APUs)                      | 4.x        | 2.1        | N/A        |
+| 2009-2011   | GFX4         | TeraScale 2       | Radeon HD 5xxx, Radeon HD 6xxx/73xx                                         | 4.x        | 1.2        | N/A        |
+| 2010-2012   | GFX5         | TeraScale 3       | Radeon HD 69xx, Radeon HD 74xx/75xx/84xx                                    | 4.x        | 2.1        | N/A        |
 | 2012-2013   | GFX6         | GCN 1.0           | Radeon HD 7xxx-8xxx, Radeon R7 240/250, Radeon R9 280/290                   | 4.x        | 2.1        | 1.3        |
-| 2013-2014   | GFX7         | GCN 2.0           | Radeon R7 260, Radeon R9 290X, Radeon R9 295X2, Kaveri APUs                 | 4.x        | 2.1        | 1.3        |
-| 2014-2015   | GFX8         | GCN 3.0           | Radeon R9 285, Radeon R9 380, Radeon R9 390                                 | 4.x        | 2.1        | 1.4        |
-| 2015-2017   | GFX8.1       | GCN 4.0           | Radeon R9 Fury series, Radeon RX 4xx/5xx, Stoney Ridge APUs                 | 4.x        | 2.1        | 1.4        |
-| 2017-2019   | GFX9         | GCN 5.0           | Radeon RX Vega 56/64, Radeon VII, Raven Ridge/Renoir APUs                   | 4.x        | 2.1        | 1.4        |
-| 2019-2020   | GFX10        | RDNA 1.0          | Radeon RX 5xxx (Navi 10, Navi 12, Navi 14)                                  | 4.x        | 2.1        | 1.4        |
-| 2020-2022   | GFX10        | RDNA 2.0          | Radeon RX 6xxx (Navi 21, Navi 22, Navi 23, Navi 24), Van Gogh, Raphael APUs | 4.x        | 2.1        | 1.4        |
-| 2022-2024   | GFX11        | RDNA 3.0          | Radeon RX 7xxx (Navi 31, Navi 32, Navi 33), Phoenix APUs (780M, 760M)       | 4.x        | 2.1        | 1.4        |
-| 2024        | GFX11        | RDNA 3.5          | Radeon RX 8xxM (Strix Point APUs)                                           | 4.x        | 2.1        | 1.4        |
-| 2025        | GFX12        | RDNA 4.0          | Radeon RX 9xxx                                                              | 4.x        | 2.1        | 1.4        |
+| 2013-2014   | GFX7         | GCN 2.0           | Radeon R7 260, Radeon R9 290X, Radeon R9 295X2, Kaveri APUs                 | 4.6        | 2.1        | 1.3        |
+| 2014-2015   | GFX8         | GCN 3.0           | Radeon R9 285, Radeon R9 380, Radeon R9 390                                 | 4.6        | 2.1        | 1.4        |
+| 2015-2017   | GFX8.1       | GCN 4.0           | Radeon R9 Fury series, Radeon RX 4xx/5xx, Stoney Ridge APUs                 | 4.6        | 2.1        | 1.4        |
+| 2017-2019   | GFX9         | GCN 5.0           | Radeon RX Vega 56/64, Radeon VII, Raven Ridge/Renoir APUs                   | 4.6        | 2.1        | 1.4        |
+| 2019-2020   | GFX10        | RDNA 1.0          | Radeon RX 5xxx (Navi 10, Navi 12, Navi 14)                                  | 4.6        | 2.1        | 1.4        |
+| 2020-2022   | GFX10        | RDNA 2.0          | Radeon RX 6xxx (Navi 21, Navi 22, Navi 23, Navi 24), Van Gogh, Raphael APUs | 4.6        | 2.1        | 1.4        |
+| 2022-2024   | GFX11        | RDNA 3.0          | Radeon RX 7xxx (Navi 31, Navi 32, Navi 33), Phoenix APUs (780M, 760M)       | 4.6        | 2.1        | 1.4        |
+| 2024        | GFX11        | RDNA 3.5          | Radeon RX 8xxM (Strix Point APUs)                                           | 4.6        | 2.1        | 1.4        |
+| 2025        | GFX12        | RDNA 4.0          | Radeon RX 9xxx                                                              | 4.6        | 2.1        | 1.4        |
 
 ### Mesa drivers
 
@@ -54,24 +54,25 @@ Vous trouverez ci-dessous une liste des architectures GPU et de leurs pilotes Me
 
 ## Intel Graphics
 
-| **Release** | **GFX Core** | **Architecture**      | **GPU Models/Series**                             | **OpenGL** | **OpenCL** | **Vulkan** |
-| ----------- | ------------ | --------------------- | ------------------------------------------------- | ---------- | ---------- | ---------- |
-| 1998-1999   | Gen1         | 3D Accelerator        | i740, i752, i754                                  | 1.1        | N/A        | N/A        |
-| 1999-2003   | Gen2         | Extreme Graphics      | 82810, 82815, 82845G, 82855GM, 82865G             | 1.3        | N/A        | N/A        |
-| 2003-2004   | Gen3         | Extreme Graphics 2    | 82852GM, 82855GM, 82915G, 82925X                  | 1.4        | N/A        | N/A        |
-| 2006-2007   | Gen4         | GMA 3000/3100         | G965, Q965, X3000, X3100, G31, G33, G35, Q33, Q35 | 2.1        | N/A        | N/A        |
-| 2007-2009   | Gen4.5       | GMA X3500/X4500       | G35, G41, G43, G45, Q43, Q45, B43, X38, X48       | 2.1        | N/A        | N/A        |
-| 2010        | Gen5         | Ironlake              | HD Graphics (Arrandale, Clarkdale)                | 2.1        | N/A        | N/A        |
-| 2011        | Gen6         | Sandy Bridge          | HD Graphics 2000/3000                             | 3.3        | 1.1        | N/A        |
-| 2012        | Gen7         | Ivy Bridge            | HD Graphics 2500/4000                             | 4.2        | 1.2        | N/A        |
-| 2013        | Gen7.5       | Haswell               | HD Graphics 4200/4400/4600/5000/5100/5200         | 4.6        | 1.2        | N/A        |
-| 2014-2015   | Gen8         | Broadwell             | HD Graphics 5300/5500/6000, Iris 6100             | 4.6        | 2.0        | 1.3        |
-| 2015-2017   | Gen9         | Skylake               | HD Graphics 5xx, Iris 5xx                         | 4.6        | 2.1        | 1.4        |
-| 2017-2019   | Gen9.5       | Kaby Lake/Coffee Lake | UHD Graphics 6xx, Iris Plus 6xx                   | 4.6        | 2.1        | 1.4        |
-| 2019-2020   | Gen11        | Ice Lake              | Iris Plus Graphics (G4, G7)                       | 4.6        | 2.1        | 1.4        |
-| 2020-2021   | Gen12        | Xe-LP                 | UHD Graphics (Rocket Lake), Iris Xe (Alder Lake)  | 4.6        | 2.1        | 1.4        |
-| 2022        | Gen12.7      | Xe-HPG/Xe-HPC         | Arc Alchemist (A7xx A3xx), Ponte Vecchio          | 4.6        | 3.0        | 1.4        |
-| 2024-2025   | Gen20        | Xe2-HPG/Xe2-LPG       | Battlemage (B5xx), Lunar Lake                     | 4.6        | 3.0        | 1.4        |
+| **Release** | **GFX Core** | **Architecture**      | **GPU Models/Series**                             | **OpenGL** | **OpenCL** | **Vulkan**  |
+| ----------- | ------------ | --------------------- | ------------------------------------------------- | ---------- | ---------- | ----------- |
+| 1998-1999   | Gen1         | 3D Accelerator        | i740, i752, i754                                  | 1.1        | N/A        | N/A         |
+| 1999-2003   | Gen2         | Extreme Graphics      | 82810, 82815, 82845G, 82855GM, 82865G             | 1.3        | N/A        | N/A         |
+| 2003-2004   | Gen3         | Extreme Graphics 2    | 82852GM, 82855GM, 82915G, 82925X                  | 1.4        | N/A        | N/A         |
+| 2006-2007   | Gen4         | GMA 3000/3100         | G965, Q965, X3000, X3100, G31, G33, G35, Q33, Q35 | 2.1        | N/A        | N/A         |
+| 2007-2009   | Gen4.5       | GMA X3500/X4500       | G35, G41, G43, G45, Q43, Q45, B43, X38, X48       | 2.1        | N/A        | N/A         |
+| 2010        | Gen5         | Ironlake              | HD Graphics (Arrandale, Clarkdale)                | 2.1        | N/A        | N/A         |
+| 2011        | Gen6         | Sandy Bridge          | HD Graphics 2000/3000                             | 3.3        | 1.1        | N/A         |
+| 2012        | Gen7         | Ivy Bridge            | HD Graphics 2500/4000                             | 4.2        | 1.2        | N/A         |
+| 2013        | Gen7.5       | Haswell               | HD Graphics 4200/4400/4600/5000/5100/5200         | 4.6        | 1.2        | Partial 1.3 |
+| 2014-2015   | Gen8         | Broadwell             | HD Graphics 5300/5500/6000, Iris 6100             | 4.6        | 2.0        | 1.3         |
+| 2015-2017   | Gen9         | Skylake               | HD Graphics 5xx, Iris 5xx                         | 4.6        | 2.1        | 1.4         |
+| 2017-2019   | Gen9.5       | Kaby Lake/Coffee Lake | UHD Graphics 6xx, Iris Plus 6xx                   | 4.6        | 2.1        | 1.4         |
+| 2019-2020   | Gen11        | Ice Lake              | Iris Plus Graphics (G4, G7)                       | 4.6        | 2.1        | 1.4         |
+| 2020-2021   | Gen12        | Xe-LP                 | UHD Graphics 7x0 Iris Xe, DG1                     | 4.6        | 2.1        | 1.4         |
+| 2022        | Gen12.5      | Xe-HPG/Xe-HPC         | Arc Alchemist (A7xx A3x0)                         | 4.6        | 3.0        | 1.4         |
+| 2024-2025   | Gen20        | Xe2-HPG/Xe2-LPG       | Battlemage (B5x0)                                 | 4.6        | 3.0        | 1.4         |
+| 2026-202x   | Gen ?        | Xe3-LPG               | Celestial                                         | 4.6        | 3.0        | 1.4         |
 
 ### Mesa drivers
 
@@ -81,7 +82,7 @@ Vous trouverez ci-dessous une liste des architectures GPU et de leurs pilotes Me
 | i915                                                         | OpenGL   | 2.1           | Gen3         |
 | crocus                                                       | OpenGL   | 4.6¹          | Gen4-Gen7.5  |
 | iris                                                         | OpenGL   | 4.6           | Gen8-Gen13   |
-| hasvk                                                        | Vulkan   | 1.0 (partial) | Gen6-Gen8    |
+| hasvk                                                        | Vulkan   | 1.2 (partial) | Gen6-Gen8    |
 | anv                                                          | Vulkan   | 1.4           | Gen9-Gen13   |
 
 **¹**: Peut varier en fonction du matériel.

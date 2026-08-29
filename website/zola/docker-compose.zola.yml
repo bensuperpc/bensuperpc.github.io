@@ -1,7 +1,7 @@
 services:
   # zola
   zola:
-    image: ghcr.io/getzola/zola:v0.22.1
+    image: ghcr.io/getzola/zola:v0.23.4
     container_name: zola
     extends:
       file: ../common.yml
@@ -30,7 +30,7 @@ services:
           cpus: '0.001'
           memory: 20M
   zola-build:
-    image: ghcr.io/getzola/zola:v0.22.1
+    image: ghcr.io/getzola/zola:v0.23.4
     container_name: zola-build
     extends:
       file: ../common.yml

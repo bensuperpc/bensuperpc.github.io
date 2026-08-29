@@ -6,7 +6,7 @@ draft = false
 aliases = ["en/links", "en/useful-links", "fr/links"]
 +++
 
-{{ mermaid() }}
+{{<mermaid config={config} />}}
 
 # Useful links
 

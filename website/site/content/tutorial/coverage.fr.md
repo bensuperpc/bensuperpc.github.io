@@ -84,7 +84,7 @@ Voici l’arborescence du projet :
 4 directories, 10 files
 ```
 
-Vous pouvez télécharger le projet d'exemple: {{ static_link(label="tuto_coverage.7z", file="/tutorial/sources/tuto_coverage.7z") }}
+Vous pouvez télécharger le projet d'exemple: {{<static_link label="tuto_coverage.7z" file="/tutorial/sources/tuto_coverage.7z" />}}
 
 ### Compilation avec couverture
 
@@ -166,9 +166,9 @@ Une fois le rapport HTML généré, vous pouvez l'ouvrir dans votre navigateur p
 
 Voici le rendu du rapport sur le navigateur :
 
-{{ img(src="/tutorial/images/Screenshot_20250807_100908.webp" class="b1" alt="Page principale" caption="Page principale" link="") }}
+{{<img src="/tutorial/images/Screenshot_20250807_100908.webp" class="b1" alt="Page principale" caption="Page principale" link="" page={page} config={config} />}}
 
-{{ img(src="/tutorial/images/Screenshot_20250807_101010.webp" class="b1" alt="Page secondaire" caption="Page secondaire" link="") }}
+{{<img src="/tutorial/images/Screenshot_20250807_101010.webp" class="b1" alt="Page secondaire" caption="Page secondaire" link="" page={page} config={config} />}}
 
 #### Rapport en XML ou JSON
 

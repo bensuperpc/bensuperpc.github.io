@@ -2,7 +2,7 @@
 title = "A guide to SFF PCs (WIP)"
 description = "A guide to SFF PCs"
 date = 2025-12-27T00:00:00Z
-draft = false
+draft = true
 
 [taxonomies]
 tags = ["Features","SFF","Tiny","Thinkcentre"]
@@ -253,7 +253,7 @@ Lenovo Bios/UEFI simulator: [Simulator](https://download.lenovo.com/bsco/index.h
 
 #### Ports
 
-{{ img(src="/images/articles/SSF-PC/lenovo-thinkcentre-m710q-front.webp" class="" alt="Front of M710q" caption="Front of M710q" link="") }}
+{{<img src="/images/articles/SSF-PC/lenovo-thinkcentre-m710q-front.webp" class="" alt="Front of M710q" caption="Front of M710q" link="" page={page} config={config} />}}
 
 On the front:
 
@@ -261,7 +261,7 @@ On the front:
 - 1x Audio headphone jack
 - 1x Audio microphone jack
 
-{{ img(src="/images/articles/SSF-PC/lenovo-thinkcentre-m710q-back.webp" class="" alt="Back of M710q" caption="Back of M710q" link="") }}
+{{<img src="/images/articles/SSF-PC/lenovo-thinkcentre-m710q-back.webp" class="" alt="Back of M710q" caption="Back of M710q" link="" page={page} config={config} />}}
 
 On the back:
 
@@ -292,7 +292,7 @@ You **should** update your bios to improve compatibility with newer hardware, ol
 
 #### Ports
 
-{{ img(src="/images/articles/SSF-PC/lenovo-thinkcentre-m720q-front.webp" class="" alt="Front of M720q" caption="Front of M720q" link="") }}
+{{<img src="/images/articles/SSF-PC/lenovo-thinkcentre-m720q-front.webp" class="" alt="Front of M720q" caption="Front of M720q" link="" page={page} config={config} />}}
 
 On the front:
 
@@ -302,7 +302,7 @@ On the front:
 - 1x USB-C 3.1 Gen 1
 - 1x USB 3.1 Gen 1
 
-{{ img(src="/images/articles/SSF-PC/lenovo-thinkcentre-m720q-back.webp" class="" alt="Back of M720q" caption="Back of M720q" link="") }}
+{{<img src="/images/articles/SSF-PC/lenovo-thinkcentre-m720q-back.webp" class="" alt="Back of M720q" caption="Back of M720q" link="" page={page} config={config} />}}
 
 On the back:
 
