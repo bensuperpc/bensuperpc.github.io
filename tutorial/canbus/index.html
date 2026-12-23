@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="https://bensuperpc.github.io/js/theme.min.js" integrity="sha384-pb++s6uBRKaQv+iAXpgA/H3IlpLZdO14tTwuCI7uXmz4aaZdByoCcM+6BhynMq/1"></script>
+  <link rel="stylesheet" href="https://bensuperpc.github.io/abridge.css?h=f710ecab31aa70e6db39" />
+  <meta charset="utf-8" />
+  <meta http-equiv="x-ua-compatible" content="ie=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="base" content="https://bensuperpc.github.io" />
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#333333" />
+  <meta name="msapplication-TileColor" content="#333333" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://bensuperpc.github.io/images/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="https://bensuperpc.github.io/images/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="https://bensuperpc.github.io/images/favicon-16x16.png" />
+  <link rel="alternate" type="application/atom+xml" title="Bensuperpc Atom Feed" href="https://bensuperpc.github.io/atom.xml" />
+  <meta name="robots" content="index, follow" />
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <title>CAN bus under Linux (WIP) | Bensuperpc</title>
+  <meta name="author" content="Bensuperpc" />
+  <meta name="copyright" content="Bensuperpc" />
+  <meta name="description" content="CAN bus" />
+  <link rel="canonical" href="https://bensuperpc.github.io/tutorial/canbus/" />
+  <link rel="alternate" hreflang="en" href="https://bensuperpc.github.io/tutorial/canbus/" />
+  <link rel="alternate" hreflang="x-default" href="https://bensuperpc.github.io/tutorial/canbus/" />
+  <meta name="keywords" content="CAN, bus" />
+  <meta property="og:url" content="https://bensuperpc.github.io/tutorial/canbus/" />
+  <meta name="twitter:url" content="https://bensuperpc.github.io/tutorial/canbus/" />
+  <meta property="og:description" content="CAN bus" />
+  <meta name="twitter:description" content="CAN bus" />
+
+  <meta property="og:title" content="CAN bus under Linux (WIP) | Bensuperpc" />
+  <meta name="twitter:title" content="CAN bus under Linux (WIP) | Bensuperpc" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://bensuperpc.github.io/images/apple-touch-icon.png" />
+  <meta property="og:image" content="https://bensuperpc.github.io/images/apple-touch-icon.png" />
+  <meta property="og:site_name" content="Bensuperpc" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2025-02-01" />
+  <meta property="article:modified_time" content="2025-02-01" />
+  <meta property="og:updated_time" content="2025-02-01" />
+  <meta name="twitter:site" content="@bensuperpc" />
+  <meta name="twitter:creator" content="@bensuperpc" />
+  <script defer src="https://bensuperpc.github.io/js/abridge_nopwa.min.js?h=ced5adeafd191080aba3" integrity="sha384-1k0Y36+HjigZOhyFP8Rfc05T5cVRvGLFjSTNvmiT8b3j6e1Q8/Im0c/gm92Der1J"></script>
+  <noscript><link rel="stylesheet" href="https://bensuperpc.github.io/nojs.css" /></noscript>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <nav>
+      <div><a class="site-title" href="https://bensuperpc.github.io" title="Bensuperpc"><font color="#f90">B</font>ensuperpc</a></div>
+      <div>
+
+        <div>
+          <ul><li><a class="s110" href="https://bensuperpc.github.io/archive/"> Posts </a></li><li><a class="s110" href="https://bensuperpc.github.io/categories/"> Categories </a></li><li><a class="s110" href="https://bensuperpc.github.io/tags/"> Tags </a></li><li><a class="s110" href="https://bensuperpc.github.io/links/"> Links </a></li><li><a class="s110" href="https://bensuperpc.github.io/projects/"> Projects </a></li><li><a class="s110" href="https://bensuperpc.github.io/about/"> About </a></li>
+            <li><div class="dropdown"><button type="button" class="icon-button svgs world" aria-label="Select language" title="Select language"></button>
+                <div class="dropdown-content">
+                <span>English</span><a href="https://bensuperpc.github.io/fr">Français</a></div>
+            </div></li><li><button type="button" id="mode" class="js icon-button svgs adjust" aria-label="Toggle theme" title="Toggle theme"></button></li></ul>
+        </div>
+
+        <div>
+          <div>
+            <form autocomplete=off class="js" name="goSearch" id="searchbox">
+              <div class="searchd">
+                <input id="searchinput" type="text" placeholder="Search" title="Search" aria-label="Search" />
+                <button type="submit" title="Search" aria-label="Search" class="svgs svgm search"></button>
+              </div>
+              <div class="results"><div id="suggestions"></div></div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </nav>
+    <hr />
+  </header>
+  <main id="main" tabindex="-1">
+    <article>
+      <h1><a href="https://bensuperpc.github.io/tutorial/canbus/">CAN bus under Linux (WIP)</a></h1>
+    
+      <span class="s95"> Bensuperpc <span class="rpad"></span> February 01, 2025 <span class="rpad"></span> [<a href="https://bensuperpc.github.io/categories/software/">Software</a>, <a href="https://bensuperpc.github.io/categories/hardware/">Hardware</a>] #<a href="https://bensuperpc.github.io/tags/features/">Features</a>  #<a href="https://bensuperpc.github.io/tags/can/">CAN</a>  #<a href="https://bensuperpc.github.io/tags/bus/">bus</a> </span>
+
+      <div class="block">
+        <div class="blockdiv">
+          <a class="b s150" href="https://bensuperpc.github.io/tags/features/">Features (Series)</a><br>
+          <a class="scur" href="https://bensuperpc.github.io/tutorial/canbus/">CAN bus under Linux (WIP)</a><br> 
+          <a href="https://bensuperpc.github.io/tutorial/ffmpeg/">Tutorial on FFMPEG (WIP)</a><br>
+          <a href="https://bensuperpc.github.io/benchmark/webp/">Benchmarking Webp format (WIP)</a><br>
+          <a href="https://bensuperpc.github.io/tutorial/rtl9210/">RTL9210 Firmware and Tools</a><br>
+          <a href="https://bensuperpc.github.io/documentation/hardware/pc/ssd/">Comparison of SSDs</a><br>
+          <a href="https://bensuperpc.github.io/documentation/hardware/pc/cpu/">Evolutions of CPUs (WIP)</a><br>
+          <a href="https://bensuperpc.github.io/documentation/hardware/pc/gpu/">Mesa GPU drivers</a><br>
+          <a href="https://bensuperpc.github.io/tutorial/kubernetes/">Deploy Traefik as a reverse proxy with Kubernetes</a><br>
+          <a href="https://bensuperpc.github.io/tutorial/coverage/">C++ Code Coverage with CMake and GCOVR</a><br>
+        </div>
+      </div>
+
+<p>This page provides a brief overview of the CAN bus protocol and how to use it under Linux.</p>
+<h2 id="install-tools-for-can-bus-and-setup">Install tools for CAN bus and setup</h2>
+<p>On debian/ubuntu based systems:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-5">sudo</span><span class="z-4"> apt install can-utils</span></span></code></pre>
+<p>On arch based systems (AUR package):</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-5">yay</span><span class="z-1"> -S</span><span class="z-4"> can-utils</span></span></code></pre>
+<p>From source: <a rel="noopener external" target="_blank" href="https://github.com/linux-can/can-utils">can-utils</a></p>
+<h3 id="setup-virtual-interfaces">Setup virtual interfaces</h3>
+<p>Create a virtual CAN interface:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-5">sudo</span><span class="z-4"> ip link add dev vcan0 type vcan</span></span></code></pre>
+<p>Enable standard CAN interface:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-5">sudo</span><span class="z-4"> ip link set up vcan0</span></span></code></pre>
+<p>Or enable it as a CAN FD interface (the MTU can only be changed while the interface is down):</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-5">sudo</span><span class="z-4"> ip link set down vcan0</span></span>
+<span class="giallo-l"><span class="z-5">sudo</span><span class="z-4"> ip link set vcan0 mtu</span><span class="z-1"> 72</span></span>
+<span class="giallo-l"><span class="z-5">sudo</span><span class="z-4"> ip link set up vcan0</span></span></code></pre><h3 id="setup-hardware-interfaces">Setup hardware interfaces</h3>
+<p>The bitrate must be configured before the interface is enabled.</p>
+<p>Set standard CAN interface:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-5">sudo</span><span class="z-4"> ip link set can0 type can bitrate</span><span class="z-1"> 125000</span></span></code></pre>
+<p>Or set CAN FD interface:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-5">sudo</span><span class="z-4"> ip link set can0 type can bitrate</span><span class="z-1"> 125000</span><span class="z-4"> dbitrate</span><span class="z-1"> 5000000</span><span class="z-4"> fd on</span></span></code></pre>
+<p>Then enable the hardware CAN interface:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-5">sudo</span><span class="z-4"> ip link set up can0</span></span></code></pre><h2 id="receiving-data">Receiving data</h2>
+<p>To read received data from a CAN interface:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-5">candump</span><span class="z-1"> -cexdtA</span><span class="z-4"> any</span></span></code></pre><h2 id="sending-data">Sending data</h2>
+<p>To send data to a CAN interface (replace <code>can0</code> with <code>vcan0</code> for the virtual interface):</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-5">cansend</span><span class="z-4"> can0 217#1234567890ABCDEF</span></span></code></pre>
+<p>For CAN FD frames:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-5">cansend</span><span class="z-4"> can0 112##01234567890ABCDEF</span></span></code></pre>
+<p>Or with extended data:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-5">cansend</span><span class="z-4"> can0 112##01234567890ABCDEF1234567890ABCDEF</span></span></code></pre>
+<p>For CAN FD and BRS (Baud Rate Switch):</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-5">cansend</span><span class="z-4"> can0 112##11234567890ABCDEF</span></span></code></pre>
+<p>You should see the sent frame in the <code>candump</code> output:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span> (</span><span class="z-5">2026-01-31</span><span class="z-4"> 14:51:04.623452</span><span>)</span><span class="z-5">  can0</span><span class="z-4">  TX - -</span><span class="z-1">  217</span><span>   [8]  12 34 56 78 90 AB CD EF</span></span>
+<span class="giallo-l"><span> (</span><span class="z-5">2026-01-31</span><span class="z-4"> 14:51:12.489300</span><span>)</span><span class="z-5">  can0</span><span class="z-4">  TX - -</span><span class="z-1">  112</span><span>  [08]  12 34 56 78 90 AB CD EF</span></span>
+<span class="giallo-l"><span> (</span><span class="z-5">2026-01-31</span><span class="z-4"> 14:51:19.698954</span><span>)</span><span class="z-5">  can0</span><span class="z-4">  TX - -</span><span class="z-1">  112</span><span>  [16]  12 34 56 78 90 AB CD EF 12 34 56 78 90 AB CD EF</span></span>
+<span class="giallo-l"><span> (</span><span class="z-5">2026-01-31</span><span class="z-4"> 14:51:29.358900</span><span>)</span><span class="z-5">  can0</span><span class="z-4">  TX B -</span><span class="z-1">  112</span><span>  [08]  12 34 56 78 90 AB CD EF</span></span></code></pre><h2 id="remove-interfaces">Remove interfaces</h2>
+<p>To disable the hardware CAN interface:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-5">sudo</span><span class="z-4"> ip link set down can0</span></span></code></pre>
+<p>To delete the virtual CAN interface:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-5">sudo</span><span class="z-4"> ip link delete vcan0</span></span></code></pre><h2 id="sources">Sources</h2>
+<ul>
+<li><a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/CAN_bus">CAN bus</a></li>
+<li><a rel="noopener external" target="_blank" href="https://github.com/linux-can/can-utils">can-utils</a></li>
+<li><a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/SocketCAN">SocketCAN</a></li>
+<li><a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/CAN_FD">CAN FD</a></li>
+<li><a rel="noopener external" target="_blank" href="https://www.kernel.org/doc/html/latest/networking/can.html">SocketCAN on Linux</a></li>
+</ul>
+
+    
+      <nav>
+        <div>
+          <a href="https://bensuperpc.github.io/benchmark/webp/">&#8249; Benchmarking Webp format (WIP)</a>
+        </div>
+        <div>
+        </div>
+      </nav>
+    </article>
+    <div class="sblock">
+      <div class="blockdiv">
+        <a class="b s150" href="https://bensuperpc.github.io/tags/features/">Series</a><br>
+            
+        <a class="scur" href="https://bensuperpc.github.io/tutorial/canbus/">CAN bus under Linux (WIP)</a><br>
+            
+        <a href="https://bensuperpc.github.io/tutorial/ffmpeg/">Tutorial on FFMPEG (WIP)</a><br>
+            
+        <a href="https://bensuperpc.github.io/benchmark/webp/">Benchmarking Webp format (WIP)</a><br>
+            
+        <a href="https://bensuperpc.github.io/tutorial/rtl9210/">RTL9210 Firmware and Tools</a><br>
+            
+        <a href="https://bensuperpc.github.io/documentation/hardware/pc/ssd/">Comparison of SSDs</a><br>
+            
+        <a href="https://bensuperpc.github.io/documentation/hardware/pc/cpu/">Evolutions of CPUs (WIP)</a><br>
+            
+        <a href="https://bensuperpc.github.io/documentation/hardware/pc/gpu/">Mesa GPU drivers</a><br>
+            
+        <a href="https://bensuperpc.github.io/tutorial/kubernetes/">Deploy Traefik as a reverse proxy with Kubernetes</a><br>
+            
+        <a href="https://bensuperpc.github.io/tutorial/coverage/">C++ Code Coverage with CMake and GCOVR</a><br>
+      </div>
+      <div class="blockdiv sticky">
+        <a class="b s150" href="#top">Index</a>
+        <div>
+          <a href="#install-tools-for-can-bus-and-setup">Install tools for CAN bus and setup</a>
+        </div>
+        <div class="hpad">
+          <a href="#setup-virtual-interfaces"><small>- Setup virtual interfaces</small></a>
+        </div>
+        <div class="hpad">
+          <a href="#setup-hardware-interfaces"><small>- Setup hardware interfaces</small></a>
+        </div>
+        <div>
+          <a href="#receiving-data">Receiving data</a>
+        </div>
+        <div>
+          <a href="#sending-data">Sending data</a>
+        </div>
+        <div>
+          <a href="#remove-interfaces">Remove interfaces</a>
+        </div>
+        <div>
+          <a href="#sources">Sources</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <hr />
+    <div class="c">
+      <nav class="tpad"><div><a type="application/atom+xml" href="https://bensuperpc.github.io/atom.xml" target="_blank" rel="noopener" title="Bensuperpc Atom Feed"><i type="Button" class="svg rss" title="Bensuperpc Atom Feed"></i></a><a class="js m-protected" href="#YmVuc3VwZXJwY0BnbWFpbC5jb20=" target="_blank" rel="noopener" title="Mail"><i type="Button" class="svg mail" title="Mail"></i></a><a href="https://mastodon.social/@bensuperpc" target="_blank" title="Mastodon" rel="me noopener"><i type="Button" class="svg mastodon" title="Mastodon"></i></a><a href="https://discord.com/invite/etzX79VS" target="_blank" rel="noopener" title="Discord"><i type="Button" class="svg discord" title="Discord"></i></a><a href="https://twitter.com/bensuperpc/" target="_blank" rel="noopener" title="Twitter"><i type="Button" class="svg twitter" title="Twitter"></i></a><a href="https://github.com/bensuperpc/" target="_blank" rel="noopener" title="Github"><i type="Button" class="svg github" title="Github"></i></a><a href="https://pypi.org/user/bensuperpc/" target="_blank" rel="noopener" title="Python"><i type="Button" class="svg python" title="Python"></i></a><a href="https://hub.docker.com/u/bensuperpc/" target="_blank" rel="noopener" title="Docker"><i type="Button" class="svg docker" title="Docker"></i></a><a href="https://www.youtube.com/@bensuperpc" target="_blank" rel="noopener" title="YouTube"><i type="Button" class="svg youtube" title="YouTube"></i></a><a href="https://www.twitch.tv/bensuperpc/" target="_blank" rel="noopener" title="Twitch"><i type="Button" class="svg twitch" title="Twitch"></i></a><a href="https://www.buymeacoffee.com/bensuperpc/" target="_blank" rel="noopener" title="Buy Me A Coffee"><i type="Button" class="svg buymeacoffee" title="Buy Me A Coffee"></i></a><a href="https://t.me/bensuperpc/" target="_blank" rel="noopener" title="Telegram"><i type="Button" class="svg telegram" title="Telegram"></i></a></div></nav>
+      <nav class="vpad">
+        <a class="rpad s90" href="https://bensuperpc.github.io/about/"> About </a>
+        <a class="rpad s90" href="https://bensuperpc.github.io/contact/"> Contact </a>
+        <a class="rpad s90" href="https://bensuperpc.github.io/privacy/"> Privacy </a>
+        <a class="rpad s90" href="https://bensuperpc.github.io/sitemap.xml" target="_blank" rel="noopener"> Sitemap </a>
+      </nav>
+          
+      <p class="s80"> <span id="year">2026</span> Bensuperpc • <a rel="noopener" target="_blank" href="https://github.com/bensuperpc/bensuperpc.github.io">bensuperpc.github.io</a></p>
+      <p class="s90">Powered by <a href="https://www.getzola.org/" target="_blank">Zola</a> &#38; <a href="https://github.com/Jieiku/abridge/" target="_blank">Abridge</a> theme</p>
+    </div>
+  </footer>
+</body>
+</html>

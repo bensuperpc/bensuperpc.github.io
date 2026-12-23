@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>Bensuperpc - Firmware</title>
+    <subtitle>Bensuperpc website, talk about software and hardware stuff.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://bensuperpc.github.io/tags/firmware/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://bensuperpc.github.io"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2025-02-20T00:00:00+00:00</updated>
+    <id>https://bensuperpc.github.io/tags/firmware/atom.xml</id>
+    <entry xml:lang="en">
+        <title>RTL9210 Firmware and Tools</title>
+        <published>2025-02-20T00:00:00+00:00</published>
+        <updated>2025-02-20T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Bensuperpc</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://bensuperpc.github.io/tutorial/rtl9210/"/>
+        <id>https://bensuperpc.github.io/tutorial/rtl9210/</id>
+        
+        <content type="html" xml:base="https://bensuperpc.github.io/tutorial/rtl9210/">&lt;h1 id=&quot;rtl9210&quot;&gt;RTL9210&lt;/h1&gt;
+&lt;p&gt;Firmware and tools for &lt;strong&gt;RTL9210&lt;/strong&gt; and &lt;strong&gt;RTL9210B&lt;/strong&gt; USB to NVMe/SATA bridge controller. They are provided by &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.station-drivers.com&quot;&gt;station-drivers.com&lt;/a&gt;, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.realtek.com&quot;&gt;Realtek&lt;/a&gt;, etc.&lt;/p&gt;
+&lt;p&gt;Don&#39;t hesitate to support &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.station-drivers.com&quot;&gt;station-drivers.com&lt;/a&gt;, they are a great source for drivers and firmware.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;All procedures described in this Git repository are at your own risk. In case of software issues, you can find some solutions in the &lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/#unbrick&quot;&gt;Unbrick&lt;/a&gt; section.&lt;/strong&gt;&lt;/p&gt;
+&lt;h2 id=&quot;table-of-contents&quot;&gt;Table of Contents&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/#firmware&quot;&gt;Firmware&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/#chipset-list&quot;&gt;Chipset List&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/#files-and-folders&quot;&gt;Files and Folders&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/#supported-devices&quot;&gt;Supported Devices&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/#how-to-flash-the-firmware&quot;&gt;How to Flash the Firmware&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/#configuration&quot;&gt;Configuration&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/#create-your-own-configuration&quot;&gt;Create your own configuration&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/#unbrick&quot;&gt;Unbrick&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/#firmware-changelog&quot;&gt;Firmware changelog&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/#contribute&quot;&gt;Contribute&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/#sources&quot;&gt;Sources&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;firmware&quot;&gt;Firmware&lt;/h2&gt;
+&lt;p&gt;The table below lists all known firmware versions available in this git repository&#39;s &lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/firmware&quot;&gt;firmware&lt;/a&gt; folder.&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Firmware version&lt;/th&gt;&lt;th&gt;RTL9201(A)&lt;/th&gt;&lt;th&gt;RTL9210(A)&lt;/th&gt;&lt;th&gt;RTL9210B&lt;/th&gt;&lt;th&gt;RTL9220A&lt;/th&gt;&lt;th&gt;Links&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;1.20.12&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❌&lt;/td&gt;&lt;td&gt;❌&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210_fw%20(Version%201.20.12).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.23.5&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;❌&lt;/td&gt;&lt;td&gt;Not found yet&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.23.9&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❌&lt;/td&gt;&lt;td&gt;❌&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210_fw%20(Version%201.23.9).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.23.15&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❌&lt;/td&gt;&lt;td&gt;❌&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210_fw%20(Version%201.23.15).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.25.7&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❌&lt;/td&gt;&lt;td&gt;❌&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210_fw%20(Version%201.25.7).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.25.14&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❌&lt;/td&gt;&lt;td&gt;❌&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210_fw%20(Version%201.25.14).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.25.18&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;❌&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210_fw%20(Version%201.25.18).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.27.24&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❌&lt;/td&gt;&lt;td&gt;❌&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210_fw%20(Version%201.27.24).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.27.25&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❌&lt;/td&gt;&lt;td&gt;❌&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210_fw%20(Version%201.27.25).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.28.17&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❌&lt;/td&gt;&lt;td&gt;❌&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210_fw%20(Version%201.28.17).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.29.8&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❌&lt;/td&gt;&lt;td&gt;❌&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210_fw%20(Version%201.29.8).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.29.12&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❌&lt;/td&gt;&lt;td&gt;❌&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210_fw%20(Version%201.29.12).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.29.12.011122&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210AB_fw%20(Version%201.29.12.011122).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.29.391&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❌&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210_fw%20(Version%201.29.391).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.30.17&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210B_fw%20(Version%201.30.17).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.30.21.070622&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210AB_fw%20(Version%201.30.21.070622).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.30.24.030822&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210B_fw%20(Version%201.30.24.030822).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.30.28.081022&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210B_fw%20(Version%201.30.28.081022).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.31.17.102022&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210B_fw%20(Version%201.31.17.102022).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.31.17.102022 (2)&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210B_fw%20(Version%201.31.17.102022%20(2)).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.32.16.010923&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210B_fw%20(Version%201.32.16.010923).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.32.45.041323&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210B_fw%20(Version%201.32.45.041323).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.32.49.140423&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210B_fw%20(Version%201.32.49.140423).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.32.49.140423 (Lcd)&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210B_fw%20(Version%201.32.49.140423%20(Lcd)).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.32.68.062623&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210B_fw%20(Version%201.32.68.062623).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.32.87.082923&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210B_fw%20(Version%201.32.87.082923).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.32.901.120722&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210B_fw%20(Version%201.32.901.120722).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.33.5.100623&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;-&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.33.7.191023&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;❌&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210B_fw%20(Version%201.33.7.191023).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.33.44.011824&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210B_fw%20(Version%201.33.44.011824).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.33.98.090324&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;❌&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210B_fw%20(Version%201.33.98.090324).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.34.29.011325&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;❌&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210B_fw1.34.29(station-drivers.com).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.34.39.032625&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;❌&lt;/td&gt;&lt;td&gt;✅&lt;/td&gt;&lt;td&gt;❓&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/rtl9210/blob/main/firmware/realtek_rtl9210B_fw1.34.39(station-drivers.com).zip&quot;&gt;Download&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h2 id=&quot;chipset-list&quot;&gt;Chipset List&lt;/h2&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Hardware&lt;/th&gt;&lt;th&gt;USB&lt;/th&gt;&lt;th&gt;PCIe/NVMe&lt;/th&gt;&lt;th&gt;SATA&lt;/th&gt;&lt;th&gt;Others features&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;RTL9201(A)&lt;/td&gt;&lt;td&gt;3.x 10Gbps&lt;/td&gt;&lt;td&gt;-&lt;/td&gt;&lt;td&gt;SATA 3&lt;/td&gt;&lt;td&gt;Many bugs&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;RTL9201R&lt;/td&gt;&lt;td&gt;3.x 10Gbps&lt;/td&gt;&lt;td&gt;-&lt;/td&gt;&lt;td&gt;SATA 3&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;RTL9210(A)&lt;/td&gt;&lt;td&gt;3.x 10Gbps&lt;/td&gt;&lt;td&gt;3.0x2&lt;/td&gt;&lt;td&gt;SATA 3&lt;/td&gt;&lt;td&gt;Some enclosure only support NVMe or SATA&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;RTL9210VA&lt;/td&gt;&lt;td&gt;3.x 10Gbps&lt;/td&gt;&lt;td&gt;3.0x2&lt;/td&gt;&lt;td&gt;SATA 3&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;RTL9210B&lt;/td&gt;&lt;td&gt;3.x 10Gbps&lt;/td&gt;&lt;td&gt;3.0x2&lt;/td&gt;&lt;td&gt;SATA 3&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.realtek.com/Product/Index?id=4075&amp;amp;cate_id=786&quot;&gt;RTL9210B-CG&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;RTL9210VB&lt;/td&gt;&lt;td&gt;3.x 10Gbps&lt;/td&gt;&lt;td&gt;3.0x2&lt;/td&gt;&lt;td&gt;SATA 3&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;RTL9210BPD&lt;/td&gt;&lt;td&gt;3.x 10Gbps&lt;/td&gt;&lt;td&gt;3.0x2&lt;/td&gt;&lt;td&gt;SATA 3&lt;/td&gt;&lt;td&gt;Power Delivery support, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.realtek.com/Product/Index?id=4076&amp;amp;cate_id=786&quot;&gt;RTL9210BPD-CG&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;RTL9220 (A)&lt;/td&gt;&lt;td&gt;3.2 20Gbps&lt;/td&gt;&lt;td&gt;3.0x4 ?&lt;/td&gt;&lt;td&gt;-&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;RTL9220VA&lt;/td&gt;&lt;td&gt;3.2 20Gbps ?&lt;/td&gt;&lt;td&gt;3.0x4 ?&lt;/td&gt;&lt;td&gt;-&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;RTL9220DP&lt;/td&gt;&lt;td&gt;3.2 40Gbps&lt;/td&gt;&lt;td&gt;3.0x4&lt;/td&gt;&lt;td&gt;-&lt;/td&gt;&lt;td&gt;RAID0, RAID1&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h2 id=&quot;files-and-folders&quot;&gt;Files and Folders&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/configure&quot;&gt;configure&lt;/a&gt;: All configurations for each device.&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/dump&quot;&gt;dump&lt;/a&gt;: All dumps for each device.&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/firmware&quot;&gt;firmware&lt;/a&gt;: All found firmware.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;supported-devices&quot;&gt;Supported Devices&lt;/h2&gt;
+&lt;p&gt;There are dozens of devices with the RTL9210B, I have gathered in this git repository some firmware configs found on the &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.station-drivers.com/index.php/en/forum/enclosures-nvme-sata-usb-3-x/76-nvme-usb-drives-realtek-rtl9210-rtl9220-firmware-version-1-xx?start=0&quot;&gt;www.station-drivers.com&lt;/a&gt; forums.&lt;/p&gt;
+&lt;p&gt;You can check in the &lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/configure&quot;&gt;configure&lt;/a&gt; folder or use values from the &lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/dump&quot;&gt;dump&lt;/a&gt; folder to create your own configuration.&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Brand&lt;/th&gt;&lt;th&gt;Model&lt;/th&gt;&lt;th&gt;Controller&lt;/th&gt;&lt;th&gt;config file&lt;/th&gt;&lt;th&gt;dump&lt;/th&gt;&lt;th&gt;Notes&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Fideco&lt;/td&gt;&lt;td&gt;M211CP&lt;/td&gt;&lt;td&gt;RTL9210B&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/configure/FIDECO_M211CP.cfg&quot;&gt;config&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/dump/FIDECO_M211CP.txt&quot;&gt;dump&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Inateck&lt;/td&gt;&lt;td&gt;FE2025&lt;/td&gt;&lt;td&gt;RTL9210B&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/configure/RTL9210B_CG_INATEK_FE2025_N1.cfg&quot;&gt;config&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/dump/INATEK_FE2025_N1.txt&quot;&gt;dump&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Sabrent&lt;/td&gt;&lt;td&gt;EC-SNVE&lt;/td&gt;&lt;td&gt;RTL9210B&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/configure/RTL9210B_CG_SABRANT_EC-SNVE.cfg&quot;&gt;config&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Mokin&lt;/td&gt;&lt;td&gt;MOUD0501&lt;/td&gt;&lt;td&gt;RTL9210B&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/dump/MOKiN.txt&quot;&gt;dump&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Ugreen&lt;/td&gt;&lt;td&gt;CM559&lt;/td&gt;&lt;td&gt;RTL9210B&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/configure/RTL9210B_CG_UGREEN.cfg&quot;&gt;config&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/dump/UGREEN.txt&quot;&gt;dump&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;SmallRig&lt;/td&gt;&lt;td&gt;SD-01&lt;/td&gt;&lt;td&gt;RTL9210B&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/dump/SMALLRIG_SD-01.txt&quot;&gt;dump&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;MKUO&lt;/td&gt;&lt;td&gt;SD-01&lt;/td&gt;&lt;td&gt;RTL9210(B ?)&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Orico&lt;/td&gt;&lt;td&gt;M2PJM-C3&lt;/td&gt;&lt;td&gt;RTL9210(B ?)&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/dump/ORICO_M2PJM-C3.txt&quot;&gt;dump&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Orico&lt;/td&gt;&lt;td&gt;PWDM2-G2(A)&lt;/td&gt;&lt;td&gt;RTL9210B&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/configure/RTL9210B_CG_ORICO_PWDM2-G2.cfg&quot;&gt;config&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/dump/ORICO_PWDM2-G2.txt&quot;&gt;dump&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Unionsime&lt;/td&gt;&lt;td&gt;MD202&lt;/td&gt;&lt;td&gt;RTL9210B&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/configure/RTL9210B_CG_UNIONSINE_MD202.cfg&quot;&gt;config&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/dump/UNIONSINE_MD202.txt&quot;&gt;dump&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;UniAccessories&lt;/td&gt;&lt;td&gt;?&lt;/td&gt;&lt;td&gt;RTL9210B&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/configure/RTL9210B_CG_UniAccessories.cfg&quot;&gt;config&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/dump/UniAccessories.txt&quot;&gt;dump&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h2 id=&quot;how-to-flash-the-firmware&quot;&gt;How to Flash the Firmware&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Warning: Flashing the firmware can brick or permanently damage your device. Do it at your own risk. The author of this Git repository is not responsible for any damage to your device. If you brick your device, you can try to unbrick it with the &lt;a href=&quot;https://bensuperpc.github.io/tutorial/rtl9210/#unbrick&quot;&gt;Unbrick&lt;/a&gt; section.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Info: The firmware update tool is only available for Windows and does not work well on Linux with Wine or in a virtual machine.&lt;/strong&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Download the &lt;strong&gt;correct&lt;/strong&gt; and latest firmware and tools from the &lt;code&gt;firmware&lt;/code&gt; folder.&lt;/li&gt;
+&lt;li&gt;Extract the archive.&lt;/li&gt;
+&lt;li&gt;Connect the device to the computer.&lt;/li&gt;
+&lt;li&gt;Launch the firmware update tool (such as UTHSB_MPtool) provided in the firmware archive.&lt;/li&gt;
+&lt;li&gt;Dump your device configuration with the firmware update tool and save it.&lt;/li&gt;
+&lt;li&gt;Disconnect the enclosure from the computer.&lt;/li&gt;
+&lt;li&gt;Remove the NVMe/SATA drive.&lt;/li&gt;
+&lt;li&gt;Reconnect the device to the computer.&lt;/li&gt;
+&lt;li&gt;Copy the configuration file (&lt;code&gt;.cfg&lt;/code&gt;) of your device from the &lt;strong&gt;configure folder&lt;/strong&gt; to the &lt;strong&gt;configure folder&lt;/strong&gt; where the firmware update tool is located.&lt;/li&gt;
+&lt;li&gt;Change the &lt;code&gt;SERIAL&lt;/code&gt; in the configuration file to match your dump file &lt;strong&gt;if it is defined&lt;/strong&gt;. (Optional but recommended)&lt;/li&gt;
+&lt;li&gt;Comment out the &lt;code&gt;DISK_IPS_THRES&lt;/code&gt; with a &lt;code&gt;;&lt;/code&gt; in the configuration file. (Optional but recommended)&lt;/li&gt;
+&lt;li&gt;Launch the firmware update tool (such as UTHSB_MPtool) provided in the firmware archive.&lt;/li&gt;
+&lt;li&gt;Select the configuration file (&lt;code&gt;.cfg&lt;/code&gt;) of your device.&lt;/li&gt;
+&lt;li&gt;Click on the flash/update device button and wait until the process is finished.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&quot;configuration&quot;&gt;Configuration&lt;/h2&gt;
+&lt;p&gt;This section describes how to configure (in cfg files) the firmware for your device, all configurations are in the &lt;code&gt;configure&lt;/code&gt; folder or use values from the &lt;code&gt;dump&lt;/code&gt; folder to create your own configuration.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Each configuration are unique to the device, your enclosure may not work properly if you have not the right configuration.&lt;/strong&gt;&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Variable name&lt;/th&gt;&lt;th&gt;Value example&lt;/th&gt;&lt;th&gt;Description&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;U2PHY&lt;/td&gt;&lt;td&gt;02 f4 9b e0 e1&lt;/td&gt;&lt;td&gt;USB 2.0 Physical Layer settings&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;U3PHY&lt;/td&gt;&lt;td&gt;02 d4 09 00 d5 00 80&lt;/td&gt;&lt;td&gt;USB 3.0 Physical Layer settings&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;VID&lt;/td&gt;&lt;td&gt;0x0bda&lt;/td&gt;&lt;td&gt;Vendor ID&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;PID&lt;/td&gt;&lt;td&gt;0x9210&lt;/td&gt;&lt;td&gt;Product ID&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;MANUFACTURE&lt;/td&gt;&lt;td&gt;&quot;Unionsine&quot;&lt;/td&gt;&lt;td&gt;Manufacturer name&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;PRODUCT&lt;/td&gt;&lt;td&gt;&quot;MD202&quot;&lt;/td&gt;&lt;td&gt;Product name&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;SERIAL&lt;/td&gt;&lt;td&gt;&quot;012345679545&quot;&lt;/td&gt;&lt;td&gt;Serial number, 12 characters and unique per device&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;SCSI_PRODUCT&lt;/td&gt;&lt;td&gt;&quot;Unionsine MD202 &quot;&lt;/td&gt;&lt;td&gt;SCSI Product name&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;SCSI_VENDOR&lt;/td&gt;&lt;td&gt;&quot;n/a&quot;&lt;/td&gt;&lt;td&gt;SCSI Vendor name&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;CFEXPRESS&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;Enable CFExpress card reader (Always 0x0)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;USB_SELF_PWR&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;If the device is self-powered ?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;LED&lt;/td&gt;&lt;td&gt;0x1&lt;/td&gt;&lt;td&gt;Set to 0x1 if the device has a LED&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;DISK_HOTPLUG&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;Anable device supports hot-plugging (Very often 0x0)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;PINMUX1&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;Pin multiplexing settings (first set)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;PINMUX2&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;Pin multiplexing settings (second set)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;U2_MAXPWR&lt;/td&gt;&lt;td&gt;0xfa&lt;/td&gt;&lt;td&gt;USB 2.0 mode maximum power&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;U3_MAXPWR&lt;/td&gt;&lt;td&gt;0x70&lt;/td&gt;&lt;td&gt;USB 3.0 mode maximum power&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ASPMDIS&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;Enable or disable active power management&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;PCIE_REFCLK&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;PCIe reference clock&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;PCIE_PWRCUT_THRES&lt;/td&gt;&lt;td&gt;0x5&lt;/td&gt;&lt;td&gt;Suspends the PCIe power after 5 minutes of idle time  (1 unit = 1 minute),, it recommended to comment this line&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;DISK_IPS_THRES&lt;/td&gt;&lt;td&gt;0x1&lt;/td&gt;&lt;td&gt;Responsible for powering down the PCI bus after a timeout to conserve energy&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;SWR_1_2V&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;EN_U1U2&lt;/td&gt;&lt;td&gt;0x1&lt;/td&gt;&lt;td&gt;Set to 0x1 to enable USB 3.0 Link Power Management&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;EN_UPS&lt;/td&gt;&lt;td&gt;0x1&lt;/td&gt;&lt;td&gt;Enable USB Power Saving ?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;PD&lt;/td&gt;&lt;td&gt;0x1&lt;/td&gt;&lt;td&gt;Power Down&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;CUSTOMIZED_LED&lt;/td&gt;&lt;td&gt;02 01 07&lt;/td&gt;&lt;td&gt;To customize the LED behavior&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;SUSPEND_LED_OFF&lt;/td&gt;&lt;td&gt;0x1&lt;/td&gt;&lt;td&gt;?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;FORCE_USB_SPEED&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;Force specific USB speed ?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;FORCE_PCIE_SPEED&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;Force specific PCIe speed ?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;FORCE_USB_QUIRK&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;FORCE_PCIE_QUIRK&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;FAN&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;Set to 0x1 if the device has a fan&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;DIS_SHOW_EMPTY_DISK&lt;/td&gt;&lt;td&gt;0x1&lt;/td&gt;&lt;td&gt;Set to 0x1 to show the enclosure when no NVMe/SATA drive is connected&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;FORCE_SATA_NORMAL_DMA&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;Force SATA to use normal DMA&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;RM_INTERNAL_RD&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;HS_AUTO_SWITCH&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;UART_DBG_PIN&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;UART Debug pin&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;UART_BAUD_RATE&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;UART Baud rate&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;FINGER_PRINT_EN&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;Enable fingerprint authentication&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;CUSTOMIZED_DISK_IDENTIFY&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;HW_LED_CFG&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;CDROM_CFG&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;SUPPORT_HID&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;LATE_INIT_DISK&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;SCSI_WP_PIN&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;Write Protect SCSI pin ?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;SD_MMC_TYPE&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;FORCE_PORT_TYPE&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;BCDDEVICE&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;SUSPEND_DISK_OFF&lt;/td&gt;&lt;td&gt;0x7&lt;/td&gt;&lt;td&gt;?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;SCSI_WB_PIN&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;CUSTOMIZED_FEATURE&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;PERIPH_API&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;RAID_CFG&lt;/td&gt;&lt;td&gt;0x0&lt;/td&gt;&lt;td&gt;?&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h2 id=&quot;create-your-own-configuration&quot;&gt;Create your own configuration&lt;/h2&gt;
+&lt;p&gt;To create your own configuration, you can use the &lt;code&gt;dump&lt;/code&gt; folder to get the values of your device.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Find the dump file of your device in the &lt;code&gt;dump&lt;/code&gt; folder or on the internet.&lt;/li&gt;
+&lt;li&gt;Create a new file in the &lt;code&gt;configure&lt;/code&gt; folder with the name of your device and the extension &lt;code&gt;.cfg&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Copy the content of the dump file into the new file.&lt;/li&gt;
+&lt;li&gt;Remove the first 3 lines of the dump file. These lines start with a line of &lt;code&gt;*&lt;/code&gt;, contain the device name on the second line, and have another line of &lt;code&gt;*&lt;/code&gt; on the third line.&lt;/li&gt;
+&lt;li&gt;Remove variables with a value of &lt;code&gt;n/a&lt;/code&gt;. (Optional)&lt;/li&gt;
+&lt;li&gt;Replace &lt;code&gt;:&lt;/code&gt; with &lt;code&gt;=&lt;/code&gt; for variable definitions.&lt;/li&gt;
+&lt;li&gt;Comment &lt;code&gt;DISK_IPS_THRES&lt;/code&gt; by changing it to &lt;code&gt;;DISK_IPS_THRES = 0x1&lt;/code&gt; if you want. (Optional)&lt;/li&gt;
+&lt;li&gt;Launch the firmware update tool (such as UTHSB_MPtool), select the new configuration file, and flash it.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&quot;unbrick&quot;&gt;Unbrick&lt;/h2&gt;
+&lt;p&gt;When you have bricked your device, you can try to unbrick it with the following steps:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Disconnect the device from the computer and remove the NVMe/SATA drive.&lt;/li&gt;
+&lt;li&gt;Disassemble the enclosure and locate the flash chip, which is usually an 8-pin 2x3 mm chip. The chip might be labeled P25Q40SH, FM25Q04A, PUYA P25D40H, or FM25Q04A.&lt;/li&gt;
+&lt;li&gt;Find the datasheet for the flash chip, and locate the CS# and VCC pin or CS# and Hardware Reset pin. Generally, VCC is pin 8 and CS# is pin 1.&lt;/li&gt;
+&lt;li&gt;Short the CS# and VCC pin, or better, use an SPI programmer like the CH341A. If using an SPI programmer, you can skip the next steps and directly flash the firmware.&lt;/li&gt;
+&lt;li&gt;Launch the Realtek firmware update tool (such as UTHSB_MPtool).&lt;/li&gt;
+&lt;li&gt;Connect the enclosure to the computer and keep the pins shorted. Keep the pins shorted for 10-15 seconds or until the device is recognized by the computer or the Realtek firmware update tool.&lt;/li&gt;
+&lt;li&gt;Launch the Realtek firmware update tool (such as UTHSB_MPtool).&lt;/li&gt;
+&lt;li&gt;Click on the flash/update device button and wait until the process is finished.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;img src=&quot;https://raw.githubusercontent.com/bensuperpc/rtl9210/refs/heads/main/image/imageFlash.jpg&quot; alt=&quot;image&quot; /&gt;&lt;/p&gt;
+&lt;h2 id=&quot;firmware-changelog&quot;&gt;Firmware changelog&lt;/h2&gt;
+&lt;h3 id=&quot;1-23-9-100520-05-10-2020&quot;&gt;1.23.9.100520 05/10/2020&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Add customized command.&lt;/li&gt;
+&lt;li&gt;Fix SATA USB powercut resume issue.&lt;/li&gt;
+&lt;li&gt;Fix SATA reset issue if disk is lost.&lt;/li&gt;
+&lt;li&gt;Update Kinsea KS10 LED behavior.&lt;/li&gt;
+&lt;li&gt;Fix Fulllink macbook disk speed test issue.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;1-23-5-09320-03-09-2020&quot;&gt;1.23.5.09320 03/09/2020&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Support USB HID interface.&lt;/li&gt;
+&lt;li&gt;Improve the compatibility for RTL9210B.&lt;/li&gt;
+&lt;li&gt;Support RTL9210C_PD/RTL9210C_CG.&lt;/li&gt;
+&lt;li&gt;Improve the compatibility for cdrom feature.&lt;/li&gt;
+&lt;li&gt;Add Orico customized sleep RGB LED behavior.&lt;/li&gt;
+&lt;li&gt;Support security api.&lt;/li&gt;
+&lt;li&gt;Add Kinsea KS10 LED behavior.&lt;/li&gt;
+&lt;li&gt;Add IOmaster M204 LED behavior.&lt;/li&gt;
+&lt;li&gt;Add LED SSI_6431_fp LED behavior.&lt;/li&gt;
+&lt;li&gt;Improve opal compatibility.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;1-27-25-072921-29-07-2021&quot;&gt;1.27.25.072921 29/07/2021&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;This firmware update aims to improve stability with Samsung 980 Pro and Western Digital SN550 NVMe SSDs.&lt;/li&gt;
+&lt;li&gt;The power LED behavior is also improved on Windows, and Intel based Mac systems:
+now when safely ejected the power LED should turn off ( it may blink slowly )
+indicating the drive may be safely unplugged from the computer.This update
+is recommended for uses who have experienced connectivity problems with Samsung 980 Pro or Western Digital SN550 NVMe SSDs.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;1-29-8-122921&quot;&gt;1.29.8.122921 ?&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Fix problem If your HDD/SSD could not be detected or kept disconnected from your Mac&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;1-29-12-011122&quot;&gt;1.29.12.011122 ?&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Fix Compatibility with Samsung M.2 SSDs und Samsung Data Migration Tool&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;1-30-17-070622&quot;&gt;1.30.17.070622 ?&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Fix slow speed issue.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;1-30-21-070622&quot;&gt;1.30.21.070622 ?&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Has improved random 4K read performance.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;1-31-17-102022&quot;&gt;1.31.17.102022 ?&lt;/h3&gt;
+&lt;h3 id=&quot;1-32-16-010923&quot;&gt;1.32.16.010923 ?&lt;/h3&gt;
+&lt;h3 id=&quot;1-32-45-041323&quot;&gt;1.32.45.041323 ?&lt;/h3&gt;
+&lt;h3 id=&quot;1-32-49-140423&quot;&gt;1.32.49.140423 ?&lt;/h3&gt;
+&lt;h3 id=&quot;1-32-68-062623-28-06-2023&quot;&gt;1.32.68.062623 28/06/2023&lt;/h3&gt;
+&lt;h3 id=&quot;1-32-87-082923-29-08-2023&quot;&gt;1.32.87.082923 29/08/2023&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Addresses USB link instability seen in some SSD models when used in conjunction with Linux-based PCs, including the Solidigm P41 Plus. This update includes compatibility fixes in certain scenarios, including use with the Samsung 980 Pro&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;1-32-901-120722&quot;&gt;1.32.901.120722 ?&lt;/h3&gt;
+&lt;h3 id=&quot;1-33-5-100623&quot;&gt;1.33.5.100623 ?&lt;/h3&gt;
+&lt;h3 id=&quot;1-33-7-191023-19-10-2023&quot;&gt;1.33.7.191023 19/10/2023&lt;/h3&gt;
+&lt;h3 id=&quot;1-33-44-011824-18-01-2024&quot;&gt;1.33.44.011824 18/01/2024&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Improved Compatibility&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;1-33-98-090324-03-09-2024&quot;&gt;1.33.98.090324 03/09/2024&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Improved speed on some SSDs (more info &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.station-drivers.com/index.php/en/forum/enclosures-nvme-sata-usb-3-x/632-realtek-rtl9210b-nvme-usb-3-1-controller-firmware-version-1-33-98-090324&quot;&gt;www.station-drivers.com&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;1-34-29-011325-04-01-2025&quot;&gt;1.34.29.011325 04/01/2025&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Fixes an issue with random SSD disconnection&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;1-34-39-032625-13-01-2025&quot;&gt;1.34.39.032625 13/01/2025&lt;/h3&gt;
+&lt;h2 id=&quot;contribute&quot;&gt;Contribute&lt;/h2&gt;
+&lt;p&gt;Don&#39;t hesitate to contribute to this git repository by creating a pull request or by contacting me by email: &lt;strong&gt;bensuperpc [at] gmail.com&lt;/strong&gt; (I didn&#39;t accept exec files for security reasons).&lt;/p&gt;
+&lt;h2 id=&quot;sources&quot;&gt;Sources&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.station-drivers.com/index.php/en/forum/enclosures-nvme-sata-usb-3-x/76-nvme-usb-drives-realtek-rtl9210-rtl9220-firmware-version-1-xx?start=0&quot;&gt;www.station-drivers.com&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.station-drivers.com/index.php/en/forum/enclosures-nvme-sata-usb-3-x/76-nvme-usb-drives-realtek-rtl9210-rtl9220-firmware-version-1-xx?start=60#718&quot;&gt;Configuration&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://downloads.sabrent.com/product/ec-snve-firmware-update/?wpdmdl=370&amp;amp;refresh=624f7332be18e1649374002&amp;amp;ind=1649290344652&amp;amp;filename=EC-SNVE%20-%20Firmware%20Update%20-%20Windows.zip&quot;&gt;Sabrent EC-SNVE firmware&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+        
+    </entry>
+</feed>
