@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>Bensuperpc - PCIe</title>
+    <subtitle>Bensuperpc website, talk about software and hardware stuff.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://blog.bensuperpc.org/tags/pcie/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://blog.bensuperpc.org"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2025-02-23T00:00:00+00:00</updated>
+    <id>https://blog.bensuperpc.org/tags/pcie/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Comparison of SSDs</title>
+        <published>2025-02-23T00:00:00+00:00</published>
+        <updated>2025-02-23T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Bensuperpc</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://blog.bensuperpc.org/documentation/hardware/pc/ssd/"/>
+        <id>https://blog.bensuperpc.org/documentation/hardware/pc/ssd/</id>
+        
+        <content type="html" xml:base="https://blog.bensuperpc.org/documentation/hardware/pc/ssd/">&lt;h2 id=&quot;introduction&quot;&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;A comparison of SSDs of different brands and models.&lt;/p&gt;
+&lt;h2 id=&quot;samsung-ssd-nvme&quot;&gt;Samsung SSD NVMe&lt;/h2&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;&lt;strong&gt;Model&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;Release&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;NVMe&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;PCIe&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;Consumption&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;Perfs R/W&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;IOPS (R/W)&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;Capacity&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;Memory type&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;TBW (1TB)&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;Memory&lt;/strong&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Samsung 950 Pro&lt;/td&gt;&lt;td&gt;2015&lt;/td&gt;&lt;td&gt;1.1&lt;/td&gt;&lt;td&gt;3.0 x4&lt;/td&gt;&lt;td&gt;5.7W / 0.03W&lt;/td&gt;&lt;td&gt;2.5 / 1.5 GB/s&lt;/td&gt;&lt;td&gt;300K / 110K&lt;/td&gt;&lt;td&gt;256 GB - 512 GB&lt;/td&gt;&lt;td&gt;MLC&lt;/td&gt;&lt;td&gt;400 (512 GB)&lt;/td&gt;&lt;td&gt;0.5 GB LPDDR3&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Samsung 960 Evo&lt;/td&gt;&lt;td&gt;2016&lt;/td&gt;&lt;td&gt;1.2&lt;/td&gt;&lt;td&gt;3.0 x4&lt;/td&gt;&lt;td&gt;5.7W / 0.04W&lt;/td&gt;&lt;td&gt;3.2 / 1.9 GB/s&lt;/td&gt;&lt;td&gt;380K / 360K&lt;/td&gt;&lt;td&gt;250 GB - 1 TB&lt;/td&gt;&lt;td&gt;TLC&lt;/td&gt;&lt;td&gt;400 TBW&lt;/td&gt;&lt;td&gt;0.5-1 GB LPDDR3&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Samsung 960 Pro&lt;/td&gt;&lt;td&gt;2016&lt;/td&gt;&lt;td&gt;1.2&lt;/td&gt;&lt;td&gt;3.0 x4&lt;/td&gt;&lt;td&gt;5.7W / 0.04W&lt;/td&gt;&lt;td&gt;3.5 / 2.1 GB/s&lt;/td&gt;&lt;td&gt;500K / 450K&lt;/td&gt;&lt;td&gt;512 GB - 2 TB&lt;/td&gt;&lt;td&gt;MLC&lt;/td&gt;&lt;td&gt;800 TBW&lt;/td&gt;&lt;td&gt;0.5-2 GB LPDDR3&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Samsung 970 Evo&lt;/td&gt;&lt;td&gt;2018&lt;/td&gt;&lt;td&gt;1.3&lt;/td&gt;&lt;td&gt;3.0 x4&lt;/td&gt;&lt;td&gt;6W / 0.05W&lt;/td&gt;&lt;td&gt;3.5 / 2.5 GB/s&lt;/td&gt;&lt;td&gt;500K / 480K&lt;/td&gt;&lt;td&gt;250 GB - 2 TB&lt;/td&gt;&lt;td&gt;TLC&lt;/td&gt;&lt;td&gt;600 TBW&lt;/td&gt;&lt;td&gt;0.5-2 GB LPDDR3&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Samsung 970 Evo Plus&lt;/td&gt;&lt;td&gt;2019&lt;/td&gt;&lt;td&gt;1.3&lt;/td&gt;&lt;td&gt;3.0 x4&lt;/td&gt;&lt;td&gt;6W / 0.05W&lt;/td&gt;&lt;td&gt;3.5 / 3.3 GB/s&lt;/td&gt;&lt;td&gt;620K / 560K&lt;/td&gt;&lt;td&gt;250 GB - 2 TB&lt;/td&gt;&lt;td&gt;TLC&lt;/td&gt;&lt;td&gt;600 TBW&lt;/td&gt;&lt;td&gt;0.5-2 GB LPDDR3&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Samsung 970 Pro&lt;/td&gt;&lt;td&gt;2018&lt;/td&gt;&lt;td&gt;1.3&lt;/td&gt;&lt;td&gt;3.0 x4&lt;/td&gt;&lt;td&gt;5.7W / 0.05W&lt;/td&gt;&lt;td&gt;3.5 / 2.7 GB/s&lt;/td&gt;&lt;td&gt;500K / 500K&lt;/td&gt;&lt;td&gt;512 GB - 1 TB&lt;/td&gt;&lt;td&gt;MLC&lt;/td&gt;&lt;td&gt;1200 TBW&lt;/td&gt;&lt;td&gt;0.5-1 GB LPDDR3&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Samsung 980&lt;/td&gt;&lt;td&gt;2021&lt;/td&gt;&lt;td&gt;1.4&lt;/td&gt;&lt;td&gt;3.0 x4&lt;/td&gt;&lt;td&gt;4.6W / 0.05W&lt;/td&gt;&lt;td&gt;3.5 / 3.0 GB/s&lt;/td&gt;&lt;td&gt;500K / 480K&lt;/td&gt;&lt;td&gt;250 GB - 1 TB&lt;/td&gt;&lt;td&gt;TLC&lt;/td&gt;&lt;td&gt;600 TBW&lt;/td&gt;&lt;td&gt;-&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Samsung 980 Pro&lt;/td&gt;&lt;td&gt;2020&lt;/td&gt;&lt;td&gt;1.3c&lt;/td&gt;&lt;td&gt;4.0 x4&lt;/td&gt;&lt;td&gt;6.2W / 0.05W&lt;/td&gt;&lt;td&gt;7.0 / 5.1 GB/s&lt;/td&gt;&lt;td&gt;1000K / 1000K&lt;/td&gt;&lt;td&gt;250 GB - 2 TB&lt;/td&gt;&lt;td&gt;TLC&lt;/td&gt;&lt;td&gt;600 TBW&lt;/td&gt;&lt;td&gt;0.5-2 GB LPDDR3&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Samsung 990 Evo&lt;/td&gt;&lt;td&gt;2024&lt;/td&gt;&lt;td&gt;2.0&lt;/td&gt;&lt;td&gt;4.0 x4/5.0 x2&lt;/td&gt;&lt;td&gt;5.5W  / 0.05W&lt;/td&gt;&lt;td&gt;5.0 / 4.2 GB/s&lt;/td&gt;&lt;td&gt;700K / 800K&lt;/td&gt;&lt;td&gt;1 TB - 2 TB&lt;/td&gt;&lt;td&gt;TLC&lt;/td&gt;&lt;td&gt;600 TBW&lt;/td&gt;&lt;td&gt;-&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Samsung 990 Evo Plus&lt;/td&gt;&lt;td&gt;2024&lt;/td&gt;&lt;td&gt;2.0&lt;/td&gt;&lt;td&gt;4.0 x4/5.0 x2&lt;/td&gt;&lt;td&gt;5.5W  / 0.05W&lt;/td&gt;&lt;td&gt;7.1 / 6.3 GB/s&lt;/td&gt;&lt;td&gt;850K / 1350K&lt;/td&gt;&lt;td&gt;1 TB - 4 TB&lt;/td&gt;&lt;td&gt;TLC&lt;/td&gt;&lt;td&gt;600 TBW&lt;/td&gt;&lt;td&gt;-&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Samsung 990 Pro&lt;/td&gt;&lt;td&gt;2022&lt;/td&gt;&lt;td&gt;2.0&lt;/td&gt;&lt;td&gt;4.0 x4&lt;/td&gt;&lt;td&gt;5.5W  / 0.05W&lt;/td&gt;&lt;td&gt;7.4 / 6.9 GB/s&lt;/td&gt;&lt;td&gt;1400K / 1550K&lt;/td&gt;&lt;td&gt;1 TB - 4 TB&lt;/td&gt;&lt;td&gt;TLC&lt;/td&gt;&lt;td&gt;600 TBW&lt;/td&gt;&lt;td&gt;1-2 GB LPDDR4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Samsung 9100 Pro&lt;/td&gt;&lt;td&gt;2025&lt;/td&gt;&lt;td&gt;2.0&lt;/td&gt;&lt;td&gt;5.0 x4&lt;/td&gt;&lt;td&gt;9W / 0.05W&lt;/td&gt;&lt;td&gt;14.8 / 13.4 GB/s&lt;/td&gt;&lt;td&gt;2200K / 2600K&lt;/td&gt;&lt;td&gt;1 TB - 8 TB&lt;/td&gt;&lt;td&gt;TLC&lt;/td&gt;&lt;td&gt;600 TBW&lt;/td&gt;&lt;td&gt;1-4 GB LPDDR4&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h2 id=&quot;western-digital-ssd-nvme&quot;&gt;Western Digital SSD NVMe&lt;/h2&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;&lt;strong&gt;Model&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;Release&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;NVMe&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;PCIe&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;Consumption&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;Perfs R/W&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;IOPS (R/W)&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;Capacity&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;Memory type&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;TBW (1TB)&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;Memory&lt;/strong&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;WD SN750&lt;/td&gt;&lt;td&gt;2019&lt;/td&gt;&lt;td&gt;1.3&lt;/td&gt;&lt;td&gt;3.0 x4&lt;/td&gt;&lt;td&gt;5.8W / ?&lt;/td&gt;&lt;td&gt;3.5 / 3.1 GB/s&lt;/td&gt;&lt;td&gt;550K / 560K&lt;/td&gt;&lt;td&gt;250 GB - 4 TB&lt;/td&gt;&lt;td&gt;TLC&lt;/td&gt;&lt;td&gt;600 TBW&lt;/td&gt;&lt;td&gt;0.5-4 GB DDR4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;WD SN770&lt;/td&gt;&lt;td&gt;2022&lt;/td&gt;&lt;td&gt;1.4&lt;/td&gt;&lt;td&gt;4.0 x4&lt;/td&gt;&lt;td&gt;4.6W / ?&lt;/td&gt;&lt;td&gt;5.1 / 4.9 GB/s&lt;/td&gt;&lt;td&gt;740K / 800K&lt;/td&gt;&lt;td&gt;250 GB - 2 TB&lt;/td&gt;&lt;td&gt;TLC&lt;/td&gt;&lt;td&gt;600 TBW&lt;/td&gt;&lt;td&gt;-&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;WD SN850&lt;/td&gt;&lt;td&gt;2020&lt;/td&gt;&lt;td&gt;1.4&lt;/td&gt;&lt;td&gt;4.0 x4&lt;/td&gt;&lt;td&gt;7W / ?&lt;/td&gt;&lt;td&gt;7.0 / 5.3 GB/s&lt;/td&gt;&lt;td&gt;1000K / 720K&lt;/td&gt;&lt;td&gt;512 GB - 2 TB&lt;/td&gt;&lt;td&gt;TLC&lt;/td&gt;&lt;td&gt;600 TBW&lt;/td&gt;&lt;td&gt;0.5-2 GB DDR4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;WD SN850X&lt;/td&gt;&lt;td&gt;2022&lt;/td&gt;&lt;td&gt;1.4&lt;/td&gt;&lt;td&gt;4.0 x4&lt;/td&gt;&lt;td&gt;6.8W / ?&lt;/td&gt;&lt;td&gt;7.3 / 6.6 GB/s&lt;/td&gt;&lt;td&gt;1200K / 1200K&lt;/td&gt;&lt;td&gt;1 TB - 8 TB&lt;/td&gt;&lt;td&gt;TLC&lt;/td&gt;&lt;td&gt;600 TBW&lt;/td&gt;&lt;td&gt;1-2 GB DDR4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;WD SN8100&lt;/td&gt;&lt;td&gt;2025&lt;/td&gt;&lt;td&gt;2.0&lt;/td&gt;&lt;td&gt;5.0 x4&lt;/td&gt;&lt;td&gt;7.0W / 0.05W&lt;/td&gt;&lt;td&gt;14.9 / 14.0 GB/s&lt;/td&gt;&lt;td&gt;2300K / 2400K&lt;/td&gt;&lt;td&gt;1 TB - 8 TB&lt;/td&gt;&lt;td&gt;TLC&lt;/td&gt;&lt;td&gt;600 TBW&lt;/td&gt;&lt;td&gt;1-4 GB DDR4&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h2 id=&quot;sources-datasheets&quot;&gt;Sources/Datasheets&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_950_PRO_Data_Sheet_Rev_1_2.pdf&quot;&gt;Samsung 950 Pro&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://download.semiconductor.samsung.com/resources/brochure/NVMe_SSD_960_PRO_EVO_Brochure_Rev_1_1.pdf&quot;&gt;Samsung 960 Pro/Evo&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_970_PRO_Data_Sheet_Rev.1.0.pdf&quot;&gt;Samsung 970 Pro&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://download.semiconductor.samsung.com/resources/data-sheet/Samsung-NVMe-SSD-970-EVO-Data-Sheet_Rev.1.0.pdf&quot;&gt;Samsung 970 Evo&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_970_EVO_Plus_Data_Sheet_Rev.3.0.pdf&quot;&gt;Samsung 970 Evo Plus&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_980_Data_Sheet_Rev.1.1.pdf&quot;&gt;Samsung 980&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://download.semiconductor.samsung.com/resources/data-sheet/Samsung-NVMe-SSD-980-PRO-Data-Sheet_Rev.2.1_230509_10129505081019.pdf&quot;&gt;Samsung 980 Pro&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://download.semiconductor.samsung.com/resources/data-sheet/samsung_nvme_ssd_990_evo_datasheet_rev.1.1.pdf&quot;&gt;Samsung 990 Evo&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://download.semiconductor.samsung.com/resources/data-sheet/samsung_nvme_ssd_990_evo_plus_datasheet_rev.1.0.pdf&quot;&gt;Samsung 990 Evo Plus&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_990_PRO_Datasheet_Rev.1.0.pdf&quot;&gt;Samsung 990 Pro&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_9100_PRO_Datasheet_Rev.1.0.pdf&quot;&gt;Samsung 9100 Pro&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/western-digital/product/internal-drives/wd-black-ssd/product-brief-wd-black-sn750-nvme-ssd.pdf&quot;&gt;Western Digital SN750&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/western-digital/product/internal-drives/wd-black-ssd/product-brief-wd-black-sn770-nvme-ssd.pdf&quot;&gt;Western Digital SN770&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/western-digital/product/internal-drives/wd-black-ssd/data-sheet-wd-black-sn850-nvme-ssd.pdf&quot;&gt;Western Digital SN850&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/western-digital/product/internal-drives/wd-black-ssd/data-sheet-wd-black-sn850x-nvme-ssd.pdf&quot;&gt;Western Digital SN850X&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/sandisk/product/internal-drives/wd-black-ssd/data-sheet-wd-black-sn8100-nvme-ssd.pdf&quot;&gt;Western Digital SN8100&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+        
+    </entry>
+</feed>

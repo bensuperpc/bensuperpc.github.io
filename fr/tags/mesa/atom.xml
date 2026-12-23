@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="fr">
+    <title>Bensuperpc - Mesa</title>
+    <subtitle>Le site de Bensuperpc, logiciels et matériel informatique.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://blog.bensuperpc.org/fr/tags/mesa/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://blog.bensuperpc.org"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2025-03-21T00:00:00+00:00</updated>
+    <id>https://blog.bensuperpc.org/fr/tags/mesa/atom.xml</id>
+    <entry xml:lang="fr">
+        <title>Les pilotes GPU Mesa</title>
+        <published>2025-03-21T00:00:00+00:00</published>
+        <updated>2025-03-21T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Bensuperpc</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://blog.bensuperpc.org/fr/documentation/hardware/pc/gpu/"/>
+        <id>https://blog.bensuperpc.org/fr/documentation/hardware/pc/gpu/</id>
+        
+        <content type="html" xml:base="https://blog.bensuperpc.org/fr/documentation/hardware/pc/gpu/">&lt;h2 id=&quot;introduction&quot;&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;Vous trouverez ci-dessous une liste des architectures GPU et de leurs pilotes Mesa et support API correspondants.&lt;/p&gt;
+&lt;h2 id=&quot;amd-graphics&quot;&gt;AMD Graphics&lt;/h2&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;&lt;strong&gt;Release&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;GFX Core&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;Architecture&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;GPU Models/Series&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;OpenGL&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;OpenCL&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;Vulkan&lt;/strong&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;2000-2002&lt;/td&gt;&lt;td&gt;GFX1&lt;/td&gt;&lt;td&gt;-&lt;/td&gt;&lt;td&gt;Radeon 7xxx&lt;/td&gt;&lt;td&gt;1.3&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2002-2004&lt;/td&gt;&lt;td&gt;GFX1&lt;/td&gt;&lt;td&gt;-&lt;/td&gt;&lt;td&gt;Radeon 8xxx, Radeon 9000, Radeon 9200, Radeon 9250&lt;/td&gt;&lt;td&gt;1.4&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2002-2005&lt;/td&gt;&lt;td&gt;GFX2&lt;/td&gt;&lt;td&gt;-&lt;/td&gt;&lt;td&gt;Radeon 9500, Radeon 9600, Radeon 9700, Radeon 9800, Radeon X300-X600&lt;/td&gt;&lt;td&gt;2.1&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2004-2005&lt;/td&gt;&lt;td&gt;GFX2&lt;/td&gt;&lt;td&gt;-&lt;/td&gt;&lt;td&gt;Radeon X700, Radeon X800, Radeon X850, Radeon Xpress 200-1250&lt;/td&gt;&lt;td&gt;2.1&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2005-2006&lt;/td&gt;&lt;td&gt;GFX2&lt;/td&gt;&lt;td&gt;-&lt;/td&gt;&lt;td&gt;Radeon X1300, Radeon X1600, Radeon X1800, Radeon X1900, Radeon X1950&lt;/td&gt;&lt;td&gt;2.1&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2007-2008&lt;/td&gt;&lt;td&gt;GFX3&lt;/td&gt;&lt;td&gt;Ultra-Threaded SE&lt;/td&gt;&lt;td&gt;Radeon HD 2xxx, Radeon HD 3xxx&lt;/td&gt;&lt;td&gt;3.3&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2008-2009&lt;/td&gt;&lt;td&gt;GFX3&lt;/td&gt;&lt;td&gt;TeraScale 1&lt;/td&gt;&lt;td&gt;Radeon HD 4xxx&lt;/td&gt;&lt;td&gt;3.3&lt;/td&gt;&lt;td&gt;1.1&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2009-2011&lt;/td&gt;&lt;td&gt;GFX4&lt;/td&gt;&lt;td&gt;TeraScale 2&lt;/td&gt;&lt;td&gt;Radeon HD 5xxx, Radeon HD 6xxx/73xx&lt;/td&gt;&lt;td&gt;4.x&lt;/td&gt;&lt;td&gt;1.2&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2010-2012&lt;/td&gt;&lt;td&gt;GFX5&lt;/td&gt;&lt;td&gt;TeraScale 3&lt;/td&gt;&lt;td&gt;Radeon HD 69xx, Radeon HD 74xx/75xx/84xx&lt;/td&gt;&lt;td&gt;4.x&lt;/td&gt;&lt;td&gt;2.1&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2012-2013&lt;/td&gt;&lt;td&gt;GFX6&lt;/td&gt;&lt;td&gt;GCN 1.0&lt;/td&gt;&lt;td&gt;Radeon HD 7xxx-8xxx, Radeon R7 240/250, Radeon R9 280&lt;/td&gt;&lt;td&gt;4.x&lt;/td&gt;&lt;td&gt;2.1&lt;/td&gt;&lt;td&gt;1.3&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2013-2014&lt;/td&gt;&lt;td&gt;GFX7&lt;/td&gt;&lt;td&gt;GCN 2.0&lt;/td&gt;&lt;td&gt;Radeon R7 260, Radeon R9 290/290X, Radeon R9 295X2, Radeon R9 390, Kaveri APUs&lt;/td&gt;&lt;td&gt;4.6&lt;/td&gt;&lt;td&gt;2.1&lt;/td&gt;&lt;td&gt;1.3&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2014-2015&lt;/td&gt;&lt;td&gt;GFX8&lt;/td&gt;&lt;td&gt;GCN 3.0&lt;/td&gt;&lt;td&gt;Radeon R9 285, Radeon R9 380, Radeon R9 Fury series&lt;/td&gt;&lt;td&gt;4.6&lt;/td&gt;&lt;td&gt;2.1&lt;/td&gt;&lt;td&gt;1.4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2016-2017&lt;/td&gt;&lt;td&gt;GFX8.1&lt;/td&gt;&lt;td&gt;GCN 4.0&lt;/td&gt;&lt;td&gt;Radeon RX 4xx/5xx, Stoney Ridge APUs&lt;/td&gt;&lt;td&gt;4.6&lt;/td&gt;&lt;td&gt;2.1&lt;/td&gt;&lt;td&gt;1.4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2017-2019&lt;/td&gt;&lt;td&gt;GFX9&lt;/td&gt;&lt;td&gt;GCN 5.0&lt;/td&gt;&lt;td&gt;Radeon RX Vega 56/64, Radeon VII, Raven Ridge/Renoir APUs&lt;/td&gt;&lt;td&gt;4.6&lt;/td&gt;&lt;td&gt;2.1&lt;/td&gt;&lt;td&gt;1.4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2019-2020&lt;/td&gt;&lt;td&gt;GFX10&lt;/td&gt;&lt;td&gt;RDNA 1.0&lt;/td&gt;&lt;td&gt;Radeon RX 5xxx (Navi 10, Navi 12, Navi 14)&lt;/td&gt;&lt;td&gt;4.6&lt;/td&gt;&lt;td&gt;2.1&lt;/td&gt;&lt;td&gt;1.4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2020-2022&lt;/td&gt;&lt;td&gt;GFX10&lt;/td&gt;&lt;td&gt;RDNA 2.0&lt;/td&gt;&lt;td&gt;Radeon RX 6xxx (Navi 21, Navi 22, Navi 23, Navi 24), Van Gogh, Raphael APUs&lt;/td&gt;&lt;td&gt;4.6&lt;/td&gt;&lt;td&gt;2.1&lt;/td&gt;&lt;td&gt;1.4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2022-2024&lt;/td&gt;&lt;td&gt;GFX11&lt;/td&gt;&lt;td&gt;RDNA 3.0&lt;/td&gt;&lt;td&gt;Radeon RX 7xxx (Navi 31, Navi 32, Navi 33), Phoenix APUs (780M, 760M)&lt;/td&gt;&lt;td&gt;4.6&lt;/td&gt;&lt;td&gt;2.1&lt;/td&gt;&lt;td&gt;1.4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2024&lt;/td&gt;&lt;td&gt;GFX11&lt;/td&gt;&lt;td&gt;RDNA 3.5&lt;/td&gt;&lt;td&gt;Radeon RX 8xxM (Strix Point APUs)&lt;/td&gt;&lt;td&gt;4.6&lt;/td&gt;&lt;td&gt;2.1&lt;/td&gt;&lt;td&gt;1.4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2025&lt;/td&gt;&lt;td&gt;GFX12&lt;/td&gt;&lt;td&gt;RDNA 4.0&lt;/td&gt;&lt;td&gt;Radeon RX 9xxx&lt;/td&gt;&lt;td&gt;4.6&lt;/td&gt;&lt;td&gt;2.1&lt;/td&gt;&lt;td&gt;1.4&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h3 id=&quot;mesa-drivers&quot;&gt;Mesa drivers&lt;/h3&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;&lt;strong&gt;Nom du driver&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;Type&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;Version&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;GFX Core&lt;/strong&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;r200 &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://docs.mesa3d.org/amber.html&quot;&gt;mesa-amber&lt;/a&gt;&lt;/td&gt;&lt;td&gt;OpenGL&lt;/td&gt;&lt;td&gt;1.5&lt;/td&gt;&lt;td&gt;GFX1&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;r300&lt;/td&gt;&lt;td&gt;OpenGL&lt;/td&gt;&lt;td&gt;2.1&lt;/td&gt;&lt;td&gt;GFX2&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;r600&lt;/td&gt;&lt;td&gt;OpenGL&lt;/td&gt;&lt;td&gt;3.3-4.6¹&lt;/td&gt;&lt;td&gt;GFX3-GFX5&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;radeonsi&lt;/td&gt;&lt;td&gt;OpenGL&lt;/td&gt;&lt;td&gt;4.6&lt;/td&gt;&lt;td&gt;GFX6-GFX12&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;radv&lt;/td&gt;&lt;td&gt;Vulkan&lt;/td&gt;&lt;td&gt;1.4&lt;/td&gt;&lt;td&gt;GFX6-GFX12&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;¹&lt;/strong&gt;: Peut varier en fonction du matériel.&lt;/p&gt;
+&lt;h2 id=&quot;intel-graphics&quot;&gt;Intel Graphics&lt;/h2&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;&lt;strong&gt;Release&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;GFX Core&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;Architecture&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;GPU Models/Series&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;OpenGL&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;OpenCL&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;Vulkan&lt;/strong&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;1998-1999&lt;/td&gt;&lt;td&gt;Gen1&lt;/td&gt;&lt;td&gt;3D Accelerator&lt;/td&gt;&lt;td&gt;i740, i752, i754&lt;/td&gt;&lt;td&gt;1.1&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1999-2003&lt;/td&gt;&lt;td&gt;Gen2&lt;/td&gt;&lt;td&gt;Extreme Graphics&lt;/td&gt;&lt;td&gt;82810, 82815, 82845G, 82855GM, 82865G&lt;/td&gt;&lt;td&gt;1.3&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2003-2004&lt;/td&gt;&lt;td&gt;Gen3&lt;/td&gt;&lt;td&gt;Extreme Graphics 2&lt;/td&gt;&lt;td&gt;82852GM, 82915G, 82925X&lt;/td&gt;&lt;td&gt;1.4&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2006-2007&lt;/td&gt;&lt;td&gt;Gen4&lt;/td&gt;&lt;td&gt;GMA 3000/3100&lt;/td&gt;&lt;td&gt;G965, Q965, X3000, X3100, G31, G33, G35, Q33, Q35&lt;/td&gt;&lt;td&gt;2.1&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2007-2009&lt;/td&gt;&lt;td&gt;Gen4.5&lt;/td&gt;&lt;td&gt;GMA X3500/X4500&lt;/td&gt;&lt;td&gt;G41, G43, G45, Q43, Q45, B43&lt;/td&gt;&lt;td&gt;2.1&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2010&lt;/td&gt;&lt;td&gt;Gen5&lt;/td&gt;&lt;td&gt;Ironlake&lt;/td&gt;&lt;td&gt;HD Graphics (Arrandale, Clarkdale)&lt;/td&gt;&lt;td&gt;2.1&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2011&lt;/td&gt;&lt;td&gt;Gen6&lt;/td&gt;&lt;td&gt;Sandy Bridge&lt;/td&gt;&lt;td&gt;HD Graphics 2000/3000&lt;/td&gt;&lt;td&gt;3.3&lt;/td&gt;&lt;td&gt;1.1&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2012&lt;/td&gt;&lt;td&gt;Gen7&lt;/td&gt;&lt;td&gt;Ivy Bridge&lt;/td&gt;&lt;td&gt;HD Graphics 2500/4000&lt;/td&gt;&lt;td&gt;4.2&lt;/td&gt;&lt;td&gt;1.2&lt;/td&gt;&lt;td&gt;Partial 1.2&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2013&lt;/td&gt;&lt;td&gt;Gen7.5&lt;/td&gt;&lt;td&gt;Haswell&lt;/td&gt;&lt;td&gt;HD Graphics 4200/4400/4600/5000/5100/5200&lt;/td&gt;&lt;td&gt;4.6&lt;/td&gt;&lt;td&gt;1.2&lt;/td&gt;&lt;td&gt;Partial 1.2&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2014-2015&lt;/td&gt;&lt;td&gt;Gen8&lt;/td&gt;&lt;td&gt;Broadwell&lt;/td&gt;&lt;td&gt;HD Graphics 5300/5500/6000, Iris 6100&lt;/td&gt;&lt;td&gt;4.6&lt;/td&gt;&lt;td&gt;2.0&lt;/td&gt;&lt;td&gt;1.3&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2015-2017&lt;/td&gt;&lt;td&gt;Gen9&lt;/td&gt;&lt;td&gt;Skylake&lt;/td&gt;&lt;td&gt;HD Graphics 5xx, Iris 5xx&lt;/td&gt;&lt;td&gt;4.6&lt;/td&gt;&lt;td&gt;2.1&lt;/td&gt;&lt;td&gt;1.4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2017-2019&lt;/td&gt;&lt;td&gt;Gen9.5&lt;/td&gt;&lt;td&gt;Kaby Lake/Coffee Lake&lt;/td&gt;&lt;td&gt;UHD Graphics 6xx, Iris Plus 6xx&lt;/td&gt;&lt;td&gt;4.6&lt;/td&gt;&lt;td&gt;2.1&lt;/td&gt;&lt;td&gt;1.4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2019-2020&lt;/td&gt;&lt;td&gt;Gen11&lt;/td&gt;&lt;td&gt;Ice Lake&lt;/td&gt;&lt;td&gt;Iris Plus Graphics (G4, G7)&lt;/td&gt;&lt;td&gt;4.6&lt;/td&gt;&lt;td&gt;2.1&lt;/td&gt;&lt;td&gt;1.4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2020-2021&lt;/td&gt;&lt;td&gt;Gen12&lt;/td&gt;&lt;td&gt;Xe-LP&lt;/td&gt;&lt;td&gt;UHD Graphics 7x0 Iris Xe, DG1&lt;/td&gt;&lt;td&gt;4.6&lt;/td&gt;&lt;td&gt;2.1&lt;/td&gt;&lt;td&gt;1.4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2022&lt;/td&gt;&lt;td&gt;Gen12.5&lt;/td&gt;&lt;td&gt;Xe-HPG/Xe-HPC&lt;/td&gt;&lt;td&gt;Arc Alchemist (A7xx A3x0)&lt;/td&gt;&lt;td&gt;4.6&lt;/td&gt;&lt;td&gt;3.0&lt;/td&gt;&lt;td&gt;1.4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2024-2025&lt;/td&gt;&lt;td&gt;Gen20&lt;/td&gt;&lt;td&gt;Xe2-HPG/Xe2-LPG&lt;/td&gt;&lt;td&gt;Battlemage (B5x0)&lt;/td&gt;&lt;td&gt;4.6&lt;/td&gt;&lt;td&gt;3.0&lt;/td&gt;&lt;td&gt;1.4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2026-202x&lt;/td&gt;&lt;td&gt;Gen ?&lt;/td&gt;&lt;td&gt;Xe3-LPG&lt;/td&gt;&lt;td&gt;Celestial&lt;/td&gt;&lt;td&gt;4.6&lt;/td&gt;&lt;td&gt;3.0&lt;/td&gt;&lt;td&gt;1.4&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h3 id=&quot;mesa-drivers-1&quot;&gt;Mesa drivers&lt;/h3&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;&lt;strong&gt;Nom du driver&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;Type&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;Version&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;GFX Core&lt;/strong&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;i830/i965 (&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://docs.mesa3d.org/amber.html&quot;&gt;mesa-amber&lt;/a&gt;)&lt;/td&gt;&lt;td&gt;OpenGL&lt;/td&gt;&lt;td&gt;1.4&lt;/td&gt;&lt;td&gt;Gen2&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;i915&lt;/td&gt;&lt;td&gt;OpenGL&lt;/td&gt;&lt;td&gt;2.1&lt;/td&gt;&lt;td&gt;Gen3&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;crocus&lt;/td&gt;&lt;td&gt;OpenGL&lt;/td&gt;&lt;td&gt;4.6¹&lt;/td&gt;&lt;td&gt;Gen4-Gen7.5&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;iris&lt;/td&gt;&lt;td&gt;OpenGL&lt;/td&gt;&lt;td&gt;4.6&lt;/td&gt;&lt;td&gt;Gen8-Gen20&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;hasvk&lt;/td&gt;&lt;td&gt;Vulkan&lt;/td&gt;&lt;td&gt;1.2-1.3¹&lt;/td&gt;&lt;td&gt;Gen7-Gen8&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;anv&lt;/td&gt;&lt;td&gt;Vulkan&lt;/td&gt;&lt;td&gt;1.4&lt;/td&gt;&lt;td&gt;Gen9-Gen20&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;¹&lt;/strong&gt;: Peut varier en fonction du matériel.&lt;/p&gt;
+&lt;h2 id=&quot;nvidia-graphics&quot;&gt;Nvidia Graphics&lt;/h2&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;&lt;strong&gt;Release&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;GFX Core&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;Architecture&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;GPU Models/Series&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;OpenGL&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;OpenCL&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;Vulkan&lt;/strong&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;1995&lt;/td&gt;&lt;td&gt;NV1&lt;/td&gt;&lt;td&gt;?&lt;/td&gt;&lt;td&gt;NV1 (Diamond Edge 3D)&lt;/td&gt;&lt;td&gt;1.1&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Cancelled&lt;/td&gt;&lt;td&gt;NV2&lt;/td&gt;&lt;td&gt;?&lt;/td&gt;&lt;td&gt;Cancelled&lt;/td&gt;&lt;td&gt;1.1&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1997&lt;/td&gt;&lt;td&gt;NV3&lt;/td&gt;&lt;td&gt;?&lt;/td&gt;&lt;td&gt;NV3, RIVA 128, RIVA 128ZX&lt;/td&gt;&lt;td&gt;1.1&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1998-1999&lt;/td&gt;&lt;td&gt;NV4&lt;/td&gt;&lt;td&gt;?&lt;/td&gt;&lt;td&gt;RIVA TNT, TNT2, TNT2 Ultra, Vanta, M64&lt;/td&gt;&lt;td&gt;1.2&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1999-2000&lt;/td&gt;&lt;td&gt;NV10&lt;/td&gt;&lt;td&gt;Celsius¹&lt;/td&gt;&lt;td&gt;GeForce 256, GeForce 2, Quadro&lt;/td&gt;&lt;td&gt;1.3&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2001-2002&lt;/td&gt;&lt;td&gt;NV20&lt;/td&gt;&lt;td&gt;Kelvin¹&lt;/td&gt;&lt;td&gt;GeForce 3, GeForce 4 Ti&lt;/td&gt;&lt;td&gt;1.4&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2003-2004&lt;/td&gt;&lt;td&gt;NV30&lt;/td&gt;&lt;td&gt;Rankine¹&lt;/td&gt;&lt;td&gt;GeForce FX 5xx Series&lt;/td&gt;&lt;td&gt;2.1&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2004-2006&lt;/td&gt;&lt;td&gt;NV40&lt;/td&gt;&lt;td&gt;Curie¹&lt;/td&gt;&lt;td&gt;GeForce 6000/7000, Quadro FX&lt;/td&gt;&lt;td&gt;2.1&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2006-2008&lt;/td&gt;&lt;td&gt;G80&lt;/td&gt;&lt;td&gt;Tesla (1st Gen)&lt;/td&gt;&lt;td&gt;GeForce 8000, 9000, 100, GTX 2xx&lt;/td&gt;&lt;td&gt;3.3&lt;/td&gt;&lt;td&gt;1.1&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2008-2009&lt;/td&gt;&lt;td&gt;GT200&lt;/td&gt;&lt;td&gt;Tesla (2nd Gen)&lt;/td&gt;&lt;td&gt;GeForce GTX 260, 280, 295&lt;/td&gt;&lt;td&gt;3.3&lt;/td&gt;&lt;td&gt;1.1&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2010-2011&lt;/td&gt;&lt;td&gt;GF100&lt;/td&gt;&lt;td&gt;Fermi&lt;/td&gt;&lt;td&gt;GeForce GT/GTX 4xx/5xx, Quadro 4000/5000/6000&lt;/td&gt;&lt;td&gt;4.x&lt;/td&gt;&lt;td&gt;1.1&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2012-2013&lt;/td&gt;&lt;td&gt;GK100&lt;/td&gt;&lt;td&gt;Kepler&lt;/td&gt;&lt;td&gt;GeForce GT/GTX 6xx/7xx, Quadro K-series&lt;/td&gt;&lt;td&gt;4.x&lt;/td&gt;&lt;td&gt;1.1&lt;/td&gt;&lt;td&gt;1.x ?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2014&lt;/td&gt;&lt;td&gt;GM100&lt;/td&gt;&lt;td&gt;Maxwell (1st Gen)&lt;/td&gt;&lt;td&gt;GeForce GTX 750/750 Ti, 8xx&lt;/td&gt;&lt;td&gt;4.x&lt;/td&gt;&lt;td&gt;1.2&lt;/td&gt;&lt;td&gt;1.x ?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2014-2015&lt;/td&gt;&lt;td&gt;GM200&lt;/td&gt;&lt;td&gt;Maxwell (2nd Gen)&lt;/td&gt;&lt;td&gt;GeForce GT/GTX 9xx, Quadro M-series&lt;/td&gt;&lt;td&gt;4.6&lt;/td&gt;&lt;td&gt;1.2&lt;/td&gt;&lt;td&gt;1.x ?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2016-2017&lt;/td&gt;&lt;td&gt;GP100&lt;/td&gt;&lt;td&gt;Pascal&lt;/td&gt;&lt;td&gt;GeForce GTX 1xxx, Titan Xp, Quadro P-series&lt;/td&gt;&lt;td&gt;4.6&lt;/td&gt;&lt;td&gt;2.0&lt;/td&gt;&lt;td&gt;1.3 ?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2017-2018&lt;/td&gt;&lt;td&gt;GV100&lt;/td&gt;&lt;td&gt;Volta&lt;/td&gt;&lt;td&gt;Titan V, Quadro GV100&lt;/td&gt;&lt;td&gt;4.6&lt;/td&gt;&lt;td&gt;1.2&lt;/td&gt;&lt;td&gt;1.3 ?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2018-2019&lt;/td&gt;&lt;td&gt;TU100&lt;/td&gt;&lt;td&gt;Turing&lt;/td&gt;&lt;td&gt;GeForce RTX 2xxx, Quadro RTX&lt;/td&gt;&lt;td&gt;4.6&lt;/td&gt;&lt;td&gt;2.0&lt;/td&gt;&lt;td&gt;1.4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2020-2021&lt;/td&gt;&lt;td&gt;GA100&lt;/td&gt;&lt;td&gt;Ampere&lt;/td&gt;&lt;td&gt;GeForce RTX 3xxx, Quadro RTX A-series&lt;/td&gt;&lt;td&gt;4.6&lt;/td&gt;&lt;td&gt;3.0&lt;/td&gt;&lt;td&gt;1.4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2022-2023&lt;/td&gt;&lt;td&gt;AD100&lt;/td&gt;&lt;td&gt;Ada Lovelace&lt;/td&gt;&lt;td&gt;GeForce RTX 4xxx&lt;/td&gt;&lt;td&gt;4.6&lt;/td&gt;&lt;td&gt;3.0&lt;/td&gt;&lt;td&gt;1.4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2025&lt;/td&gt;&lt;td&gt;GB100&lt;/td&gt;&lt;td&gt;Blackwell&lt;/td&gt;&lt;td&gt;GeForce RTX 5xxx&lt;/td&gt;&lt;td&gt;4.6&lt;/td&gt;&lt;td&gt;3.0&lt;/td&gt;&lt;td&gt;1.4&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;¹: Les noms de code étaient d&#39;abord utilisés par le driver kernel Nouveau.&lt;/p&gt;
+&lt;h3 id=&quot;mesa-drivers-2&quot;&gt;Mesa drivers&lt;/h3&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;&lt;strong&gt;Nom du driver&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;Type&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;Version&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;GFX Core&lt;/strong&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;nv50&lt;/td&gt;&lt;td&gt;OpenGL&lt;/td&gt;&lt;td&gt;3.3&lt;/td&gt;&lt;td&gt;G80-GT200&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;nvc0&lt;/td&gt;&lt;td&gt;OpenGL&lt;/td&gt;&lt;td&gt;4.5&lt;/td&gt;&lt;td&gt;GF100-?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;nvk&lt;/td&gt;&lt;td&gt;Vulkan&lt;/td&gt;&lt;td&gt;1.4¹&lt;/td&gt;&lt;td&gt;GK100-GB100&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;¹&lt;/strong&gt;: Peut varier en fonction du matériel.&lt;/p&gt;
+&lt;h2 id=&quot;broadcom-videocore&quot;&gt;Broadcom VideoCore&lt;/h2&gt;
+&lt;p&gt;Il est principalement utilisé dans les Raspberry Pi.&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;&lt;strong&gt;Release&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;GFX Core&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;Architecture&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;SOC Models/Series&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;OpenGL&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;OpenCL&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;Vulkan&lt;/strong&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;2012-2016&lt;/td&gt;&lt;td&gt;VideoCore IV&lt;/td&gt;&lt;td&gt;-&lt;/td&gt;&lt;td&gt;BCM2835-BCM2837&lt;/td&gt;&lt;td&gt;2.x&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2019&lt;/td&gt;&lt;td&gt;VideoCore VI&lt;/td&gt;&lt;td&gt;-&lt;/td&gt;&lt;td&gt;BCM2711B0&lt;/td&gt;&lt;td&gt;3.3&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;td&gt;1.3&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2023&lt;/td&gt;&lt;td&gt;VideoCore VII&lt;/td&gt;&lt;td&gt;-&lt;/td&gt;&lt;td&gt;BCM2712&lt;/td&gt;&lt;td&gt;3.3&lt;/td&gt;&lt;td&gt;N/A&lt;/td&gt;&lt;td&gt;1.3&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h3 id=&quot;mesa-drivers-3&quot;&gt;Mesa drivers&lt;/h3&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;&lt;strong&gt;Nom du driver&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;Type&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;Version&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;GFX Core&lt;/strong&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;vc4&lt;/td&gt;&lt;td&gt;OpenGL&lt;/td&gt;&lt;td&gt;2.1&lt;/td&gt;&lt;td&gt;VideoCore IV&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;v3d&lt;/td&gt;&lt;td&gt;OpenGL&lt;/td&gt;&lt;td&gt;3.3&lt;/td&gt;&lt;td&gt;VideoCore VI-VII&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;v3dv&lt;/td&gt;&lt;td&gt;Vulkan&lt;/td&gt;&lt;td&gt;1.3&lt;/td&gt;&lt;td&gt;VideoCore VI-VII&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h2 id=&quot;source&quot;&gt;Source&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.x.org/wiki/RadeonFeature/&quot;&gt;RadeonFeature&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://en.wikipedia.org/wiki/Intel_Graphics_Technology&quot;&gt;IntelGraphics&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units&quot;&gt;NvidiaGraphics&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units&quot;&gt;AMDGraphics&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://mesamatrix.net/&quot;&gt;Mesa Matrix&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://vulkan.gpuinfo.org/&quot;&gt;Vulkan Hardware Database&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://airlied.blogspot.com/2021/04/crocus-gallium-for-gen4-7-generation.html&quot;&gt;Crocus&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://wiki.archlinux.org/title/OpenGL&quot;&gt;OpenGL Archlinux&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.collabora.com/news-and-blog/news-and-events/mesa-25.2-brings-new-hardware-support-for-nouveau-users.html&quot;&gt;Nvk Vulkan Driver&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.khronos.org/conformance/adopters/conformant-products/vulkan&quot;&gt;Vulkan conformance&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+        
+    </entry>
+</feed>
