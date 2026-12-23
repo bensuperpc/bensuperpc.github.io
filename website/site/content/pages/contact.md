@@ -1,6 +1,6 @@
 +++
 title = "Contact"
-description = "To reach us please use the contact form on this page."
+description = "How to contact me: email and social networks."
 path = "contact"
 template = "pages.html"
 draft = false
@@ -9,7 +9,7 @@ aliases = ["en/contact"]
 
 ## Mail
 
-To contact me, I recommend you to send me an email to the following address: **bensuperpc[at]gmail.com** or to my secondary address **bensuperpc[at]protonmail.com**.
+To contact me, I recommend that you send me an email to the following address: **bensuperpc[at]gmail.com** or to my secondary address **bensuperpc[at]protonmail.com**.
 
 ## Social networks
 

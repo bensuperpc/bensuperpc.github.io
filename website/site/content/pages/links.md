@@ -114,7 +114,7 @@ Here is a list of useful links.
 
 - [Peritune](https://peritune.com/freematerial_list/) - Nice free music
 
-## Have been pwned?
+## Have I been pwned?
 - [Have I Been Pwned](https://haveibeenpwned.com/) - Check if your email has been compromised in data breaches
 - [Data breach](https://databreach.com/)
 - [Bonjour la fuite (FR)](https://bonjourlafuite.eu.org/)

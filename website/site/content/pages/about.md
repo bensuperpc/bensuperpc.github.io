@@ -7,7 +7,7 @@ draft = false
 aliases = ["en/about"]
 +++
 
-My name is Bensuperpc, I am a **software engineer** and a Hardware enthusiast, on this website, I will share my projects, benchmarks, and tutorials.
+My name is Bensuperpc, i am a **software engineer** and a hardware enthusiast, on this website, I will share my projects, benchmarks, and tutorials.
 
 I am **French** and **autistic**, I am passionate about technology, video games, astronomy and history.
 
@@ -17,7 +17,7 @@ In this section, I will list my hardware configurations (not exhaustive).
 
 ### Main desktop
 
-My main desktop is a custom build, I use it for gaming and somtimes for work.
+My main desktop is a custom build, I use it for gaming and sometimes for work.
 
 Specifications:
 
@@ -39,7 +39,7 @@ Specifications:
 
 ### Main server
 
-My main server is a thinkcentre M720q, I use it for my game servers, web servers, and build servers.
+My main server is a ThinkCentre M720q, I use it for my game servers, web servers, and build servers.
 
 Specifications:
 
@@ -76,15 +76,15 @@ Specifications:
 - {{<fontawesome icon="fa-microchip" />}} Intel i5 8350U 4c8t
 - {{<fontawesome icon="fa-memory" />}} 2x16GB Corsair Vengeance DDR4 2400MHz
 - {{<fontawesome icon="fa-square-caret-right" />}} Intel UHD 620
-- {{<fontawesome icon="fa-hard-drive" />}} 512Go Samsung 970 PRO NVMe PCIe 3.0 SSD
-- {{<fontawesome icon="fa-hard-drive" />}} 128Go Western Digital NVMe PCIe 3.0 SSD
+- {{<fontawesome icon="fa-hard-drive" />}} 512GB Samsung 970 PRO NVMe PCIe 3.0 SSD
+- {{<fontawesome icon="fa-hard-drive" />}} 128GB Western Digital NVMe PCIe 3.0 SSD
 - {{<fontawesome icon="fa-bolt" />}} Anker Prime 100W 2023
 - {{<fontawesome icon="fa-desktop" />}} Built-in 14" 1080p 60Hz
 - {{<fontawesome icon="fa-microphone" />}} Built-in
   
 ### Main phone
 
-My main phone is a Fairephone Gen 6
+My main phone is a Fairphone Gen 6.
 
 Specifications:
 
@@ -100,15 +100,15 @@ Specifications:
 
 Here is the history of the evolution of my main computer:
 
-| Date  |          Model           |         CPU          |           GPU            |        Motherboard        |        RAM        |   Memory   |     PSU     |      Monitor      |
+| Date  |          Model           |         CPU          |           GPU            |        Motherboard        |        RAM        |  Storage   |     PSU     |      Monitor      |
 | :---: | :----------------------: | :------------------: | :----------------------: | :-----------------------: | :---------------: | :--------: | :---------: | :---------------: |
 |   ?   |            ?             |          ?           |            ?             |             ?             |         ?         |  8GB HDD   |      ?      |      CRT 17"      |
-| 2004  |      Custom desktop      | AMD Athlon 64 3000+  |   Nvidia FX 5200 128MB   |     MSI MS-6741 ver 1     | 786MB DDR 400MHz  | 250GB HDD  |      ?      | CRT 17" 1280x1024 |
+| 2004  |      Custom desktop      | AMD Athlon 64 3000+  |   Nvidia FX 5200 128MB   |     MSI MS-6741 ver 1     | 768MB DDR 400MHz  | 250GB HDD  |      ?      | CRT 17" 1280x1024 |
 | 2009  | Packard Bell iMedia 6430 | AMD Athlon 64 3700+  | ATI Radeon HD 3450 512MB |     MSI MS-7168 ver 2     |  1GB DDR 400MHz   | 200GB HDD  |      ?      | CRT 17" 1280x1024 |
 | 2012  |     Custom  desktop      | AMD Athlon II X2 250 |    Nvidia GT 210 1GB     |      ASRock 785GM-S3      | 4GB DDR3 1333MHz  | 500GB HDD  |      ?      | CRT 17" 1280x1024 |
 | 2013  |     Custom   desktop     |    Intel i3 3240     |    Nvidia GTX 650 2GB    |       MSI H77MA-G43       | 32GB DDR3 1600MHz | 128GB SSD  | Akasa 550W  |   17" 1280x1024   |
 | 2015  |   Lenovo Ideapad Z710    |   Intel i7 4710MQ    |    Nvidia GT 840 2GB     |             ?             | 8GB DDR3 1600MHz  | 128GB SSD  | Lenovo 90W  |  17.3" 1600x900   |
-| 2018  |      HP Zbook G3 15      |   Intel i7 6700HQ    |    Quadro M2000M 4GB     |             ?             | 32GB DDR4 2133MHz | 512GB SSD  |   HP 200W   |  17.3" 1920x1080  |
+| 2018  |      HP ZBook G3 15      |   Intel i7 6700HQ    |    Quadro M2000M 4GB     |             ?             | 32GB DDR4 2133MHz | 512GB SSD  |   HP 200W   |  17.3" 1920x1080  |
 | 2019  |        HP Omen 17        |    Intel i7 9750H    |   Nvidia RTX 2070 8GB    |             ?             | 16GB DDR4 2933MHz | 512GB NVMe |   HP 230W   | 17.3" 1080p 144hz |
 | 2021  |   Lenovo Legion 15 pro   |  AMD Ryzen 7 5800H   |   Nvidia RTX 3070 8GB    | Gigabyte B450 AORUS ELITE | 32GB DDR4 3200MHz |  1TB NVMe  | Lenovo 300W |  27" 1440p 144hz  |
 | 2024  |    Custom    desktop     |  AMD Ryzen 7 5700X   |   Nvidia GTX 1070 8GB    | Gigabyte B450 AORUS ELITE | 32GB DDR4 3200MHz |  1TB NVMe  |    550W     |  32" 1440p 240Hz  |
@@ -117,32 +117,32 @@ Here is the history of the evolution of my main computer:
 
 The history of the evolution of my main smartphone:
 
-| Date  |      Model      |        CPU        |        GPU        |     RAM      |     Memory     |   Charger   |          Screen          |
+| Date  |      Model      |        CPU        |        GPU        |     RAM      |    Storage     |   Charger   |          Screen          |
 | :---: | :-------------: | :---------------: | :---------------: | :----------: | :------------: | :---------: | :----------------------: |
-| 2011  | Samsung wave y  |   ARMv6 ARM1136   |   VideoCore IV    |  256MB DDR2  | 2GB NAND Flash |   Samsung   |     LCD 3.2" 240x320     |
-| 2013  | Samsung wave 1  |   ARMv7 S5PC110   |  PowerVR SGX 540  |  256MB DDR2  | 1GB NAND Flash |   Samsung   |   AMOLED 3.3" 800x480    |
-| 2015  | Sony Xperia Z3c |   Qualcomm 801    | Adreno 330 450MHz |  2GB LPDDR3  |  16GB UFS 2.0  |    Sony     |    LCD 4.6" 720p 60Hz    |
-| 2017  |   Oneplus 5T    |   Qualcomm 835    | Adreno 540 710MHz | 8GB LPDDR4X  | 128GB UFS 2.1  |   Oneplus   | AMOLED 6.01" 1080p 60Hz  |
-| 2018  |    Oneplus 6    |   Qualcomm 845    | Adreno 630 710MHz | 8GB LPDDR4X  | 128GB UFS 2.1  |   Oneplus   | AMOLED 6.28" 1080p 60Hz  |
-| 2019  |  Oneplus 7 Pro  |   Qualcomm 855    | Adreno 640 710MHz | 12GB LPDDR4X | 256GB UFS 3.0  |   Oneplus   | AMOLED 6.67" 1440p 90Hz  |
-| 2023  |    Oneplus 8    |   Qualcomm 865    | Adreno 650 587MHz | 12GB LPDDR4X | 256GB UFS 3.0  |   Oneplus   | AMOLED 6.55" 1080p 90Hz  |
+| 2011  | Samsung Wave Y  |   ARMv6 ARM1136   |   VideoCore IV    |  256MB DDR2  | 2GB NAND Flash |   Samsung   |     LCD 3.2" 240x320     |
+| 2013  | Samsung Wave 1  |   ARMv7 S5PC110   |  PowerVR SGX 540  |  256MB DDR2  | 1GB NAND Flash |   Samsung   |   AMOLED 3.3" 800x480    |
+| 2015  | Sony Xperia Z3c |   Qualcomm 801    | Adreno 330 450MHz |  2GB LPDDR3  |   16GB eMMC    |    Sony     |    LCD 4.6" 720p 60Hz    |
+| 2017  |   OnePlus 5T    |   Qualcomm 835    | Adreno 540 710MHz | 8GB LPDDR4X  | 128GB UFS 2.1  |   OnePlus   | AMOLED 6.01" 1080p 60Hz  |
+| 2018  |    OnePlus 6    |   Qualcomm 845    | Adreno 630 710MHz | 8GB LPDDR4X  | 128GB UFS 2.1  |   OnePlus   | AMOLED 6.28" 1080p 60Hz  |
+| 2019  |  OnePlus 7 Pro  |   Qualcomm 855    | Adreno 640 710MHz | 12GB LPDDR4X | 256GB UFS 3.0  |   OnePlus   | AMOLED 6.67" 1440p 90Hz  |
+| 2023  |    OnePlus 8    |   Qualcomm 865    | Adreno 650 587MHz | 12GB LPDDR4X | 256GB UFS 3.0  |   OnePlus   | AMOLED 6.55" 1080p 90Hz  |
 | 2025  | Google Pixel 6  | Google Tensor G1  |   Mali-G78 MP20   |  8GB LPDDR5  | 256GB UFS 3.1  | Anker A2343 |  AMOLED 6.4" 1080p 90Hz  |
 | 2025  | Fairphone Gen 6 | Qualcomm 7s Gen 3 |    Adreno 810     | 8GB LPDDR5X  | 256GB UFS 3.1  | Anker A2343 | AMOLED 6.31" 1080p 120Hz |
 
 And finally the main server evolution:
 
-| Date  |               Model                |             CPU              |          GPU           |        RAM         |  Memory   |     PSU     |
+| Date  |               Model                |             CPU              |          GPU           |        RAM         |  Storage  |     PSU     |
 | :---: | :--------------------------------: | :--------------------------: | :--------------------: | :----------------: | :-------: | :---------: |
 | 2013  |          Custom  desktop           |        Intel i3 3240         |   Nvidia GTX 650 2GB   | 32GB DDR3 1600MHz  | 128GB SSD | Akasa 550W  |
 | 2016  |     Raspberry Pi 2 Model B 1GB     |       Broadcom BCM2836       |      VideoCore IV      |        1GB         |  64GB SD  |  Raspberry  |
 | 2018  |     Raspberry Pi 3 Model B 1GB     |       Broadcom BCM2837       |      VideoCore IV      |        1GB         |  64GB SD  |  Raspberry  |
 | 2020  |     Raspberry Pi 4 Model B 8GB     |       Broadcom BCM2711       |      VideoCore VI      | 8GB LPDDR4 3200MHz |  64GB SD  |  Raspberry  |
-| 2022  |    Lenovo Thinkcentre Tiny M73     |     Intel i7 4780T 4c8t      | Intel HD Graphics 4600 | 16GB DDR3 1600MHz  | 256GB SSD | Lenovo 65W  |
-| 2023  |   Lenovo Thinkcentre Tiny M710q    |     Intel i7 7700T 4c8t      | Intel HD Graphics 630  | 16GB DDR4 2133MHz  | 256GB SSD | Lenovo 65W  |
-| 2024  |   Lenovo Thinkcentre Tiny M920q    |     Intel i7 9700T 8c8t      | Intel UHD Graphics 630 | 32GB DDR4 2666MHz  |  2To SSD  | Lenovo 90W  |
-| 2025  | Lenovo Thinkcentre Tiny M70q Gen 5 |     Intel i3 13100T 4c8t     | Intel UHD Graphics 730 | 32GB DDR5 5600MHz  |  2To SSD  | Lenovo 90W  |
-| 2025  | Lenovo Thinkcentre Tiny M75q Gen 2 | AMD Ryzen 5 Pro 5650GE 6c12t |  AMD Radeon Graphics   | 32GB DDR4 3200MHz  |  2To SSD  | Lenovo 90W  |
-| 2025  | Lenovo Thinkcentre Tiny M70q Gen 5 |    Intel i5 14500T 14c20t    | Intel UHD Graphics 770 | 64GB DDR5 5600MHz  |  2To SSD  | Lenovo 135W |
+| 2022  |    Lenovo ThinkCentre Tiny M73     |     Intel i7 4780T 4c8t      | Intel HD Graphics 4600 | 16GB DDR3 1600MHz  | 256GB SSD | Lenovo 65W  |
+| 2023  |   Lenovo ThinkCentre Tiny M710q    |     Intel i7 7700T 4c8t      | Intel HD Graphics 630  | 16GB DDR4 2133MHz  | 256GB SSD | Lenovo 65W  |
+| 2024  |   Lenovo ThinkCentre Tiny M920q    |     Intel i7 9700T 8c8t      | Intel UHD Graphics 630 | 32GB DDR4 2666MHz  |  2TB SSD  | Lenovo 90W  |
+| 2025  | Lenovo ThinkCentre Tiny M70q Gen 5 |     Intel i3 13100T 4c8t     | Intel UHD Graphics 730 | 32GB DDR5 5600MHz  |  2TB SSD  | Lenovo 90W  |
+| 2025  | Lenovo ThinkCentre Tiny M75q Gen 2 | AMD Ryzen 5 Pro 5650GE 6c12t |  AMD Radeon Graphics   | 32GB DDR4 3200MHz  |  2TB SSD  | Lenovo 90W  |
+| 2025  | Lenovo ThinkCentre Tiny M70q Gen 5 |    Intel i5 14500T 14c20t    | Intel UHD Graphics 770 | 64GB DDR5 5600MHz  |  2TB SSD  | Lenovo 135W |
 
 ### Software evolution
 
@@ -192,9 +192,9 @@ Here is a list of my friends (non-exhaustive) and their websites:
 
 ## This website
 
-This website use [Zola](https://www.getzola.org/) static site generator, the [abridge theme](https://github.com/Jieiku/abridge) and [Font Awesome](https://fontawesome.com/).
+This website uses the [Zola](https://www.getzola.org/) static site generator, the [abridge theme](https://github.com/Jieiku/abridge) and [Font Awesome](https://fontawesome.com/).
 
-JS is only needed for the search bar, the rest of the website is pure HTML and CSS, **you can disable JS without any issue.**
+JS is only used for optional features (search bar, light/dark theme switch, copy button on code blocks, etc.), the content of the website is pure HTML and CSS, **you can disable JS and still read everything.**
 
 You can find the source code of this website on [bensuperpc.github.io](https://github.com/bensuperpc/bensuperpc.github.io).
 

@@ -14,8 +14,6 @@ toc = true
 series = "Features"
 +++
 
-# Code Coverage in C/C++ with CMake and GCOVR
-
 ## Introduction
 
 This tutorial shows how to set up a C/C++ project with CMake and GCOVR to generate code coverage reports, this allows you to precisely verify which parts of the source code and which conditional branches (if, switch, etc.) are actually covered by the tests.
@@ -24,13 +22,13 @@ We’ll use a small sample project based on Google Test, but the method is also 
 
 ## Minimum Requirements
 
-- CMake 3.15
+- CMake 3.20
 - GCC or Clang (C++17)
 - Google Test (GTest)
-- GCOVR 5.0
+- GCOVR 7.0
 - Ninja (optional, but recommended)
 
-A distribution like **Ubuntu 22.04**, **Debian 12** or higher is recommended for this tutorial, but you can use any Linux distribution with the required versions of the tools.
+A distribution like **Ubuntu 24.04**, **Debian 13** or higher is recommended for this tutorial, but you can use any Linux distribution with the required versions of the tools.
 
 ### Installing Dependencies
 
@@ -145,7 +143,7 @@ Total Test time (real) =   0.02 sec
 After running the tests, you can generate a coverage report with GCOVR, here we generate an HTML report to visualize the code coverage, but you can also generate reports in plain text, XML or JSON.
 
 ```bash
-gcovr --root "." --decisions --calls --html-theme "green" --exclude "tests/*" --exclude "build/*" --exclude "main.cpp" --html --html-details --output "build/coverage.html"
+gcovr --root "." --decisions --calls --html-theme "github.green" --exclude "tests/" --exclude "build/" --exclude "main.cpp" --html --html-details --output "build/coverage.html"
 ```
 
 |              Option              |                    Description                     |
@@ -153,9 +151,9 @@ gcovr --root "." --decisions --calls --html-theme "green" --exclude "tests/*" --
 |           `--root "."`           |        Sets the root directory for coverage        |
 |          `--decisions`           |     Includes coverage decisions in the report      |
 |            `--calls`             |       Includes function calls in the report        |
-|      `--html-theme "green"`      |        Sets the HTML report theme to green         |
-|      `--exclude "tests/*"`       |        Excludes test files from the report         |
-|      `--exclude "build/*"`       |        Excludes build files from the report        |
+|  `--html-theme "github.green"`   |        Sets the HTML report theme to green         |
+|       `--exclude "tests/"`       |        Excludes test files from the report         |
+|       `--exclude "build/"`       |        Excludes build files from the report        |
 |      `--exclude "main.cpp"`      |    Excludes the `main.cpp` file from the report    |
 |             `--html`             |              Generates an HTML report              |
 |         `--html-details`         |        Includes details in the HTML report         |
@@ -187,7 +185,7 @@ gcovr --root "." --decisions --calls --exclude "tests/" --exclude "build/" --exc
 
 You can integrate code coverage generation into your CI/CD pipeline to automatically generate reports on each commit or merge request.
 
-Here is an example of a Gitlab CI to generate a coverage report and fail the pipeline if the coverage is below a certain threshold:
+Here is an example of a GitLab CI to generate a coverage report and fail the pipeline if the coverage is below a certain threshold:
 
 ```yaml
 variables:
@@ -210,8 +208,8 @@ coverage_stage:
     # Create directory for HTML coverage reports
     - mkdir -p "coverage_html_$CI_COMMIT_SHORT_SHA"
     # Generate HTML coverage reports
-    - gcovr --root "." --exclude "tests/" --exclude "build/" --exclude "main.cpp" --decisions --calls --html --html-theme green --html-details -o "coverage_html_$CI_COMMIT_SHORT_SHA/coverage.html"
-    # Generate XML coverage report (for Gitlab)
+    - gcovr --root "." --exclude "tests/" --exclude "build/" --exclude "main.cpp" --decisions --calls --html --html-theme github.green --html-details -o "coverage_html_$CI_COMMIT_SHORT_SHA/coverage.html"
+    # Generate XML coverage report (for GitLab)
     - gcovr --root "." --exclude "tests/" --exclude "build/" --exclude "main.cpp" --decisions --calls --xml-pretty -o coverage.xml
     # Check minimum coverage thresholds
     - gcovr --root "." --exclude "tests/" --exclude "build/" --exclude "main.cpp" --decisions --calls --print-summary --fail-under-line $MIN_LINE_COVERAGE --fail-under-branch $MIN_BRANCH_COVERAGE --fail-under-function $MIN_FUNCTION_COVERAGE --fail-under-decision $MIN_DECISION_COVERAGE
@@ -222,7 +220,11 @@ coverage_stage:
     paths:
       - "coverage_html_$CI_COMMIT_SHORT_SHA/*"
       - "coverage.xml"
-  # Parse coverage from coverage.xml file
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml
+  # Extract the coverage percentage from the job log (gcovr --print-summary)
   coverage: '/lines: (\d+\.\d+)%/'
 ```
 

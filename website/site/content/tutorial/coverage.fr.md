@@ -14,8 +14,6 @@ toc = true
 series = "Features"
 +++
 
-# Couverture de code en C/C++, avec CMake et GCOVR
-
 ## Introduction
 
 Ce tutoriel montre comment configurer un projet C/C++ avec CMake et GCOVR afin de générer des rapports de couverture de code, cela permet de vérifier précisément quelles parties du code source et quelles branches conditionnelles (if, switch...) sont effectivement couvertes par les tests.
@@ -24,13 +22,13 @@ Nous utiliserons un petit projet d'exemple basé sur Google Test, mais la métho
 
 ## Exigences minimales
 
-- CMake 3.15
+- CMake 3.20
 - GCC ou Clang (C++17)
 - Google Test (GTest)
-- GCOVR 5.0
+- GCOVR 7.0
 - Ninja (optionnel, mais recommandé)
 
-Une distribution comme **Ubuntu 22.04**, un **Debian 12** ou supérieur est recommandé dans le cadre de ce tutoriel, mais vous pouvez utiliser n'importe quelle distribution Linux avec les versions requises des outils.
+Une distribution comme **Ubuntu 24.04**, **Debian 13** ou supérieur est recommandée dans le cadre de ce tutoriel, mais vous pouvez utiliser n'importe quelle distribution Linux avec les versions requises des outils.
 
 
 ### Installation des dépendances
@@ -110,7 +108,7 @@ ctest --test-dir build --output-on-failure --no-tests=error --repeat until-fail:
 
 |         Option          |                           Description                           |
 | :---------------------: | :-------------------------------------------------------------: |
-|   `--test-dir build`    |           Spécifie le Répertoire contenant les tests            |
+|   `--test-dir build`    |           Spécifie le répertoire contenant les tests            |
 |  `--output-on-failure`  |               Affiche la sortie des tests échoués               |
 |   `--no-tests=error`    |          Génère une erreur si aucun test n'est trouvé           |
 | `--repeat until-fail:1` | Répète les tests jusqu'à ce qu'un échec se produise, ici 1 fois |
@@ -146,7 +144,7 @@ Total Test time (real) =   0.02 sec
 Après l'exécution des tests, vous pouvez générer un rapport de couverture avec GCOVR, ici nous générons un rapport HTML pour visualiser la couverture de code, mais vous pouvez également générer des rapports en texte brut, XML ou JSON.
 
 ```bash
-gcovr --root "." --decisions --calls --html-theme "green" --exclude "tests/*" --exclude "build/*" --exclude "main.cpp" --html --html-details --output "build/coverage.html"
+gcovr --root "." --decisions --calls --html-theme "github.green" --exclude "tests/" --exclude "build/" --exclude "main.cpp" --html --html-details --output "build/coverage.html"
 ```
 
 |              Option              |                        Description                        |
@@ -154,9 +152,9 @@ gcovr --root "." --decisions --calls --html-theme "green" --exclude "tests/*" --
 |           `--root "."`           |      Définit le répertoire racine pour la couverture      |
 |          `--decisions`           |    Inclut les décisions de couverture dans le rapport     |
 |            `--calls`             |       Inclut les appels de fonction dans le rapport       |
-|      `--html-theme "green"`      |         Définit le thème du rapport HTML en vert          |
-|      `--exclude "tests/*"`       |          Exclut les fichiers de test du rapport           |
-|      `--exclude "build/*"`       |          Exclut les fichiers de build du rapport          |
+|  `--html-theme "github.green"`   |         Définit le thème du rapport HTML en vert          |
+|       `--exclude "tests/"`       |          Exclut les fichiers de test du rapport           |
+|       `--exclude "build/"`       |          Exclut les fichiers de build du rapport          |
 |      `--exclude "main.cpp"`      |          Exclut le fichier `main.cpp` du rapport          |
 |             `--html`             |                  Génère un rapport HTML                   |
 |         `--html-details`         |          Inclut les détails dans le rapport HTML          |
@@ -178,17 +176,17 @@ Vous pouvez également générer un rapport en XML ou JSON pour une intégration
 gcovr --root "." --decisions --calls --exclude "tests/" --exclude "build/" --exclude "main.cpp" --xml-pretty --output "build/coverage.xml"
 ```
 
-Or in JSON :
+Ou en JSON :
 
 ```bash
 gcovr --root "." --decisions --calls --exclude "tests/" --exclude "build/" --exclude "main.cpp" --json-pretty --output "build/coverage.json"
 ```
 
-## CI/CD Integration
+## Intégration CI/CD
 
 Vous pouvez intégrer la génération de couverture de code à votre pipeline CI/CD afin de générer automatiquement des rapports pour chaque commit ou demande de fusion.
 
-Voici un exemple de GitLab CI pour générer un rapport de couverture et fail le pipeline si la couverture est inférieure à un certains seuils:
+Voici un exemple de GitLab CI pour générer un rapport de couverture et faire échouer le pipeline si la couverture est inférieure à certains seuils :
 
 ```yaml
 variables:
@@ -211,8 +209,8 @@ coverage_stage:
     # Créer le répertoire pour les rapports de couverture HTML
     - mkdir -p "coverage_html_$CI_COMMIT_SHORT_SHA"
     # Générer les rapports de couverture HTML
-    - gcovr --root "." --exclude "tests/" --exclude "build/" --exclude "main.cpp" --decisions --calls --html --html-theme green --html-details -o "coverage_html_$CI_COMMIT_SHORT_SHA/coverage.html"
-    # Générer le rapport de couverture XML (pour Gitlab)
+    - gcovr --root "." --exclude "tests/" --exclude "build/" --exclude "main.cpp" --decisions --calls --html --html-theme github.green --html-details -o "coverage_html_$CI_COMMIT_SHORT_SHA/coverage.html"
+    # Générer le rapport de couverture XML (pour GitLab)
     - gcovr --root "." --exclude "tests/" --exclude "build/" --exclude "main.cpp" --decisions --calls --xml-pretty -o coverage.xml
     # Vérifier les seuils minimum de couverture
     - gcovr --root "." --exclude "tests/" --exclude "build/" --exclude "main.cpp" --decisions --calls --print-summary --fail-under-line $MIN_LINE_COVERAGE --fail-under-branch $MIN_BRANCH_COVERAGE --fail-under-function $MIN_FUNCTION_COVERAGE --fail-under-decision $MIN_DECISION_COVERAGE
@@ -223,7 +221,11 @@ coverage_stage:
     paths:
       - "coverage_html_$CI_COMMIT_SHORT_SHA/*"
       - "coverage.xml"
-  # Parser le coverage depuis le fichier coverage.xml
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml
+  # Extraire le pourcentage de couverture depuis les logs du job (gcovr --print-summary)
   coverage: '/lines: (\d+\.\d+)%/'
 ```
 

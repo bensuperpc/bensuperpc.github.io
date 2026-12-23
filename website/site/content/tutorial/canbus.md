@@ -14,8 +14,6 @@ toc = true
 series = "Features"
 +++
 
-# CAN bus
-
 This page provides a brief overview of the CAN bus protocol and how to use it under Linux.
 
 ## Install tools for CAN bus and setup
@@ -39,28 +37,26 @@ From source: [can-utils](https://github.com/linux-can/can-utils)
 Create a virtual CAN interface:
 
 ```bash
-sudo ip link add can0 type vcan
+sudo ip link add dev vcan0 type vcan
 ```
 
 Enable standard CAN interface:
 
 ```bash
-sudo ip link set up can0
+sudo ip link set up vcan0
 ```
 
-Enable CAN FD interface:
+Or enable it as a CAN FD interface (the MTU can only be changed while the interface is down):
 
 ```bash
-sudo ip link set up can0 mtu 72
+sudo ip link set down vcan0
+sudo ip link set vcan0 mtu 72
+sudo ip link set up vcan0
 ```
 
 ### Setup hardware interfaces
 
-Enable hardware CAN interface:
-
-```bash
-sudo ip link set up can0
-```
+The bitrate must be configured before the interface is enabled.
 
 Set standard CAN interface:
 
@@ -68,10 +64,16 @@ Set standard CAN interface:
 sudo ip link set can0 type can bitrate 125000
 ```
 
-Set CAN FD interface:
+Or set CAN FD interface:
 
 ```bash
 sudo ip link set can0 type can bitrate 125000 dbitrate 5000000 fd on
+```
+
+Then enable the hardware CAN interface:
+
+```bash
+sudo ip link set up can0
 ```
 
 ## Receiving data
@@ -84,7 +86,7 @@ candump -cexdtA any
 
 ## Sending data
 
-To send data to a CAN interface:
+To send data to a CAN interface (replace `can0` with `vcan0` for the virtual interface):
 
 ```bash
 cansend can0 217#1234567890ABCDEF
@@ -117,18 +119,24 @@ You should see the sent frame in the `candump` output:
  (2026-01-31 14:51:29.358900)  can0  TX B -  112  [08]  12 34 56 78 90 AB CD EF
 ```
 
-## Remove hardware interfaces
+## Remove interfaces
 
-To remove the hardware CAN interface:
+To disable the hardware CAN interface:
 
 ```bash
 sudo ip link set down can0
 ```
 
+To delete the virtual CAN interface:
+
+```bash
+sudo ip link delete vcan0
+```
+
 ## Sources
 
 - [CAN bus](https://en.wikipedia.org/wiki/CAN_bus)
-- [can-util](https://github.com/linux-can/can-utils)
+- [can-utils](https://github.com/linux-can/can-utils)
 - [SocketCAN](https://en.wikipedia.org/wiki/SocketCAN)
 - [CAN FD](https://en.wikipedia.org/wiki/CAN_FD)
 - [SocketCAN on Linux](https://www.kernel.org/doc/html/latest/networking/can.html)

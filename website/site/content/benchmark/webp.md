@@ -14,9 +14,9 @@ toc = true
 series = "Features"
 +++
 
-# Introduction
+## Introduction
 
-Webp is a image format created by Google in early 2010's, in this article, we will benchmark it against others lossless formats like avif, png, jpegxl.
+Webp is an image format created by Google in the early 2010s, in this article, we will benchmark it against other lossless formats like avif, png, jpegxl.
 
 The benchmark is done using the **PNG** format as input, and the output formats are **Webp**, **Avif**, and **JpegXL**.
 
@@ -40,7 +40,7 @@ The benchmark is done using the **PNG** format as input, and the output formats 
 The dataset for the **lossless** benchmark is:
 
 - [SCD dataset](https://www.kaggle.com/datasets/awsaf49/scd-768x768-png-image-dataset) (7597 PNG images (768x768), 4.2 GB)
-- [RSNA Breast Cancer dataset](https://www.kaggle.com/datasets/theoviel/rsna-breast-cancer-1024-pngs) (547000 PNG images (1024x1024), 13.62 GB)
+- [RSNA Breast Cancer dataset](https://www.kaggle.com/datasets/theoviel/rsna-breast-cancer-1024-pngs) (54706 PNG images (1024x1024), 13.62 GB)
 - [CIFAR-10 dataset](https://www.kaggle.com/datasets/swaroopkml/cifar10-pngs-in-folders) (60000 PNG images (32x32), 135 MB)
 - [Fashion MNIST dataset](https://www.kaggle.com/datasets/andhikawb/fashion-mnist-png) (70000 PNG images (28x28), 36 MB)
 
@@ -64,13 +64,13 @@ The options are:
 For PNG to Avif lossless compression:
 
 ```bash
-avifenc --jobs 1 --lossless --speed <Compression> --codec <codec> <Input> --output <Output>
+avifenc --jobs 1 --lossless --speed <Speed> --codec <codec> <Input> --output <Output>
 ```
 
 The options are:
 
 - `--lossless`: Lossless compression.
-- `--speed <Compression>`: Compression level, from 0 to 9, 9 best compression.
+- `--speed <Speed>`: Encoder speed, from 0 to 10, 0 is the slowest (best compression), 10 the fastest.
 - `--jobs 1`: Number of jobs.
 - `--codec`: Use the *aom* codec, only codec available for lossless compression (11-2024).
 - `<Input>`: Input PNG file.
@@ -86,7 +86,7 @@ The options are:
 
 - `--quiet`: Quiet mode.
 - `--num_threads 1`: Number of threads.
-- `--effort <Compression>`: Compression level, from 0 to 9, 9 best compression.
+- `--effort <Compression>`: Compression level, from 1 to 10, 10 best compression (slowest).
 - `--distance 0.0`: The quality, 0.0 is "mathematically lossless".
 - `--brotli_effort 11`: Brotli compression level, 11 best compression.
 - `<Input>`: Input PNG file.
@@ -98,17 +98,15 @@ For the final command, we use GNU Parallel to speed up the process (for Webp):
 time find . -iname "*.png" -type f -print0 | parallel --jobs 16 --null cwebp -quiet -metadata all -lossless -exact -z 9 {} -o {.}.webp
 ```
 
-The CMD to get the size of the output files is:
+The command to get the size of the output files is:
 
 ```bash
 find . -type f -iname "*.webp" -printf "%s\n" | awk '{sum+=$1} END {printf "%.2f MiB\n", sum/1024/1024}'
 ```
 
-Where `{1}` is the compression level from 0 to 9.
-
 ## Results
 
-For Ciphar-10:
+For CIFAR-10:
 
 | Format | Compression | Size (MiB) | Ratio (%) | Time (s) |
 | :----: | :---------: | :-------: | :-------: | :------: |

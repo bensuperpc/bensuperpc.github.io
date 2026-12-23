@@ -13,13 +13,11 @@ toc = true
 series = "Features"
 +++
 
-# Guide des PC SFF
-
 Bienvenue dans le guide des PC SFF.
 
 ## Introduction aux PC SFF
 
-Dans cette section, nous allons explorer différents aspects des PC SFF, notamment leurs composants et leurs logiciels, en mettant l'accent sur les solutions **Linux** et **open-source**, Windows a souvent un support à plus court et repose sur des logiciels propriétaires.
+Dans cette section, nous allons explorer différents aspects des PC SFF, notamment leurs composants et leurs logiciels, en mettant l'accent sur les solutions **Linux** et **open-source**, Windows a souvent une durée de support plus courte et repose sur des logiciels propriétaires.
 
 ### Qu'est-ce qu'un PC SFF ?
 
@@ -77,7 +75,7 @@ Je recommande d'utiliser des **CPU sur socket**, car ils permettent de futures m
 
 La plupart des PC SFF sont livrés avec des **CPU de 35 W ou 65 W**, **Je recommande fortement d'éviter les CPU dont le TDP est supérieur à ce que le système prend en charge**, car cela peut provoquer des surchauffes et potentiellement endommager la carte mère ou le PSU.
 
-De nombreux logiciels modernes utilisent les instructions **AVX2**, qui peuvent améliorer considérablement les performances dans des tâches comme l'encodage/décodage vidéo, la compression, le chiffrement, etc, tous les CPU depuis **Intel Haswell** (2013) et **AMD Zen** (2017) prennent en charge AVX2, à l'exception de certains modèles d'entrée de gamme comme les **Intel Celeron/Pentium/Atom** et les **AMD Athlon**.
+De nombreux logiciels modernes utilisent les instructions **AVX2**, qui peuvent améliorer considérablement les performances dans des tâches comme l'encodage/décodage vidéo, la compression, le chiffrement, etc, tous les CPU depuis **Intel Haswell** (2013) et **AMD Zen** (2017) prennent en charge AVX2, à l'exception de certains modèles d'entrée de gamme comme les **Intel Celeron/Pentium/Atom**.
 
 #### Générations de CPU Intel
 
@@ -96,10 +94,10 @@ De nombreux logiciels modernes utilisent les instructions **AVX2**, qui peuvent 
 | intel  | Coffee Lake  | 8-9e gén.   | LGA1151 | DDR4        | 64GB    | 2017-2019 | M720q             | Hausse du nombre de cœurs et suppression du SMT sur la 9e gén. |
 | intel  | Comet Lake   | 10e gén.    | LGA1200 | DDR4        | 128GB   | 2020-2021 | M70q gen 1        | Réintroduction du SMT sur la plupart des CPU                   |
 | intel  | Rocket Lake  | 11e gén.    | LGA1200 | DDR4        | 128GB   | 2021-2022 | M70q gen 2        | Ajout du support AVX-512 et meilleures perfs                   |
-| intel  | Alder Lake   | 12e gén.    | LGA1700 | DDR4-DDR5   | 256GB   | 2021-2022 | M70q gen 3        | Suppression d'AVX-512, Pcore et Ecore, déc. matériel AV1 et IPC en hausse |
-| intel  | Raptor Lake  | 13-14e gén. | LGA1700 | DDR5        | 256GB   | 2022-2023 | M70q gen 4, 5     | Plus d'Ecores et de cache                                      |
-| intel  | Arrow Lake   | ?           | LGA1700 | DDR5        | 256GB   | 2024-2025 | M70q gen 6        | Suppression du SMT, gros gain de perf par thread, encodage AV1, Ray Tracing |
-| intel  | Nova Lake    | ?           | LGA1851 | DDR5        | ?       | 2026 ?    |                   | (Ré)introduction du support AVX10.2/AVX512                     |
+| intel  | Alder Lake   | 12e gén.    | LGA1700 | DDR4-DDR5   | 128GB   | 2021-2022 | M70q gen 3        | Suppression d'AVX-512, Pcore et Ecore, déc. matériel AV1 et IPC en hausse |
+| intel  | Raptor Lake  | 13-14e gén. | LGA1700 | DDR4-DDR5   | 192GB   | 2022-2023 | M70q gen 4, 5     | Plus d'Ecores et de cache                                      |
+| intel  | Arrow Lake   | ?           | LGA1851 | DDR5        | 256GB   | 2024-2025 | M70q gen 6        | Suppression du SMT, gros gain de perf par thread, encodage AV1, Ray Tracing |
+| intel  | Nova Lake    | ?           | LGA1954 | DDR5        | ?       | 2027 ?    |                   | (Ré)introduction du support AVX10.2/AVX512                     |
 
 #### Générations de CPU AMD
 
@@ -107,11 +105,11 @@ De nombreux logiciels modernes utilisent les instructions **AVX2**, qui peuvent 
 | ------ | --------- | -------- | ------ | ----------- | ------- | --------- | ----------------- | ----------------------------------------------------------------- |
 | AMD    | Excavator | 4e gén.  | AM4    | DDR4        | 32GB    | 2015-2016 |                   |                                                                   |
 | AMD    | Zen       | 1re gén. | AM4    | DDR4        | 64GB    | 2017-2018 | M715Q             | Énorme gain de performance, au niveau des CPU Intel Haswell/Broadwell |
-| AMD    | Zen+      | 2e gén.  | AM4    | DDR4        | 64GB    | 2018-2019 |                   |                                                                   |
-| AMD    | Zen 2     | 3e gén.  | AM4    | DDR4        | 128GB   | 2019-2020 | M70q gen 1/2      | Au niveau des CPU Intel Skylake et corrige la plupart des problèmes de Zen |
-| AMD    | Zen 3     | 4e gén.  | AM4    | DDR4        | 128GB   | 2020-2021 | M70q gen 2        | Amélioration de l'IPC et de l'efficacité énergétique              |
-| AMD    | Zen 4     | 5e gén.  | AM5    | DDR5        | 128GB   | 2021-2022 |                   | Ajout du support AVX-512, meilleur IPC et iGPU RDNA 3             |
-| AMD    | Zen 5     | 6e gén.  | AM5    | DDR5        | 192GB   | 2022-2023 | M70q gen 5        | Légère amélioration de l'IPC et des perfs AVX-512                 |
+| AMD    | Zen+      | 2e gén.  | AM4    | DDR4        | 64GB    | 2018-2019 | M75q gen 1        |                                                                   |
+| AMD    | Zen 2     | 3e gén.  | AM4    | DDR4        | 128GB   | 2019-2020 | M75q gen 2        | Au niveau des CPU Intel Skylake et corrige la plupart des problèmes de Zen |
+| AMD    | Zen 3     | 4e gén.  | AM4    | DDR4        | 128GB   | 2020-2021 | M75q gen 2        | Amélioration de l'IPC et de l'efficacité énergétique              |
+| AMD    | Zen 4     | 5e gén.  | AM5    | DDR5        | 128GB   | 2022-2023 | M75q gen 5        | Ajout du support AVX-512, meilleur IPC et iGPU RDNA              |
+| AMD    | Zen 5     | 6e gén.  | AM5    | DDR5        | 192GB   | 2024-2025 |                   | Légère amélioration de l'IPC et des perfs AVX-512                 |
 
 Je recommande d'aller vers les CPU **Intel Alder Lake**, **AMD Zen 3** ou plus récents, ils offrent de belles performances et prennent en charge les fonctionnalités modernes comme le NVMe, le Vulkan sur iGPU, l'encodage/décodage matériel HEVC 10 bits, l'AVX2, etc. 
 
@@ -123,7 +121,7 @@ La plupart des PC SFF ne disposent que d'un GPU intégré, ceux-ci suffisent pou
 
 Je recommande les iGPU Intel à partir de **Skylake ou plus récents** (Intel HD série 500 et plus récents) ou les iGPU AMD à partir de **Zen 2 ou plus récents** (Vega et plus récents), ces GPU prennent en charge les API graphiques modernes comme OpenGL 4.6 et Vulkan 1.4*, et offrent une accélération matérielle pour les codecs vidéo courants comme AVC/H.264, HEVC/H.265 et VP9.
 
-Le décodage matériel AV1 est disponible sur Intel Alder Lake ou plus récent, et sur les iGPU basés sur AMD RDNA2/Zen 3+ ou plus récents, pour l'encodage, il faut des GPU Intel Arc, Arrow Lake ou des GPU basés sur AMD RDNA3/Zen 4.
+Le décodage matériel AV1 est disponible sur Intel 11e gén. (Tiger Lake/Rocket Lake) ou plus récent, et sur les iGPU basés sur AMD RDNA2 (Zen 3+ et Zen 4) ou plus récents, pour l'encodage, il faut des GPU Intel Arc, Arrow Lake ou des GPU basés sur AMD RDNA3.
 
 *: Vulkan permet aujourd'hui de décoder et encoder des vidéos à la place des API traditionnelles comme VA-API ou VDPAU.
 
@@ -222,14 +220,14 @@ Dans cette section, nous allons voir les différents modèles de PC SFF Lenovo T
 | M83 tiny   | Haswell                  | Intel Q85       | 2x 8GB 1600MHz DDR3  | -         | 1x SATA               | [PDF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M83_Tiny/ThinkCentre_M83_Tiny_Spec.pdf)      |
 | M700q      | Skylake                  | Intel B150      | 2x 16GB 2133MHz DDR4 | -         | 1x SATA & 1x (SATA)   | [PDF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M700_Tiny/ThinkCentre_M700_Tiny_Spec.pdf)    |
 | M900q      | Skylake                  | Intel Q170      | 2x 16GB 2133MHz DDR4 | -         | 1x SATA & 1x M.2 NVMe | [PDF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M900_Tiny/ThinkCentre_M900_Tiny_Spec.pdf)    |
-| M710q      | Skylake/Kaby Lake        | Intel B250      | 2x 32GB 2400MHz DDR4 | -         | 1x SATA & 1x M.2 NVMe | [PDF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M710_Tiny/ThinkCentre_M710_Tiny_Spec.pdf)    |
-| M910q      | Skylake/Kaby Lake        | Intel Q270      | 2x 32GB 2400MHz DDR4 | -         | 1x SATA & 2x M.2 NVMe | [PDF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M910_Tiny/ThinkCentre_M910_Tiny_Spec.pdf)    |
+| M710q      | Skylake/Kaby Lake        | Intel B250      | 2x 16GB 2400MHz DDR4 | -         | 1x SATA & 1x M.2 NVMe | [PDF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M710_Tiny/ThinkCentre_M710_Tiny_Spec.pdf)    |
+| M910q      | Skylake/Kaby Lake        | Intel Q270      | 2x 16GB 2400MHz DDR4 | -         | 1x SATA & 2x M.2 NVMe | [PDF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M910_Tiny/ThinkCentre_M910_Tiny_Spec.pdf)    |
 | M720q      | Coffee Lake              | Intel B360      | 2x 32GB 2666MHz DDR4 | x8 Gen 3¹ | 1x SATA & 1x M.2 NVMe | [PDF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M720_Tiny/ThinkCentre_M720_Tiny_Spec.pdf)    |
 | M920q      | Coffee Lake              | Intel Q370      | 2x 32GB 2666MHz DDR4 | x8 Gen 3¹ | 1x SATA & 1x M.2 NVMe | [PDF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M920_Tiny/ThinkCentre_M920_Tiny_Spec.pdf)    |
 | M920x      | Coffee Lake              | Intel Q370      | 2x 32GB 2666MHz DDR4 | x8 Gen 3¹ | 1x SATA & 2x M.2 NVMe | [PDF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M920x_Tiny/ThinkCentre_M920x_Tiny_Spec.pdf)  |
 | P330       | Coffee Lake              | Intel Q370      | 2x 32GB 2666MHz DDR4 | x8 Gen 3¹ | 1x SATA & 2x M.2 NVMe | [PDF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkStation/ThinkStation_P330_Tiny/ThinkStation_P330_Tiny_Spec.pdf) |
-| M75q       | AMD Zen 2                | AMD Pro 500     | 2x 32GB 2933MHz DDR4 | -         | 1x SATA & 1x M.2 NVMe | [PDF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M75q_Tiny/ThinkCentre_M75q_Tiny_Spec.PDF)    |
-| M75q Gen 2 | AMD Zen 3                | AMD Pro 500     | 2x 32GB 3200MHz DDR4 | -         | 1x SATA & 1x M.2 NVMe | [PDF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M75q_Gen_2/ThinkCentre_M75q_Gen_2_Spec.pdf)  |
+| M75q       | AMD Zen+                 | AMD Pro 500     | 2x 32GB 2933MHz DDR4 | -         | 1x SATA & 1x M.2 NVMe | [PDF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M75q_Tiny/ThinkCentre_M75q_Tiny_Spec.PDF)    |
+| M75q Gen 2 | AMD Zen 2/Zen 3          | AMD Pro 500     | 2x 32GB 3200MHz DDR4 | -         | 1x SATA & 1x M.2 NVMe | [PDF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M75q_Gen_2/ThinkCentre_M75q_Gen_2_Spec.pdf)  |
 | M70q       | Comet Lake               | Intel H470      | 2x 32GB 2933MHz DDR4 | -         | 1x SATA & 1x M.2 NVMe | [PDF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M70q/ThinkCentre_M70q_Spec.pdf)              |
 | M80q       | Comet Lake               | Intel Q470      | 2x 32GB 2933MHz DDR4 | -         | 1x SATA & 1x M.2 NVMe | [PDF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M80q/ThinkCentre_M80q_Spec.pdf)              |
 | M90q       | Comet Lake               | Intel Q470      | 2x 32GB 2933MHz DDR4 | x8 Gen 3  | 1x SATA & 2x M.2 NVMe | [PDF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M90q/ThinkCentre_M90q_Spec.pdf)              |
@@ -242,7 +240,7 @@ Dans cette section, nous allons voir les différents modèles de PC SFF Lenovo T
 | P360       | Alder Lake               | Intel Q670      | 2x 32GB 4800MHz DDR5 | x8 Gen 4  | 2x M.2 NVMe           | [PDF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkStation/ThinkStation_P360_Tiny/ThinkStation_P360_Tiny_Spec.pdf) |
 | M70q Gen 3 | Alder Lake               | Intel Q670      | 2x 32GB 3200MHz DDR4 | -         | 1x SATA & 1x M.2 NVMe | [PDF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M70q_Gen_3/ThinkCentre_M70q_Gen_3_Spec.pdf)  |
 | M75q Gen 5 | AMD Zen 4                | AMD Pro 600     | 2x 32GB 5200MHz DDR5 | -         | 2x M.2 NVMe           | [PDF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M75q_Gen_5/ThinkCentre_M75q_Gen_5_Spec.pdf)  |
-| M70q Gen 4 | Raptor Lake              | Intel Q670      | 2x 32GB 5600MHz DDR5 | -         | 2x M.2 NVMe           | [PDF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M70q_Gen_4/ThinkCentre_M70q_Gen_4_Spec.pdf)  |
+| M70q Gen 4 | Raptor Lake              | Intel Q670      | 2x 32GB 3200MHz DDR4 | -         | 1x SATA & 1x M.2 NVMe | [PDF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M70q_Gen_4/ThinkCentre_M70q_Gen_4_Spec.pdf)  |
 | M70q Gen 5 | Raptor Lake              | Intel Q670      | 2x 32GB 5600MHz DDR5 | -         | 2x M.2 NVMe           | [PDF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M70q_Gen_5/ThinkCentre_M70q_Gen_5_Spec.pdf)  |
 | M70q Gen 6 | Arrow Lake               | Intel B860/Q870 | 2x 32GB 5600MHz DDR5 | -         | 2x M.2 NVMe           | [PDF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M70q_Gen_6/ThinkCentre_M70q_Gen_6_Spec.pdf)  |
 
@@ -271,13 +269,12 @@ Sur la face avant :
 Sur la face arrière :
 
 - 4x USB 3.1 Gen 1
-- 1x HDMI 1.4
-- 1x DisplayPort 1.2a
+- 2x DisplayPort 1.2a
 - 1x Ethernet RJ45
 - 1x connecteur d'alimentation propriétaire Lenovo
 - 2x port propriétaire pour accessoires (VGA, HDMI, DP, USB-C, etc.)
 
-Le M710q/M910q ne prend pas en charge le HDR via HDMI (1.4) ou DisplayPort (1.2a), mais supporte les couleurs 10 bits.
+Le M710q/M910q ne prend pas en charge le HDR via DisplayPort (1.2a), mais supporte les couleurs 10 bits.
 
 #### CPU
 
@@ -329,7 +326,7 @@ Le M720q/M920q prend en charge tous les CPU Intel 35 W des **8xxx** et **9xxx** 
 
 #### RAM
 
-Le M720q/M920q/M920x dispose de **deux slots SODIMM DDR4** avec une capacité maximale de **64GB** (2x32GB), la fréquence maximale est de **2400MHz**, ou **2666MHz** sur les CPU i5/i7.
+Le M720q/M920q/M920x dispose de **deux slots SODIMM DDR4** avec une capacité maximale de **64GB** (2x32GB, Lenovo n'indique que 32GB officiellement), la fréquence maximale est de **2400MHz**, ou **2666MHz** sur les CPU i5/i7.
 
 #### Stockage
 
@@ -338,7 +335,7 @@ Vous avez **deux** options de stockage :
 - **M.2 NVMe PCIe 3.0** : un seul slot, en PCIe x4 Gen 3.
 - **2.5" SATA** : plus lent, mais une bonne alternative si vous avez besoin de plus de stockage ou si vous n'avez pas de SSD M.2 NVMe.
 
-Il manque le NVMe sur le **second slot M.2** des M720q/M920q ; vous pouvez souder les composants manquants pour obtenir un M.2 (SATA) fonctionnel : [https://github.com/badger707/m920q-dual-NVME](https://github.com/badger707/m920q-dual-NVME)
+Le **second slot M.2** des M720q/M920q n'est pas câblé ; vous pouvez souder les composants manquants pour obtenir un slot M.2 fonctionnel (NVMe sur le M920q, SATA seulement sur le M720q) : [https://github.com/badger707/m920q-dual-NVME](https://github.com/badger707/m920q-dual-NVME)
 
 #### GPU
 

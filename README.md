@@ -2,7 +2,7 @@
 
 ## _My new website (WIP)_
 
-[![bensuperpc_website](https://github.com/bensuperpc/bensuperpc_website/actions/workflows/base.yml/badge.svg)](https://github.com/bensuperpc/bensuperpc_website/actions/workflows/base.yml)
+[![Zola on GitHub Pages](https://github.com/bensuperpc/bensuperpc.github.io/actions/workflows/base.yml/badge.svg)](https://github.com/bensuperpc/bensuperpc.github.io/actions/workflows/base.yml)
 
 ## About
 
@@ -18,7 +18,8 @@ This is my new website, I'm working on it, it's **not finished yet**.
 
 ### Requirements
 
-- [Zola](https://www.getzola.org/)
+- [Docker](https://docs.docker.com/get-docker/) with Docker Compose (used by the Makefile), or [Zola](https://www.getzola.org/) installed locally
+- Make
 
 ### Clone the repository
 
@@ -31,16 +32,16 @@ git clone --recurse-submodules --remote-submodules https://github.com/bensuperpc
 Go to the folder
 
 ```sh
-cd bensuperpc_website
+cd bensuperpc.github.io
 ```
 
 ### Start the server
 
 ```sh
-make start-at
+make start-detached
 ```
 
-Now you can visit the website at [http://0.0.0.0:8080](http://0.0.0.0:8080)
+Now you can visit the website at [http://localhost](http://localhost) (the Zola container publishes port 80).
 
 ## Source code
 
