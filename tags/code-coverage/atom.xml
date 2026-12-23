@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>Bensuperpc - Code coverage</title>
+    <subtitle>Bensuperpc website, talk about software and hardware stuff.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://www.bensuperpc.org/tags/code-coverage/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://www.bensuperpc.org"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2025-08-07T00:00:00+00:00</updated>
+    <id>https://www.bensuperpc.org/tags/code-coverage/atom.xml</id>
+    <entry xml:lang="en">
+        <title>C++ Code Coverage with CMake and GCOVR</title>
+        <published>2025-08-07T00:00:00+00:00</published>
+        <updated>2025-08-07T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Bensuperpc</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://www.bensuperpc.org/tutorial/coverage/"/>
+        <id>https://www.bensuperpc.org/tutorial/coverage/</id>
+        
+        <content type="html" xml:base="https://www.bensuperpc.org/tutorial/coverage/">&lt;h2 id=&quot;introduction&quot;&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;This tutorial shows how to set up a C/C++ project with CMake and GCOVR to generate code coverage reports, this allows you to precisely verify which parts of the source code and which conditional branches (if, switch, etc.) are actually covered by the tests.&lt;/p&gt;
+&lt;p&gt;We’ll use a small sample project based on Google Test, but the method is also compatible with other frameworks such as Catch2, Boost.Test, or Doctest.&lt;/p&gt;
+&lt;h2 id=&quot;minimum-requirements&quot;&gt;Minimum Requirements&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;CMake 3.20&lt;/li&gt;
+&lt;li&gt;GCC or Clang (C++17)&lt;/li&gt;
+&lt;li&gt;Google Test (GTest)&lt;/li&gt;
+&lt;li&gt;GCOVR 7.0&lt;/li&gt;
+&lt;li&gt;Ninja (optional, but recommended)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;A distribution like &lt;strong&gt;Ubuntu 24.04&lt;/strong&gt;, &lt;strong&gt;Debian 13&lt;/strong&gt; or higher is recommended for this tutorial, but you can use any Linux distribution with the required versions of the tools.&lt;/p&gt;
+&lt;h3 id=&quot;installing-dependencies&quot;&gt;Installing Dependencies&lt;/h3&gt;
+&lt;p&gt;To install the necessary dependencies, you can use the following commands:&lt;/p&gt;
+&lt;p&gt;For &lt;strong&gt;Ubuntu/Debian&lt;/strong&gt; :&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;sudo&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; apt-get install cmake build-essential g++ gcovr ninja-build libgtest-dev&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;For &lt;strong&gt;Fedora&lt;/strong&gt; :&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;sudo&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; dnf install cmake gcc-c++ gcovr ninja-build gtest-devel&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;For &lt;strong&gt;Arch Linux&lt;/strong&gt; :&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;sudo&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; pacman&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; -S&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; cmake gcc gcovr ninja gtest&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;what-is-gcovr&quot;&gt;What is GCOVR?&lt;/h2&gt;
+&lt;p&gt;GCOVR is an open-source tool that generates C/C++ code coverage reports from the data produced during test execution.&lt;/p&gt;
+&lt;h2 id=&quot;sample-project&quot;&gt;Sample Project&lt;/h2&gt;
+&lt;p&gt;The sample project is a simple application and two C++ libraries, one for mathematics and one for physics.&lt;/p&gt;
+&lt;p&gt;Here is the project structure:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;├──&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; CMakeLists.txt&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;├──&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; main.cpp&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;├──&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; math&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;│  &lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; ├── CMakeLists.txt&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;│  &lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; ├── math.cpp&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;│  &lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; └── math.hpp&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;├──&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; physics&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;│  &lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; ├── CMakeLists.txt&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;│  &lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; ├── physics.cpp&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;│  &lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; └── physics.hpp&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;└──&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; tests&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;    ├──&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; CMakeLists.txt&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;    └──&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; test.cpp&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;4&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; directories,&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; 10&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; files&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;You can download the sample project: &lt;a href=&quot;https://www.bensuperpc.org/tutorial/sources/tuto_coverage.7z&quot; target=&quot;_blank&quot;&gt;tuto_coverage.7z&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&quot;compilation-with-coverage&quot;&gt;Compilation with Coverage&lt;/h3&gt;
+&lt;p&gt;To enable code coverage, the project must be compiled with the options: &lt;code&gt;-O0 -g --coverage&lt;/code&gt; and &lt;code&gt;--coverage&lt;/code&gt; for linking.&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;cmake&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; -S&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; .&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; -B&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; build&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; -G&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; Ninja&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; -DCMAKE_CXX_FLAGS=&lt;/span&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;-O0 -g --coverage&lt;/span&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; -DCMAKE_EXE_LINKER_FLAGS=&lt;/span&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;--coverage&lt;/span&gt;&lt;span&gt;&amp;quot; &amp;amp;&amp;amp;&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; cmake&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; --build&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; build&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The &lt;code&gt;--coverage&lt;/code&gt; option is equivalent to &lt;code&gt;-fprofile-arcs -ftest-coverage&lt;/code&gt; for GCC/Clang, in a classic project, it is preferable to use CMake presets rather than specifying the options manually.&lt;/p&gt;
+&lt;h3 id=&quot;running-tests&quot;&gt;Running Tests&lt;/h3&gt;
+&lt;p&gt;Once the project is compiled, you can run the tests, this will generate files on which GCOVR relies to generate coverage reports:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;.gcno&lt;/code&gt; generated at compile time, contains metadata for coverage&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;.gcda&lt;/code&gt; generated at runtime, contains the collected coverage data&lt;/li&gt;
+&lt;/ul&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;ctest&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; --test-dir&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; build&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; --output-on-failure --no-tests=error --repeat&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; until-fail:1&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; --schedule-random --parallel 1&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;text-align: center&quot;&gt;Option&lt;/th&gt;&lt;th style=&quot;text-align: center&quot;&gt;Description&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;code&gt;--test-dir build&lt;/code&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;Specify the directory containing the tests&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;code&gt;--output-on-failure&lt;/code&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;Show the output of failed tests&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;code&gt;--no-tests=error&lt;/code&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;Generates an error if no tests are found&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;code&gt;--repeat until-fail:1&lt;/code&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;Repeats the tests until a failure occurs, here 1 time&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;code&gt;--schedule-random&lt;/code&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;Runs the tests in random order&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;code&gt;--parallel 1&lt;/code&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;Runs the tests in parallel, here 1 test at a time&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;You will get output similar to:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;Test&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; project /home/bensuperpc/tuto_coverage/build&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;    Start&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; 3: MathTests.Mul&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;1/7&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; Test&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; #3: MathTests.Mul .....................   Passed    0.00 sec&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;    Start&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; 7: PhysicsTests.GravitationalForce&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;2/7&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; Test&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; #7: PhysicsTests.GravitationalForce ...   Passed    0.00 sec&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;    Start&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; 5: PhysicsTests.Speed&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;3/7&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; Test&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; #5: PhysicsTests.Speed ................   Passed    0.00 sec&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;    Start&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; 2: MathTests.Sub&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;4/7&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; Test&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; #2: MathTests.Sub .....................   Passed    0.00 sec&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;    Start&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; 1: MathTests.Add&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;5/7&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; Test&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; #1: MathTests.Add .....................   Passed    0.00 sec&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;    Start&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; 6: PhysicsTests.KineticEnergy&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;6/7&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; Test&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; #6: PhysicsTests.KineticEnergy ........   Passed    0.00 sec&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;    Start&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; 4: MathTests.Div&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;7/7&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; Test&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; #4: MathTests.Div .....................   Passed    0.00 sec&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;100%&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; tests passed,&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; 0&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; tests failed out of&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; 7&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;Total&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; Test time&lt;/span&gt;&lt;span&gt; (real) =   0.02 sec&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;html-report-with-gcovr&quot;&gt;HTML Report with GCOVR&lt;/h3&gt;
+&lt;p&gt;After running the tests, you can generate a coverage report with GCOVR, here we generate an HTML report to visualize the code coverage, but you can also generate reports in plain text, XML or JSON.&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;gcovr&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; --root&lt;/span&gt;&lt;span&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;.&lt;/span&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; --decisions --calls --html-theme&lt;/span&gt;&lt;span&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;github.green&lt;/span&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; --exclude&lt;/span&gt;&lt;span&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;tests/&lt;/span&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; --exclude&lt;/span&gt;&lt;span&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;build/&lt;/span&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; --exclude&lt;/span&gt;&lt;span&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;main.cpp&lt;/span&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; --html --html-details --output&lt;/span&gt;&lt;span&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;build/coverage.html&lt;/span&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;text-align: center&quot;&gt;Option&lt;/th&gt;&lt;th style=&quot;text-align: center&quot;&gt;Description&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;code&gt;--root &quot;.&quot;&lt;/code&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;Sets the root directory for coverage&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;code&gt;--decisions&lt;/code&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;Includes coverage decisions in the report&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;code&gt;--calls&lt;/code&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;Includes function calls in the report&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;code&gt;--html-theme &quot;github.green&quot;&lt;/code&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;Sets the HTML report theme to green&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;code&gt;--exclude &quot;tests/&quot;&lt;/code&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;Excludes test files from the report&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;code&gt;--exclude &quot;build/&quot;&lt;/code&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;Excludes build files from the report&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;code&gt;--exclude &quot;main.cpp&quot;&lt;/code&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;Excludes the &lt;code&gt;main.cpp&lt;/code&gt; file from the report&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;code&gt;--html&lt;/code&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;Generates an HTML report&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;code&gt;--html-details&lt;/code&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;Includes details in the HTML report&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;code&gt;--output &quot;build/coverage.html&quot;&lt;/code&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;Specifies the output file name for the HTML report&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;Once the HTML report is generated, you can open it in your browser to visualize the code coverage, it should be generated in the file &lt;code&gt;build/coverage.html&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Here is the rendering of the report in the browser:&lt;/p&gt;
+ &lt;figure class=&quot;fi b1&quot;&gt;&lt;img src=&quot;https://www.bensuperpc.org/tutorial/images/Screenshot_20250807_100908.webp&quot; class=&quot;b1&quot; alt=&quot;Main Page&quot; width=&quot;1111&quot; height=&quot;574&quot; loading=&quot;lazy&quot; /&gt;&lt;figcaption&gt;Main Page&lt;/figcaption&gt;&lt;/figure&gt;
+ &lt;figure class=&quot;fi b1&quot;&gt;&lt;img src=&quot;https://www.bensuperpc.org/tutorial/images/Screenshot_20250807_101010.webp&quot; class=&quot;b1&quot; alt=&quot;Secondary Page&quot; width=&quot;1111&quot; height=&quot;835&quot; loading=&quot;lazy&quot; /&gt;&lt;figcaption&gt;Secondary Page&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h4 id=&quot;xml-or-json-report&quot;&gt;XML or JSON Report&lt;/h4&gt;
+&lt;p&gt;You can also generate a report in XML or JSON for integration with other tools:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;gcovr&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; --root&lt;/span&gt;&lt;span&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;.&lt;/span&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; --decisions --calls --exclude&lt;/span&gt;&lt;span&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;tests/&lt;/span&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; --exclude&lt;/span&gt;&lt;span&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;build/&lt;/span&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; --exclude&lt;/span&gt;&lt;span&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;main.cpp&lt;/span&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; --xml-pretty --output&lt;/span&gt;&lt;span&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;build/coverage.xml&lt;/span&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Or in JSON :&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;gcovr&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; --root&lt;/span&gt;&lt;span&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;.&lt;/span&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; --decisions --calls --exclude&lt;/span&gt;&lt;span&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;tests/&lt;/span&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; --exclude&lt;/span&gt;&lt;span&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;build/&lt;/span&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; --exclude&lt;/span&gt;&lt;span&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;main.cpp&lt;/span&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; --json-pretty --output&lt;/span&gt;&lt;span&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;build/coverage.json&lt;/span&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;ci-cd-integration&quot;&gt;CI/CD Integration&lt;/h2&gt;
+&lt;p&gt;You can integrate code coverage generation into your CI/CD pipeline to automatically generate reports on each commit or merge request.&lt;/p&gt;
+&lt;p&gt;Here is an example of a GitLab CI to generate a coverage report and fail the pipeline if the coverage is below a certain threshold:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;yaml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;variables&lt;/span&gt;&lt;span&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;  # If someone forgets to add tests on new feature, the pipeline will fail if coverage is below these thresholds&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;  MIN_LINE_COVERAGE&lt;/span&gt;&lt;span&gt;:&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; 50&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;  MIN_FUNCTION_COVERAGE&lt;/span&gt;&lt;span&gt;:&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; 50&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;  MIN_BRANCH_COVERAGE&lt;/span&gt;&lt;span&gt;:&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; 50&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;  MIN_DECISION_COVERAGE&lt;/span&gt;&lt;span&gt;:&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; 50&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;stages&lt;/span&gt;&lt;span&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  -&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; coverage&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;coverage_stage&lt;/span&gt;&lt;span&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;  stage&lt;/span&gt;&lt;span&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; coverage&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;  script&lt;/span&gt;&lt;span&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;    # Compile the project with coverage flags&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    -&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; cmake -S . -B build -G Ninja -DCMAKE_CXX_FLAGS=&amp;quot;-O0 -g --coverage&amp;quot; -DCMAKE_EXE_LINKER_FLAGS=&amp;quot;--coverage&amp;quot; &amp;amp;&amp;amp; cmake --build build&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;    # Run tests to generate coverage data&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    -&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; ctest --verbose --repeat until-fail:1 --parallel 1 --schedule-random --test-dir build || true&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;    # Create directory for HTML coverage reports&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    -&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; mkdir -p &amp;quot;coverage_html_$CI_COMMIT_SHORT_SHA&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;    # Generate HTML coverage reports&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    -&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; gcovr --root &amp;quot;.&amp;quot; --exclude &amp;quot;tests/&amp;quot; --exclude &amp;quot;build/&amp;quot; --exclude &amp;quot;main.cpp&amp;quot; --decisions --calls --html --html-theme github.green --html-details -o &amp;quot;coverage_html_$CI_COMMIT_SHORT_SHA/coverage.html&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;    # Generate XML coverage report (for GitLab)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    -&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; gcovr --root &amp;quot;.&amp;quot; --exclude &amp;quot;tests/&amp;quot; --exclude &amp;quot;build/&amp;quot; --exclude &amp;quot;main.cpp&amp;quot; --decisions --calls --xml-pretty -o coverage.xml&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;    # Check minimum coverage thresholds&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    -&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; gcovr --root &amp;quot;.&amp;quot; --exclude &amp;quot;tests/&amp;quot; --exclude &amp;quot;build/&amp;quot; --exclude &amp;quot;main.cpp&amp;quot; --decisions --calls --print-summary --fail-under-line $MIN_LINE_COVERAGE --fail-under-branch $MIN_BRANCH_COVERAGE --fail-under-function $MIN_FUNCTION_COVERAGE --fail-under-decision $MIN_DECISION_COVERAGE&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;  artifacts&lt;/span&gt;&lt;span&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;    name&lt;/span&gt;&lt;span&gt;: &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;$CI_PROJECT_NAME-$CI_COMMIT_SHORT_SHA&lt;/span&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;    expire_in&lt;/span&gt;&lt;span&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; 7 days&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;    when&lt;/span&gt;&lt;span&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; always&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;    paths&lt;/span&gt;&lt;span&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      - &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;coverage_html_$CI_COMMIT_SHORT_SHA/*&lt;/span&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      - &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;coverage.xml&lt;/span&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;    reports&lt;/span&gt;&lt;span&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;      coverage_report&lt;/span&gt;&lt;span&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;        coverage_format&lt;/span&gt;&lt;span&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; cobertura&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;        path&lt;/span&gt;&lt;span&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; coverage.xml&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;  # Extract the coverage percentage from the job log (gcovr --print-summary)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;  coverage&lt;/span&gt;&lt;span&gt;: &amp;#39;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;/lines: (\d+\.\d+)%/&lt;/span&gt;&lt;span&gt;&amp;#39;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;sources&quot;&gt;Sources&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://gcovr.com/en/latest/&quot;&gt;GCOVR&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/google/googletest&quot;&gt;Google Test&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+        
+    </entry>
+</feed>
