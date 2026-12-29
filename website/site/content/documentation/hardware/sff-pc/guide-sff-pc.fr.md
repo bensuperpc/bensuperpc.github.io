@@ -1,6 +1,6 @@
 +++
-title = "Guide des PC SFF (WIP)"
-description = "Un guide des PC SFF"
+title = "Guide des SFF PC (WIP)"
+description = "Un guide des SFF PC"
 date = 2025-12-27T00:00:00Z
 draft = false
 
@@ -13,36 +13,34 @@ toc = true
 series = "Features"
 +++
 
-Bienvenue dans le guide des PC SFF.
+## Introduction aux SFF PC
 
-## Introduction aux PC SFF
+Dans cet article, nous allons explorer différents aspects des SFF PC, notamment leurs composants et leurs logiciels, en mettant l'accent sur les solutions **Linux** et **open-source**, pour des raisons d'indépendance et de liberté logicielle.
 
-Dans cette section, nous allons explorer différents aspects des PC SFF, notamment leurs composants et leurs logiciels, en mettant l'accent sur les solutions **Linux** et **open-source**, Windows a souvent une durée de support plus courte et repose sur des logiciels propriétaires.
+### Qu'est-ce qu'un SFF PC ?
 
-### Qu'est-ce qu'un PC SFF ?
+Un SFF PC (**PC Small Form Factor**) est un ordinateur de bureau de petite taille (1 à 5 litres), souvent très économe en énergie, et peut servir à divers usages, on les trouve couramment dans les écoles, les bureaux et comme dans home labs.
 
-Un PC SFF (**PC Small Form Factor**) est un ordinateur de bureau de petite taille (1 à 5 litres), souvent très économe en énergie, et peut servir à divers usages, on les trouve couramment dans les écoles, les bureaux et comme serveurs.
+### Pourquoi choisir un SFF PC ?
 
-### Pourquoi choisir un PC SFF ?
+Il existe de nombreuses raisons de choisir un SFF PC :
 
-Il existe de nombreuses raisons de choisir un PC SFF :
+- **Compact** : les SFF PC sont très petits et peuvent tenir presque n'importe où (~1 à 5 litres).
+- **Économe en énergie** : ils consomment souvent moins d'énergie, en particulier les modèles équipés de processeurs des séries T, U voir des puces mobiles.
+- **Abordable** : les SFF PC sont souvent moins chers que les PC de bureau classiques, surtout sur le marché de l'occasion.
 
-- **Compact** : les PC SFF sont très petits et peuvent tenir presque n'importe où (~1 à 5 litres).
-- **Économe en énergie** : ils consomment souvent moins d'énergie, en particulier les modèles équipés de processeurs des séries T ou U.
-- **Abordable** : les PC SFF sont souvent moins chers que les PC de bureau classiques, surtout sur le marché de l'occasion.
-
-### Pourquoi ne pas choisir un PC SFF ?
+### Pourquoi ne pas choisir un SFF PC ?
 
 Il y a aussi quelques inconvénients à prendre en compte :
 
-- **Évolutivité limitée** : Les PC SFF offrent peu d'options d'évolution, voire même certains composants ne sont pas remplaçables.
-- **Moins de ports** : Par rapport aux ordinateurs de bureau classiques, les PC SFF disposent généralement de moins d'options de connectique (USB, HDMI, DisplayPort, etc.).
+- **Évolutivité limitée** : Les SFF PC offrent peu d'options d'évolution, voire même certains composants ne sont pas remplaçables.
+- **Moins de ports** : Par rapport aux ordinateurs de bureau classiques, les SFF PC disposent généralement de moins d'options de connectique (USB, HDMI, DisplayPort, etc.).
 - **Performances contraintes** : En raison de leur petite taille et de leurs limites thermiques, les performances peuvent être inférieures à celles des PC de taille standard.
 - **Composants propriétaires** : Certains modèles utilisent des pièces propriétaires, ce qui rend les réparations et les mises à niveau plus difficiles.
 
-### Quels sont quelques exemples de PC SFF ?
+### Quels sont quelques exemples de SFF PC ?
 
-Voici quelques marques et modèles de PC SFF populaires :
+Voici quelques marques et modèles de SFF PC populaires :
 
 - **Lenovo ThinkCentre** : M73 Tiny, M710q, M720q, M70q gen 1, M75q gen 1, M90q gen 3
 - **Dell OptiPlex** : 3040, 3050, 3060, 3070, 5040, 5050, 5060, 5070
@@ -53,33 +51,25 @@ Voici quelques marques et modèles de PC SFF populaires :
 
 De nombreuses autres marques et modèles sont disponibles sur le marché.
 
-Pour l'occasion, je recommande **Lenovo, Dell et HP**, ces marques se trouvent régulièrement en grande quantité sur le marché de l'occasion, souvent évolutifs (RAM, SSD, CPU, PSU) et offrant une bonne compatibilité avec Linux.
+Pour l'occasion, je recommande **Lenovo, Dell et HP**, ces marques se trouvent régulièrement en grande quantité sur le marché de l'occasion, souvent évolutifs (RAM, SSD, CPU, PSU) et offrent souvent une excellente compatibilité avec Linux.
 
-### Les PC SFF ARM
+### Les SFF PC et ARM
 
-Les PC SFF sont généralement basés sur x86, mais les PC SFF basés sur ARM gagnent en popularité ces dernières années, ils sont généralement moins chers et plus économes en énergie, mais présentent certaines limites :
+Nous n'aborderons pas en détail les SFF PC/Barebone basés sur ARM dans ce guide (Raspberry Pi, Orange Pi, etc.), ils peuvent etre intéressants pour certaines applications spécifiques.
 
-- **Compatibilité logicielle limitée** : ils ne sont pas compatibles avec les logiciels x86/PC traditionnels, et les pilotes peuvent être manquants ou obsolètes.
-- **Options d'évolution limitées** : les composants sont souvent soudés et non remplaçables.
-- **Performances inférieures** : par rapport à leurs équivalents x86, les PC SFF basés sur ARM sont souvent moins performants.
-
-Dans ce guide, nous nous concentrerons sur les PC SFF x86 et le Raspberry Pi.
-
-## Composants des PC SFF
-
-Dans cette section, nous allons examiner les principaux composants des PC SFF.
+## Composants des SFF PC
 
 ### CPU (Central Processing Unit)
 
 Je recommande d'utiliser des **CPU sur socket**, car ils permettent de futures mises à niveau vers des modèles plus puissants (dans la même plage de TDP), ex sur un ThinkCentre Tiny M720q, vous pouvez passer d'un **Intel Celeron G4900T** à un **Intel i9-9900T** sans aucun problème (il faut parfois seulement mettre à jour l'Intel ME et le BIOS).
 
-La plupart des PC SFF sont livrés avec des **CPU de 35 W ou 65 W**, **Je recommande fortement d'éviter les CPU dont le TDP est supérieur à ce que le système prend en charge**, car cela peut provoquer des surchauffes et potentiellement endommager la carte mère ou le PSU.
+La plupart des SFF PC sont livrés avec des **CPU de 35 W ou 65 W**, **Je recommande fortement d'éviter les CPU dont le TDP est supérieur à ce que le système prend en charge**, car cela peut provoquer des surchauffes et potentiellement endommager la carte mère ou le PSU.
 
-De nombreux logiciels modernes utilisent les instructions **AVX2**, qui peuvent améliorer considérablement les performances dans des tâches comme l'encodage/décodage vidéo, la compression, le chiffrement, etc, tous les CPU depuis **Intel Haswell** (2013) et **AMD Zen** (2017) prennent en charge AVX2, à l'exception de certains modèles d'entrée de gamme comme les **Intel Celeron/Pentium/Atom**.
+De nombreux logiciels modernes utilisent les instructions **AVX2**, qui peuvent améliorer considérablement les performances dans des tâches comme l'encodage/décodage vidéo, la compression, le chiffrement, etc, tous les CPU depuis **Intel Haswell** (2013) et **AMD Zen** (2017) prennent en charge AVX2, à l'exception de certains modèles d'entrée de gamme comme les **Intel Celeron/Pentium/Atom ou AMD Athlon**.
 
 #### Générations de CPU Intel
 
-| Marque | Arch. CPU    | Gén. CPU    | Socket  | Type de RAM | RAM max | Année     | Exemple de PC SFF | Remarques                                                       |
+| Marque | Arch. CPU    | Gén. CPU    | Socket  | Type de RAM | RAM max | Année     | Exemple de SFF PC | Remarques                                                       |
 | ------ | ------------ | ----------- | ------- | ----------- | ------- | --------- | ----------------- | -------------------------------------------------------------- |
 | intel  | Core         | Core 2      | LGA775  | DDR2-DDR3   | 8GB     | 2006-2007 |                   | Énorme gain de performance par rapport à Netburst              |
 | intel  | Penryn       | Core 2      | LGA775  | DDR2-DDR3   | 8GB     | 2007-2008 |                   | Meilleure efficacité énergétique                               |
@@ -101,7 +91,7 @@ De nombreux logiciels modernes utilisent les instructions **AVX2**, qui peuvent 
 
 #### Générations de CPU AMD
 
-| Marque | Arch. CPU | Gén. CPU | Socket | Type de RAM | RAM max | Année     | Exemple de PC SFF | Remarques                                                          |
+| Marque | Arch. CPU | Gén. CPU | Socket | Type de RAM | RAM max | Année     | Exemple de SFF PC | Remarques                                                          |
 | ------ | --------- | -------- | ------ | ----------- | ------- | --------- | ----------------- | ----------------------------------------------------------------- |
 | AMD    | Excavator | 4e gén.  | AM4    | DDR4        | 32GB    | 2015-2016 |                   |                                                                   |
 | AMD    | Zen       | 1re gén. | AM4    | DDR4        | 64GB    | 2017-2018 | M715Q             | Énorme gain de performance, au niveau des CPU Intel Haswell/Broadwell |
@@ -113,25 +103,27 @@ De nombreux logiciels modernes utilisent les instructions **AVX2**, qui peuvent 
 
 Je recommande d'aller vers les CPU **Intel Alder Lake**, **AMD Zen 3** ou plus récents, ils offrent de belles performances et prennent en charge les fonctionnalités modernes comme le NVMe, le Vulkan sur iGPU, l'encodage/décodage matériel HEVC 10 bits, l'AVX2, etc. 
 
-Cependant, si vous avez un budget serré, les **Intel Coffee Lake** et **AMD Zen 2** restent une bonne option grâce au faible prix et à leurs performances correctes, les CPU plus anciens comme les **Intel Haswell** et **AMD Excavator** ne valent souvent pas le coup en raison de leurs faibles performances, de l'absence de fonctionnalités modernes (NVMe, HEVC, Vulkan, etc.) et de mises à jour de microcode (correctifs de sécurité et de bugs pour le CPU).
+Cependant, si vous avez un budget serré, les **Intel Coffee Lake** et **AMD Zen 2** restent une bonne option grâce au faible prix et à leurs performances correctes, les CPU plus anciens comme les **Intel Haswell** et **AMD Excavator** ne valent souvent pas le coup en raison de leurs faibles performances, de l'absence de fonctionnalités modernes (NVMe, HEVC, Vulkan, etc.) et l'absence de mises à jour de microcode et firmware.
 
 ### GPU (Graphics Processing Unit)
 
-La plupart des PC SFF ne disposent que d'un GPU intégré, ceux-ci suffisent pour les tâches graphiques légères et sont très économes en énergie, certains PC SFF peuvent accueillir un GPU dédié (comme les M720Q/M920Q),ces cartes sont low-profile et utilisent des lignes PCIe x4/x8, ce qui peut être utile pour du jeu léger, du réseau, etc. **Assurez-vous que le PSU et la carte mère peuvent supporter la consommation électrique de la carte PCIe.**
+La plupart des SFF PC ne disposent que d'un GPU intégré, ceux-ci suffisent pour les tâches graphiques légères et sont très économes en énergie, certains SFF PC peuvent accueillir un GPU dédié (comme les M720Q/M920Q), ces cartes sont low-profile et utilisent des lignes PCIe x4/x8, ce qui peut être utile pour du jeu léger, du réseau, etc. **Assurez-vous que le PSU et la carte mère peuvent supporter la consommation électrique de la carte PCIe.**
 
-Je recommande les iGPU Intel à partir de **Skylake ou plus récents** (Intel HD série 500 et plus récents) ou les iGPU AMD à partir de **Zen 2 ou plus récents** (Vega et plus récents), ces GPU prennent en charge les API graphiques modernes comme OpenGL 4.6 et Vulkan 1.4*, et offrent une accélération matérielle pour les codecs vidéo courants comme AVC/H.264, HEVC/H.265 et VP9.
+Je recommande les iGPU Intel à partir de **Skylake ou plus récents** (Intel HD série 500 et plus récents) ou les iGPU AMD à partir de **Zen 2 ou plus récents** (Vega et plus récents), ces GPU prennent en charge les API graphiques modernes comme Vulkan 1.4* et offrent une accélération matérielle pour AVC/H.264, HEVC/H.265 et VP9.
 
-Le décodage matériel AV1 est disponible sur Intel 11e gén. (Tiger Lake/Rocket Lake) ou plus récent, et sur les iGPU basés sur AMD RDNA2 (Zen 3+ et Zen 4) ou plus récents, pour l'encodage, il faut des GPU Intel Arc, Arrow Lake ou des GPU basés sur AMD RDNA3.
+Le décodage matériel AV1 est disponible sur Intel 11e gén. (Tiger Lake/Rocket Lake) ou plus récent, et sur les iGPU basés sur AMD RDNA2 (Zen 3+ et Zen 4) ou plus récents, pour l'encodage, il faut des GPU Intel Arc, Arrow Lake ou des GPU basés sur AMD RDNA3 (Souvent Zen 4+).
 
-*: Vulkan permet aujourd'hui de décoder et encoder des vidéos à la place des API traditionnelles comme VA-API ou VDPAU.
+Vulkan permet aujourd'hui de décoder et encoder des vidéos à la place des API traditionnelles comme VA-API ou VDPAU.
 
 ### RAM (Random Access Memory)
 
-Les PC SFF disposent généralement de **deux slots de RAM**, prenant en charge la RAM DDR3, DDR4 ou DDR5 **selon le CPU et la carte mère**, la capacité maximale va habituellement de 16GB à 256GB, je recommande d'utiliser **deux barrettes de RAM identiques** pour activer le dual-channel (double la bande passante). 
+Les SFF PC disposent généralement de **deux slots de RAM**, prenant en charge la RAM DDR3, DDR4 ou DDR5 **selon le CPU et la carte mère**, la capacité maximale va habituellement de 16GB à 256GB, je recommande d'utiliser **deux barrettes de RAM identiques** pour activer le dual-channel (double la bande passante). 
 
 **Vous pouvez utiliser de la RAM avec une fréquence plus élevée que celle officiellement prise en charge par le CPU/Carte mère, la RAM se cadencera automatiquement à la fréquence maximale supportée par le contrôleur mémoire et la carte mère.**
 
-La plupart des PC SFF prennent en charge la **SO-DIMM** (RAM au format PC portable), plus petite que la RAM DIMM standard, mais avec des performances similaires.
+La plupart des SFF PC prennent en charge la **SO-DIMM** (RAM au format PC portable), plus petite que la RAM DIMM standard, elle a des performances similaires aux modules DIMM classiques.
+
+Une chose importante à prendre en compte, il existe des barrettes de RAM basses et hautes densités, selon les contrôleurs mémoire, certains systèmes peuvent ne pas supporter l'une ou l'autre (ex Intel Arrow Lake avec certaines barrettes DDR5).
 
 Voici quelques recommandations générales (en 2026) :
 
@@ -139,16 +131,16 @@ Voici quelques recommandations générales (en 2026) :
 - **8GB** : applications légères à moyennes (navigation web, bureautique, petits serveurs)
 - **16GB** : recommandé pour la plupart des usages (serveur de jeu léger, serveur de build CI, développement léger)
 - **32GB+** : optimal pour le multitâche (jeux AAA, montage vidéo/photo, rendu)
-- **64GB+** : multitâche intensif (virtualisation, machine learning, calcul scientifique, CAO)
+- **64GB+** : multitâche intensif (virtualisation, machine learning/IA, calcul scientifique, CAO)
 
 ### Stockage
 
-Les PC SFF disposent de **quatre principales options de stockage** (selon le modèle) :
+Les SFF PC disposent de **quatre principales options de stockage** selon le modèle :
 
-- **SSD M.2 NVMe** : très rapide et présent dans la plupart des PC SFF depuis 2015, le meilleur choix.
+- **SSD M.2 NVMe** : très rapide et présent dans la plupart des SFF PC depuis 2015, le meilleur choix.
 - **SSD M.2 SATA** : utilise le même connecteur que le NVMe mais fonctionne avec le protocole SATA (ex. ThinkCentre M700).
-- **SSD 2.5" SATA** : plus lent que le M.2 NVMe mais une bonne alternative si le M.2 n'est pas disponible.
-- **HDD 2.5" SATA** : très lent et généralement déconseillé, mais peut être remplacé par un SSD.
+- **SSD 2.5" SATA** : plus lent que le M.2 NVMe, mais une bonne alternative si le M.2 n'est pas disponible.
+- **HDD 2.5" SATA** : très lent et je ne recommande que pour du stockage brut, mais peut être remplacé par un SSD SATA plus-tard.
 - **eMMC embarquée** : stockage soudé sur la carte mère, **à éviter** : lent, limité et **non remplaçable**.
 
 Je recommande d'utiliser des **SSD M.2 NVMe**, faites attention à la taille (2242, 2260, 2280), au type de connecteur (B, M, B+M) et au fait que le SSD soit simple ou double-face (puces des deux côtés).
@@ -157,38 +149,38 @@ Vous pouvez utiliser des SSD **PCIe 4.0 x4** sur des slots **PCIe 3.0 x2** ou **
 
 ### Ports
 
-Tous les PC SFF ont un nombre limité de ports, assurez-vous que le PC SFF choisi dispose de suffisamment de ports pour vos besoins, certains modèles permettent d'ajouter des ports supplémentaires (la plupart des ThinkCentre Tiny de Lenovo).
+Tous les SFF PC ont un nombre limité de ports, assurez-vous que le SFF PC choisi dispose de suffisamment de ports pour vos besoins, certains modèles permettent d'ajouter des ports supplémentaires (la plupart des ThinkCentre Tiny de Lenovo).
 
 Les ports courants incluent :
 
 - **USB type A** : pour les périphériques, le stockage, la souris, le clavier, etc.
-- **USB type C** : comme l'USB type A, parfois avec sortie vidéo et/ou support Thunderbolt.
+- **USB type C** : comme l'USB type A, parfois avec sortie vidéo et/ou support Thunderbolt 3/4.
 - **HDMI/DisplayPort/VGA** : pour les écrans.
 - **Ethernet** : pour le réseau.
 - **Prises audio** : pour les casques, micros et haut-parleurs.
 
 ### PSU (Power Supply Unit)
 
-La plupart des PC SFF utilisent une **alimentation externe**, souvent avec un connecteur propriétaire.
+La plupart des SFF PC utilisent une **alimentation externe**, souvent avec un connecteur propriétaire.
 
 Voici quelques repères généraux :
 
 - **45W** : CPU 15W
 - **65W** : CPU 35W
 - **90W** : CPU 65W ou CPU 35W + lecteur DVD/extension
-- **135W** : CPU 65W + GPU 45W ou CPU 100W
+- **135W** : CPU 65W + GPU 45W etc...
 
 Vous pouvez obtenir de **petits gains de performance** en utilisant un PSU surdimensionné, surtout depuis les CPU Intel **i5/i7 Comet Lake** et plus récents.
 
 ### Carte mère
 
-Comme pour le PSU, la plupart des PC SFF ont une **carte mère propriétaire**, il est parfois possible de la remplacer par un autre modèle de la même marque (ex. : une carte mère de M920Q dans un M720Q), mais dans la plupart des cas, il vaut mieux conserver le modèle de carte mère d'origine.
+Comme pour le PSU, la plupart des SFF PC ont une **carte mère propriétaire**, il est parfois possible de la remplacer par un autre modèle de la même marque (ex. : une carte mère de M920Q dans un M720Q), mais dans la plupart des cas, il vaut mieux conserver le modèle de carte mère d'origine.
 
 ### Système d'exploitation
 
-Tous les PC SFF basés sur x86 sont compatibles avec la plupart des systèmes d'exploitation (Linux, Windows, FreeBSD, même macOS x86, etc.), je recommande fortement d'utiliser **Linux** ou **FreeBSD** en raison de leur faible consommation de ressources, de leur sécurité et de leur compatibilité avec le matériel plus ancien.
+Tous les SFF PC basés sur x86 sont compatibles avec la plupart des systèmes d'exploitation (Linux, Windows, FreeBSD, même macOS x86, etc.), je recommande fortement d'utiliser **Linux** ou **FreeBSD** en raison de leur faible consommation de ressources, de leur sécurité et de leur compatibilité avec le matériel plus ancien.
 
-Voici quelques distributions Linux que je recommande pour les PC SFF:
+Voici quelques distributions Linux que je recommande pour les SFF PC:
 
 Distributions Linux standard :
 
@@ -208,9 +200,9 @@ Distributions Linux orientées multimédia :
 
 - **OSMC** : distribution légère de type media center basée sur Debian.
 
-## PC SFF Lenovo ThinkCentre
+## SFF PC Lenovo ThinkCentre
 
-Dans cette section, nous allons voir les différents modèles de PC SFF Lenovo ThinkCentre.
+Dans cette section, nous allons voir les différents modèles de SFF PC Lenovo ThinkCentre.
 
 | Modèle     | CPU                      | Chipset         | RAM SODIMM²          | PCIe      | Ports SSD/HDD         | PSREF                                                                                                               |
 | ---------- | ------------------------ | --------------- | -------------------- | --------- | --------------------- | ------------------------------------------------------------------------------------------------------------------- |

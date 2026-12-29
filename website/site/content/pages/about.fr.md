@@ -59,7 +59,7 @@ Spécifications :
 
 - {{<fontawesome icon="fa-laptop" />}} Framework Laptop 13 (2023)
 - {{<fontawesome icon="fa-microchip" />}} AMD Ryzen 7 7840U 8c16t
-- {{<fontawesome icon="fa-memory" />}} 2x32GB Corsair Fury impact PnP DDR5 5600MHz
+- {{<fontawesome icon="fa-memory" />}} 2x32GB Corsair DDR5 5600MHz
 - {{<fontawesome icon="fa-square-caret-right" />}} AMD Radeon 780M
 - {{<fontawesome icon="fa-hard-drive" />}} 2TB Samsung 990 PRO NVMe PCIe 4.0 SSD
 - {{<fontawesome icon="fa-bolt" />}} Anker Prime 100W 2023
@@ -110,7 +110,7 @@ Voici l'historique de l'évolution de mon ordinateur principal :
 | 2015  |   Lenovo Ideapad Z710    |   Intel i7 4710MQ    |    Nvidia GT 840 2GB     |             ?             | 8GB DDR3 1600MHz  | 128GB SSD  | Lenovo 90W  |  17.3" 1600x900   |
 | 2018  |      HP ZBook G3 15      |   Intel i7 6700HQ    |    Quadro M2000M 4GB     |             ?             | 32GB DDR4 2133MHz | 512GB SSD  |   HP 200W   |  17.3" 1920x1080  |
 | 2019  |        HP Omen 17        |    Intel i7 9750H    |   Nvidia RTX 2070 8GB    |             ?             | 16GB DDR4 2933MHz | 512GB NVMe |   HP 230W   | 17.3" 1080p 144hz |
-| 2021  |   Lenovo Legion 15 pro   |  AMD Ryzen 7 5800H   |   Nvidia RTX 3070 8GB    | Gigabyte B450 AORUS ELITE | 32GB DDR4 3200MHz |  1TB NVMe  | Lenovo 300W |  27" 1440p 144hz  |
+| 2021  |   Lenovo Legion 15 pro   |  AMD Ryzen 7 5800H   |   Nvidia RTX 3070 8GB    | Lenovo Proprietary | 32GB DDR4 3200MHz |  1TB NVMe  | Lenovo 300W |  27" 1440p 144hz  |
 | 2024  |    Custom    desktop     |  AMD Ryzen 7 5700X   |   Nvidia GTX 1070 8GB    | Gigabyte B450 AORUS ELITE | 32GB DDR4 3200MHz |  1TB NVMe  |    550W     |  32" 1440p 240Hz  |
 | 2024  |    Custom    desktop     |  AMD Ryzen 7 5700X   |  Nvidia RTX 3060 Ti 8GB  |   MSI B550M Mortar Wifi   | 64GB DDR4 3200MHz |  2TB NVMe  | MPG A1000G  |  32" 1440p 240Hz  |
 | 2025  |    Custom    desktop     |  AMD Ryzen 7 5700X   |   AMD RX 9060 XT 16 GB   | MSI MPG B550 Gaming plus  | 64GB DDR4 3200MHz |  2TB NVMe  | MPG A1000G  |  32" 1440p 240Hz  |
