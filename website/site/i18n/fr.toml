@@ -27,8 +27,8 @@ more = "plus" # "...more" read more links
 latest_posts = "Derniers articles"
 homepage_title_addition = "Le site de Bensuperpc : logiciels et matériel informatique."
 page_label = "Page"
-tag_label = "mot-clé"
-category_label = "catégorie"
+tag_label = "(mot-clé)"
+category_label = "(catégorie)"
 series_parts = "Série" # Série de $NUMBER_OF_PARTS parties : 10 Part Series
 
 ### © $CURRENT_YEAR $SITE_TITLE • Website content is licensed <a rel="noopener" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.

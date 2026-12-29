@@ -7,7 +7,7 @@ draft = false
 aliases = ["en/about"]
 +++
 
-My name is Bensuperpc, i am a **software engineer** and a hardware enthusiast, on this website, I will share my projects, benchmarks, and tutorials.
+My name is Bensuperpc, I am a **software engineer** and a hardware enthusiast, on this website, I will share my projects, benchmarks, and tutorials.
 
 I am **French** and **autistic**, I am passionate about technology, video games, astronomy and history.
 
@@ -39,7 +39,7 @@ Specifications:
 
 ### Main server
 
-My main server is a ThinkCentre M720q, I use it for my game servers, web servers, and build servers.
+My main server is a ThinkCentre M70q Gen 5, I use it for my game servers, web servers, and build servers.
 
 Specifications:
 
@@ -59,7 +59,7 @@ Specifications:
 
 - {{<fontawesome icon="fa-laptop" />}} Framework Laptop 13 (2023)
 - {{<fontawesome icon="fa-microchip" />}} AMD Ryzen 7 7840U 8c16t
-- {{<fontawesome icon="fa-memory" />}} 2x32GB Corsair Fury impact PnP DDR5 5600MHz
+- {{<fontawesome icon="fa-memory" />}} 2x32GB Corsair DDR5 5600MHz
 - {{<fontawesome icon="fa-square-caret-right" />}} AMD Radeon 780M
 - {{<fontawesome icon="fa-hard-drive" />}} 2TB Samsung 990 PRO NVMe PCIe 4.0 SSD
 - {{<fontawesome icon="fa-bolt" />}} Anker Prime 100W 2023
@@ -110,7 +110,7 @@ Here is the history of the evolution of my main computer:
 | 2015  |   Lenovo Ideapad Z710    |   Intel i7 4710MQ    |    Nvidia GT 840 2GB     |             ?             | 8GB DDR3 1600MHz  | 128GB SSD  | Lenovo 90W  |  17.3" 1600x900   |
 | 2018  |      HP ZBook G3 15      |   Intel i7 6700HQ    |    Quadro M2000M 4GB     |             ?             | 32GB DDR4 2133MHz | 512GB SSD  |   HP 200W   |  17.3" 1920x1080  |
 | 2019  |        HP Omen 17        |    Intel i7 9750H    |   Nvidia RTX 2070 8GB    |             ?             | 16GB DDR4 2933MHz | 512GB NVMe |   HP 230W   | 17.3" 1080p 144hz |
-| 2021  |   Lenovo Legion 15 pro   |  AMD Ryzen 7 5800H   |   Nvidia RTX 3070 8GB    | Gigabyte B450 AORUS ELITE | 32GB DDR4 3200MHz |  1TB NVMe  | Lenovo 300W |  27" 1440p 144hz  |
+| 2021  |   Lenovo Legion 5 Pro    |  AMD Ryzen 7 5800H   |   Nvidia RTX 3070 8GB    |   Lenovo Proprietary      | 32GB DDR4 3200MHz |  1TB NVMe  | Lenovo 300W |  27" 1440p 144hz  |
 | 2024  |    Custom    desktop     |  AMD Ryzen 7 5700X   |   Nvidia GTX 1070 8GB    | Gigabyte B450 AORUS ELITE | 32GB DDR4 3200MHz |  1TB NVMe  |    550W     |  32" 1440p 240Hz  |
 | 2024  |    Custom    desktop     |  AMD Ryzen 7 5700X   |  Nvidia RTX 3060 Ti 8GB  |   MSI B550M Mortar Wifi   | 64GB DDR4 3200MHz |  2TB NVMe  | MPG A1000G  |  32" 1440p 240Hz  |
 | 2025  |    Custom    desktop     |  AMD Ryzen 7 5700X   |   AMD RX 9060 XT 16 GB   | MSI MPG B550 Gaming plus  | 64GB DDR4 3200MHz |  2TB NVMe  | MPG A1000G  |  32" 1440p 240Hz  |
@@ -127,7 +127,7 @@ The history of the evolution of my main smartphone:
 | 2019  |  OnePlus 7 Pro  |   Qualcomm 855    | Adreno 640 710MHz | 12GB LPDDR4X | 256GB UFS 3.0  |   OnePlus   | AMOLED 6.67" 1440p 90Hz  |
 | 2023  |    OnePlus 8    |   Qualcomm 865    | Adreno 650 587MHz | 12GB LPDDR4X | 256GB UFS 3.0  |   OnePlus   | AMOLED 6.55" 1080p 90Hz  |
 | 2025  | Google Pixel 6  | Google Tensor G1  |   Mali-G78 MP20   |  8GB LPDDR5  | 256GB UFS 3.1  | Anker A2343 |  AMOLED 6.4" 1080p 90Hz  |
-| 2025  | Fairphone Gen 6 | Qualcomm 7s Gen 3 |    Adreno 810     | 8GB LPDDR5X  | 256GB UFS 3.1  | Anker A2343 | AMOLED 6.31" 1080p 120Hz |
+| 2025  | Fairphone Gen 6 | Qualcomm 7s Gen 3 |    Adreno 810     | 8GB LPDDR5   | 256GB UFS 3.1  | Anker A2343 | AMOLED 6.31" 1080p 120Hz |
 
 And finally the main server evolution:
 
@@ -137,7 +137,7 @@ And finally the main server evolution:
 | 2016  |     Raspberry Pi 2 Model B 1GB     |       Broadcom BCM2836       |      VideoCore IV      |        1GB         |  64GB SD  |  Raspberry  |
 | 2018  |     Raspberry Pi 3 Model B 1GB     |       Broadcom BCM2837       |      VideoCore IV      |        1GB         |  64GB SD  |  Raspberry  |
 | 2020  |     Raspberry Pi 4 Model B 8GB     |       Broadcom BCM2711       |      VideoCore VI      | 8GB LPDDR4 3200MHz |  64GB SD  |  Raspberry  |
-| 2022  |    Lenovo ThinkCentre Tiny M73     |     Intel i7 4780T 4c8t      | Intel HD Graphics 4600 | 16GB DDR3 1600MHz  | 256GB SSD | Lenovo 65W  |
+| 2022  |    Lenovo ThinkCentre Tiny M73     |     Intel i7 4785T 4c8t      | Intel HD Graphics 4600 | 16GB DDR3 1600MHz  | 256GB SSD | Lenovo 65W  |
 | 2023  |   Lenovo ThinkCentre Tiny M710q    |     Intel i7 7700T 4c8t      | Intel HD Graphics 630  | 16GB DDR4 2133MHz  | 256GB SSD | Lenovo 65W  |
 | 2024  |   Lenovo ThinkCentre Tiny M920q    |     Intel i7 9700T 8c8t      | Intel UHD Graphics 630 | 32GB DDR4 2666MHz  |  2TB SSD  | Lenovo 90W  |
 | 2025  | Lenovo ThinkCentre Tiny M70q Gen 5 |     Intel i3 13100T 4c8t     | Intel UHD Graphics 730 | 32GB DDR5 5600MHz  |  2TB SSD  | Lenovo 90W  |

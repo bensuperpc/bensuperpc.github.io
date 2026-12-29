@@ -15,6 +15,8 @@ series = "Features"
 
 ## Introduction
 
+An overview of the main Intel, AMD and ARM CPU architectures, with their main features (SIMD instructions, AES-NI, out-of-order execution).
+
 ## Intel CPU
 
 | **Release** | **Codename** | **Microarch**            | **CPU Models/Series**                     | **SIMD instructions**                       | **AES-NI**                              |
@@ -37,7 +39,7 @@ series = "Features"
 | 2006        | Conroe       | Core                     | Core 2 E6xxx, E1/E2xxx                    | <span style="color: #ADFF2F">SSSE3</span>   | <span style="color: #FF4136">No</span>  |
 | 2006        | Kentsfield   | Core                     | Core 2 Q6xxx                              | <span style="color: #ADFF2F">SSSE3</span>   | <span style="color: #FF4136">No</span>  |
 | 2007        | Penryn       | Penryn                   | Core 2 E7/E8/Q8/Q9xxx, E2/E5/E6xxx        | <span style="color: #2ECC40">SSE4.1</span>  | <span style="color: #FF4136">No</span>  |
-| 2008        | Nehalem      | Nehalem                  | Core i3/i5/i7 9xx                         | <span style="color: #00C49A">SSE4.2</span>  | <span style="color: #FF4136">No</span>  |
+| 2008        | Nehalem      | Nehalem                  | Core i5 7xx, Core i7 8xx/9xx              | <span style="color: #00C49A">SSE4.2</span>  | <span style="color: #FF4136">No</span>  |
 | 2010        | Westmere     | Westmere                 | Core i3/i5/i7 xxx, Pentium G69xx          | <span style="color: #00C49A">SSE4.2</span>  | <span style="color: #1AC7FF">Yes</span> |
 | 2011        | Sandy Bridge | Sandy Bridge             | Core i3/i5/i7 2xxx, Pentium G6xx/G8xx     | <span style="color: #00D100">AVX</span>     | <span style="color: #1AC7FF">Yes</span> |
 | 2012        | Ivy Bridge   | Ivy Bridge               | Core i3/i5/i7 3xxx, Pentium G2xxx         | <span style="color: #00D100">AVX</span>     | <span style="color: #1AC7FF">Yes</span> |
@@ -49,7 +51,7 @@ series = "Features"
 | 2019        | Ice Lake     | Ice Lake                 | Core i3/i5/i7 10xxxGx (mobile only)       | <span style="color: #1AC7FF">AVX-512</span> | <span style="color: #1AC7FF">Yes</span> |
 | 2020        | Comet Lake   | Comet Lake               | Core i3/i5/i7/i9 10xxx, Pentium G6xxx     | <span style="color: #00CED1">AVX2</span>    | <span style="color: #1AC7FF">Yes</span> |
 | 2020        | Tiger Lake   | Willow Cove              | Core i3/i5/i7 11xxxGx (mobile only)       | <span style="color: #1AC7FF">AVX-512</span> | <span style="color: #1AC7FF">Yes</span> |
-| 2021        | Rocket Lake  | Cypress Cove             | Core i3/i5/i7/i9 11xxx                    | <span style="color: #1AC7FF">AVX-512</span> | <span style="color: #1AC7FF">Yes</span> |
+| 2021        | Rocket Lake  | Cypress Cove             | Core i5/i7/i9 11xxx                       | <span style="color: #1AC7FF">AVX-512</span> | <span style="color: #1AC7FF">Yes</span> |
 | 2021        | Alder Lake   | Golden Cove / Gracemont  | Core i3/i5/i7/i9 12xxx, Pentium G7xxx     | <span style="color: #00CED1">AVX2</span>    | <span style="color: #1AC7FF">Yes</span> |
 | 2022        | Raptor Lake  | Raptor Cove / Gracemont  | Core i3/i5/i7/i9 13xxx/14xxx              | <span style="color: #00CED1">AVX2</span>    | <span style="color: #1AC7FF">Yes</span> |
 | 2023        | Meteor Lake  | Redwood Cove / Crestmont | Core Ultra 3/5/7/9 1xx                    | <span style="color: #00CED1">AVX2</span>    | <span style="color: #1AC7FF">Yes</span> |
@@ -58,7 +60,7 @@ series = "Features"
 | 2026        | Panther Lake | Cougar Cove / Darkmont   | Core Ultra 3/5/7/9 3xx                    | <span style="color: #00CED1">AVX2</span>    | <span style="color: #1AC7FF">Yes</span> |
 | 2027 ?      | Nova Lake    | Nova Lake                | Core Ultra 3/5/7/9 4xx ?                  | <span style="color: #009dff">AVX10.2</span> | <span style="color: #1AC7FF">Yes</span> |
 
-*Note: **Pentium** and **Celeron** processors up to **Comet Lake** do not support AVX, AVX2 and AVX-512.*
+*Note: **Pentium** and **Celeron** processors up to **Comet Lake** do not support AVX, AVX2 and AVX-512. Penryn **Pentium** processors lack SSE4.1. AES-NI is missing on **Core i3** processors from Westmere to Ivy Bridge, and on **Pentium** and **Celeron** processors up to Haswell.*
 
 ## AMD CPU
 
@@ -67,7 +69,7 @@ series = "Features"
 | 1996        | K5           | K5            | AMD K5                           | <span style="color: #FF4136">No</span>      | <span style="color: #FF4136">No</span>  |
 | 1997        | K6           | K6            | AMD K6, K6-II, K6-III            | <span style="color: #FF5645">MMX</span>     | <span style="color: #FF4136">No</span>  |
 | 1999        | K7           | K7            | AMD Athlon, Duron                | <span style="color: #FF6F61">SSE (2001+)</span> | <span style="color: #FF4136">No</span>  |
-| 2003        | K8           | K8            | AMD Athlon 64, Opteron           | <span style="color: #FFD700">SSE3</span>    | <span style="color: #FF4136">No</span>  |
+| 2003        | K8           | K8            | AMD Athlon 64, Opteron           | <span style="color: #FFD700">SSE3 (2005+)</span> | <span style="color: #FF4136">No</span>  |
 | 2007        | K10          | K10           | AMD Phenom, Phenom II, Athlon II | <span style="color: #ADFF2F">SSE4a</span>   | <span style="color: #FF4136">No</span>  |
 | 2011        | Bulldozer    | Bulldozer     | AMD FX x1xx, Opteron (Bulldozer) | <span style="color: #00D100">AVX</span>     | <span style="color: #1AC7FF">Yes</span> |
 | 2014        | Steamroller  | Steamroller   | AMD APUs (Steamroller)           | <span style="color: #00D100">AVX</span>     | <span style="color: #1AC7FF">Yes</span> |
@@ -102,13 +104,13 @@ series = "Features"
 | 2016        | ARMv8         | Cortex-A73            | 32-bit/64-bit    | <span style="color: #FFD700">NEON</span>            | <span style="color: #1AC7FF">Yes</span> |
 | 2016        | ARMv8         | Cortex-A32            | 32-bit           | <span style="color: #FFD700">NEON</span>            | <span style="color: #FF4136">No</span>  |
 | 2016        | ARMv8         | Cortex-A35            | 32-bit/64-bit    | <span style="color: #FFD700">NEON</span>            | <span style="color: #FF4136">No</span>  |
-| 2017        | ARMv8.2       | Cortex-A75            | 32-bit/64-bit    | <span style="color: #ADFF2F">NEON (opt. SVE)</span> | <span style="color: #1AC7FF">Yes</span> |
-| 2017        | ARMv8.2       | Cortex-A55            | 32-bit/64-bit    | <span style="color: #ADFF2F">NEON (opt. SVE)</span> | <span style="color: #FF4136">No</span>  |
-| 2018        | ARMv8.2       | Cortex-A76            | 32-bit/64-bit    | <span style="color: #ADFF2F">NEON (opt. SVE)</span> | <span style="color: #1AC7FF">Yes</span> |
-| 2019        | ARMv8.2       | Cortex-A77            | 32-bit/64-bit    | <span style="color: #ADFF2F">NEON (opt. SVE)</span> | <span style="color: #1AC7FF">Yes</span> |
-| 2019        | ARMv8.2       | Cortex-A65            | 32-bit/64-bit    | <span style="color: #ADFF2F">NEON (opt. SVE)</span> | <span style="color: #1AC7FF">Yes</span> |
-| 2020        | ARMv8.2       | Cortex-A78            | 32-bit/64-bit    | <span style="color: #ADFF2F">NEON (opt. SVE)</span> | <span style="color: #1AC7FF">Yes</span> |
-| 2020        | ARMv8.2       | Cortex-X1             | 32-bit/64-bit    | <span style="color: #ADFF2F">NEON (opt. SVE)</span> | <span style="color: #1AC7FF">Yes</span> |
+| 2017        | ARMv8.2       | Cortex-A75            | 32-bit/64-bit    | <span style="color: #FFD700">NEON</span>            | <span style="color: #1AC7FF">Yes</span> |
+| 2017        | ARMv8.2       | Cortex-A55            | 32-bit/64-bit    | <span style="color: #FFD700">NEON</span>            | <span style="color: #FF4136">No</span>  |
+| 2018        | ARMv8.2       | Cortex-A76            | 32-bit/64-bit    | <span style="color: #FFD700">NEON</span>            | <span style="color: #1AC7FF">Yes</span> |
+| 2019        | ARMv8.2       | Cortex-A77            | 32-bit/64-bit    | <span style="color: #FFD700">NEON</span>            | <span style="color: #1AC7FF">Yes</span> |
+| 2019        | ARMv8.2       | Cortex-A65            | 32-bit/64-bit    | <span style="color: #FFD700">NEON</span>            | <span style="color: #1AC7FF">Yes</span> |
+| 2020        | ARMv8.2       | Cortex-A78            | 32-bit/64-bit    | <span style="color: #FFD700">NEON</span>            | <span style="color: #1AC7FF">Yes</span> |
+| 2020        | ARMv8.2       | Cortex-X1             | 32-bit/64-bit    | <span style="color: #FFD700">NEON</span>            | <span style="color: #1AC7FF">Yes</span> |
 | 2021        | ARMv9         | Cortex-A710           | 32-bit/64-bit    | <span style="color: #1AC7FF">SVE2</span>            | <span style="color: #1AC7FF">Yes</span> |
 | 2021        | ARMv9         | Cortex-A510           | 32-bit/64-bit    | <span style="color: #1AC7FF">SVE2</span>            | <span style="color: #FF4136">No</span>  |
 | 2021        | ARMv9         | Cortex-X2             | 64-bit           | <span style="color: #1AC7FF">SVE2</span>            | <span style="color: #1AC7FF">Yes</span> |

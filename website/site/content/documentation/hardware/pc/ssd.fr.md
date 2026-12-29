@@ -22,18 +22,18 @@ Une comparaison de SSD de différentes marques et modèles.
 
 | **Modèle**           | **Sortie** | **NVMe** | **PCIe**      | **Conso.**      | **Débit L/É**    | **IOPS (L/É)** | **Capacité**    | **Type NAND** | **TBW (1 To)** | **Cache DRAM**  |
 | -------------------- | ---------- | -------- | ------------- | --------------- | ---------------- | -------------- | --------------- | ------------- | -------------- | --------------- |
-| Samsung 950 Pro      | 2015       | 1.1      | 3.0 x4        | 5,7 W / 0,03 W  | 2,5 / 1,5 Go/s   | 300K / 110K    | 256 Go - 512 Go | MLC           | 400 (512 Go)   | 0,5 Go LPDDR3   |
+| Samsung 950 Pro      | 2015       | 1.1      | 3.0 x4        | 5,7 W / 0,07 W  | 2,5 / 1,5 Go/s   | 300K / 110K    | 256 Go - 512 Go | MLC           | 400 (512 Go)   | 0,5 Go LPDDR3   |
 | Samsung 960 Evo      | 2016       | 1.2      | 3.0 x4        | 5,7 W / 0,04 W  | 3,2 / 1,9 Go/s   | 380K / 360K    | 250 Go - 1 To   | TLC           | 400 TBW        | 0,5-1 Go LPDDR3 |
-| Samsung 960 Pro      | 2016       | 1.2      | 3.0 x4        | 5,7 W / 0,04 W  | 3,5 / 2,1 Go/s   | 500K / 450K    | 512 Go - 2 To   | MLC           | 800 TBW        | 0,5-2 Go LPDDR3 |
-| Samsung 970 Evo      | 2018       | 1.3      | 3.0 x4        | 6 W / 0,05 W    | 3,5 / 2,5 Go/s   | 500K / 480K    | 250 Go - 2 To   | TLC           | 600 TBW        | 0,5-2 Go LPDDR3 |
-| Samsung 970 Evo Plus | 2019       | 1.3      | 3.0 x4        | 6 W / 0,05 W    | 3,5 / 3,3 Go/s   | 620K / 560K    | 250 Go - 2 To   | TLC           | 600 TBW        | 0,5-2 Go LPDDR3 |
-| Samsung 970 Pro      | 2018       | 1.3      | 3.0 x4        | 5,7 W / 0,05 W  | 3,5 / 2,7 Go/s   | 500K / 500K    | 512 Go - 1 To   | MLC           | 1200 TBW       | 0,5-1 Go LPDDR3 |
+| Samsung 960 Pro      | 2016       | 1.2      | 3.0 x4        | 5,8 W / 0,04 W  | 3,5 / 2,1 Go/s   | 440K / 360K    | 512 Go - 2 To   | MLC           | 800 TBW        | 0,5-2 Go LPDDR3 |
+| Samsung 970 Evo      | 2018       | 1.3      | 3.0 x4        | 6 W / 0,03 W    | 3,5 / 2,5 Go/s   | 500K / 480K    | 250 Go - 2 To   | TLC           | 600 TBW        | 0,5-2 Go LPDDR4 |
+| Samsung 970 Evo Plus | 2019       | 1.3      | 3.0 x4        | 6 W / 0,03 W    | 3,5 / 3,3 Go/s   | 620K / 560K    | 250 Go - 2 To   | TLC           | 600 TBW        | 0,5-2 Go LPDDR4 |
+| Samsung 970 Pro      | 2018       | 1.3      | 3.0 x4        | 5,7 W / 0,03 W  | 3,5 / 2,7 Go/s   | 500K / 500K    | 512 Go - 1 To   | MLC           | 1200 TBW       | 0,5-1 Go LPDDR4 |
 | Samsung 980          | 2021       | 1.4      | 3.0 x4        | 4,6 W / 0,05 W  | 3,5 / 3,0 Go/s   | 500K / 480K    | 250 Go - 1 To   | TLC           | 600 TBW        | -               |
-| Samsung 980 Pro      | 2020       | 1.3c     | 4.0 x4        | 6,2 W / 0,05 W  | 7,0 / 5,1 Go/s   | 1000K / 1000K  | 250 Go - 2 To   | TLC           | 600 TBW        | 0,5-2 Go LPDDR3 |
-| Samsung 990 Evo      | 2024       | 2.0      | 4.0 x4/5.0 x2 | 5,5 W  / 0,05 W | 5,0 / 4,2 Go/s   | 700K / 800K    | 1 To - 2 To     | TLC           | 600 TBW        | -               |
-| Samsung 990 Evo Plus | 2024       | 2.0      | 4.0 x4/5.0 x2 | 5,5 W  / 0,05 W | 7,1 / 6,3 Go/s   | 850K / 1350K   | 1 To - 4 To     | TLC           | 600 TBW        | -               |
-| Samsung 990 Pro      | 2022       | 2.0      | 4.0 x4        | 5,5 W  / 0,05 W | 7,4 / 6,9 Go/s   | 1400K / 1550K  | 1 To - 4 To     | TLC           | 600 TBW        | 1-2 Go LPDDR4   |
-| Samsung 9100 Pro     | 2025       | 2.0      | 5.0 x4        | 9 W / 0,05 W    | 14,8 / 13,4 Go/s | 2200K / 2600K  | 1 To - 8 To     | TLC           | 600 TBW        | 1-4 Go LPDDR4   |
+| Samsung 980 Pro      | 2020       | 1.3c     | 4.0 x4        | 6,2 W / 0,035 W | 7,0 / 5,1 Go/s   | 1000K / 1000K  | 250 Go - 2 To   | TLC           | 600 TBW        | 0,5-2 Go LPDDR4 |
+| Samsung 990 Evo      | 2024       | 2.0      | 4.0 x4/5.0 x2 | 5,5 W  / 0,06 W | 5,0 / 4,2 Go/s   | 700K / 800K    | 1 To - 2 To     | TLC           | 600 TBW        | -               |
+| Samsung 990 Evo Plus | 2024       | 2.0      | 4.0 x4/5.0 x2 | 5,5 W  / 0,06 W | 7,1 / 6,3 Go/s   | 850K / 1350K   | 1 To - 4 To     | TLC           | 600 TBW        | -               |
+| Samsung 990 Pro      | 2022       | 2.0      | 4.0 x4        | 5,8 W  / 0,05 W | 7,4 / 6,9 Go/s   | 1400K / 1550K  | 1 To - 4 To     | TLC           | 600 TBW        | 1-2 Go LPDDR4   |
+| Samsung 9100 Pro     | 2025       | 2.0      | 5.0 x4        | 9 W / 0,004-0,0065 W | 14,8 / 13,4 Go/s | 2200K / 2600K  | 1 To - 8 To     | TLC           | 600 TBW        | 1-8 Go LPDDR4X  |
 
 ## SSD NVMe Western Digital
 

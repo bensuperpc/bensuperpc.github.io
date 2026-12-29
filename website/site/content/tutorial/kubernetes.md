@@ -6,15 +6,13 @@ draft = false
 aliases = ["fr/tutorial/kubernetes"]
 
 [taxonomies]
-tags = ["Features","kubernetes", "Reverse proxy", "Nginx", "Traefik"]
+tags = ["Features","kubernetes", "Reverse proxy", "Traefik"]
 categories = ["Software"]
 [extra]
-keywords = "Kubernetes, Reverse proxy, Nginx, Traefik"
+keywords = "Kubernetes, Reverse proxy, Traefik"
 toc = true
 series = "Features"
 +++
-
-# Deploy Traefik as a reverse proxy with Kubernetes
 
 I recommend learning the basics of Docker/containers and Kubernetes before starting this tutorial.
 
@@ -25,10 +23,16 @@ Install the required packages for Kubernetes and Minikube on your system:
 On **Arch Linux/Manjaro**:
 
 ```bash
-sudo pacman -S minikube cri-o kompose helm kubectl kubelet kubeadm
+sudo pacman -S minikube docker cri-o kompose helm kubectl kubelet kubeadm
 ```
 
-start minikube:
+Minikube needs a driver to run the cluster, whith Docker:
+
+```bash
+sudo systemctl enable --now docker && sudo usermod -aG docker "$USER"
+```
+
+Start minikube:
 
 ```bash
 minikube start
@@ -38,12 +42,6 @@ Configure Kubernetes context to use Minikube:
 
 ```bash
 kubectl config use-context minikube && kubectl config get-contexts && kubectl get nodes
-```
-
-Enable and start kubelet service:
-
-```bash
-sudo systemctl start kubelet && sudo systemctl enable --now kubelet && sudo systemctl status kubelet
 ```
 
 ## Deploy Traefik with Helm
@@ -86,9 +84,7 @@ You should see output similar to this:
 |------------------|-----------------|---------------|---------------------------|
 ```
 
-The **NAME** (*traefik*) must match to **ingressClassName** in the Ingress controller.
-
-You can also check the ingress controller:
+The **ingressClassName** field of your Ingress resources must match the name of the Traefik IngressClass (*traefik*), you can check it with:
 
 ```bash
 kubectl get ingressclass
@@ -138,7 +134,7 @@ traefik-tutorial   traefik-66c954b954-qzdvw   1/1     Running   0              4
 
 You can now deploy a sample application to test Traefik as a reverse proxy, we will deploy the `whoami` application, which is a simple HTTP server that returns information about the request it receives.
 
-**traefik.ingress.whoami.yml** : Ingress define to route traffic to the `whoami` service.
+**traefik.ingress.whoami.yml** : Ingress defined to route traffic to the `whoami` service.
 
 ```yaml
 apiVersion: networking.k8s.io/v1
@@ -280,7 +276,7 @@ X-Real-Ip: 10.244.0.1
 
 If you access with your browser to `http://whoami.192.168.49.2.nip.io:31134/`, you should see the same result.
 
-*You may need to add the `whoami.192.168.49.2.nip.io` and `whoami.bensuperpc.org` domains to your `/etc/hosts` file or use a DNS service that resolves it to the Minikube IP address.*
+*`whoami.192.168.49.2.nip.io` resolves to `192.168.49.2` without any configuration (unless your DNS resolver blocks private addresses). To use `whoami.bensuperpc.org` in your browser, add it to your `/etc/hosts` file.*
 
 ## Scaling the application
 
@@ -333,11 +329,13 @@ kubectl scale deploy whoami --replicas=1 -n traefik-tutorial
 
 ### Horizontal Pod Autoscaler
 
-You need to install the metrics server to use HPA. You can install it with the following command:
+You need a metrics server to use HPA. With Minikube, enable the addon:
 
 ```bash
-kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+minikube addons enable metrics-server
 ```
+
+On another cluster, see the [metrics-server installation instructions](https://github.com/kubernetes-sigs/metrics-server).
 
 Now update your `whoami` deployment to use HPA to automatically scale the number of replicas.
 
@@ -353,7 +351,7 @@ metadata:
     app: whoami
 
 spec:
-  replicas: 1
+  # No replicas field here: the Horizontal Pod Autoscaler manages it
   selector:
     matchLabels:
       app: whoami
@@ -415,11 +413,11 @@ Now you can check the status of the Horizontal Pod Autoscaler:
 kubectl get hpa -n traefik-tutorial
 ```
 
-Expected result:
+Expected result (`cpu: <unknown>` is normal for the first minute, while the metrics are collected):
 
 ```bash
-NAME     REFERENCE           TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
-whoami   Deployment/whoami   cpu: <unknown>/50%   1         5         1          85s
+NAME     REFERENCE           TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+whoami   Deployment/whoami   cpu: 1%/50%   1         10        1          2m51s
 ```
 
 ## Clean up
@@ -432,10 +430,10 @@ Uninstall helm chart:
 helm uninstall traefik --namespace traefik-tutorial
 ```
 
-Delete all resources in the `traefik-tutorial` namespace and cleanup Minikube:
+Delete the `traefik-tutorial` namespace with all its resources, then delete the Minikube cluster:
 
 ```bash
-kubectl delete all --all -n traefik-tutorial && minikube delete
+kubectl delete namespace traefik-tutorial && minikube delete
 ```
 
 More info:

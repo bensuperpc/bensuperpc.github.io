@@ -82,7 +82,7 @@ Voici l’arborescence du projet :
 4 directories, 10 files
 ```
 
-Vous pouvez télécharger le projet d'exemple: {{<static_link label="tuto_coverage.7z" file="/tutorial/sources/tuto_coverage.7z" />}}
+Vous pouvez télécharger le projet d'exemple : {{<static_link label="tuto_coverage.7z" file="/tutorial/sources/tuto_coverage.7z" />}}
 
 ### Compilation avec couverture
 
@@ -94,9 +94,11 @@ cmake -S . -B build -G Ninja -DCMAKE_CXX_FLAGS="-O0 -g --coverage" -DCMAKE_EXE_L
 
 L'option `--coverage` est équivalente à `-fprofile-arcs -ftest-coverage` pour GCC/Clang, dans un projet classique, il est préférable d'utiliser des presets CMake plutôt que de spécifier les options manuellement.
 
+**Avec Clang :** ajoutez `CXX=clang++` devant la commande `cmake`, et l'option `--gcov-executable "llvm-cov gcov"` à chaque commande `gcovr`, sinon GCOVR ne parvient pas à lire les données de couverture (`llvm-cov` est fourni par le paquet `llvm`).
+
 ### Exécution des tests
 
-Une fois le projet compilé, vous pouvez exécuter les tests, cela générera des fichiers sur lesquels GCOVR s’appuie pour générer les rapports de couverture:
+Une fois le projet compilé, vous pouvez exécuter les tests, cela générera des fichiers sur lesquels GCOVR s’appuie pour générer les rapports de couverture :
 
 - `.gcno` généré à la compilation, contient les métadonnées pour la couverture
 - `.gcda` généré à l'exécution, contient les données de couverture collectées
@@ -186,8 +188,6 @@ gcovr --root "." --decisions --calls --exclude "tests/" --exclude "build/" --exc
 
 Vous pouvez intégrer la génération de couverture de code à votre pipeline CI/CD afin de générer automatiquement des rapports pour chaque commit ou demande de fusion.
 
-Voici un exemple de GitLab CI pour générer un rapport de couverture et faire échouer le pipeline si la couverture est inférieure à certains seuils :
-
 ```yaml
 variables:
   # Si quelqu'un oublie d'ajouter des tests sur une nouvelle fonctionnalité, le pipeline échouera si la couverture est inférieure à ces seuils
@@ -205,7 +205,7 @@ coverage_stage:
     # Compiler le projet avec les flags de couverture
     - cmake -S . -B build -G Ninja -DCMAKE_CXX_FLAGS="-O0 -g --coverage" -DCMAKE_EXE_LINKER_FLAGS="--coverage" && cmake --build build
     # Exécuter les tests pour générer les données de couverture
-    - ctest --verbose --repeat until-fail:1 --parallel 1 --schedule-random --test-dir build || true
+    - ctest --verbose --repeat until-fail:1 --parallel 1 --schedule-random --test-dir build || TEST_STATUS=$?
     # Créer le répertoire pour les rapports de couverture HTML
     - mkdir -p "coverage_html_$CI_COMMIT_SHORT_SHA"
     # Générer les rapports de couverture HTML
@@ -214,6 +214,7 @@ coverage_stage:
     - gcovr --root "." --exclude "tests/" --exclude "build/" --exclude "main.cpp" --decisions --calls --xml-pretty -o coverage.xml
     # Vérifier les seuils minimum de couverture
     - gcovr --root "." --exclude "tests/" --exclude "build/" --exclude "main.cpp" --decisions --calls --print-summary --fail-under-line $MIN_LINE_COVERAGE --fail-under-branch $MIN_BRANCH_COVERAGE --fail-under-function $MIN_FUNCTION_COVERAGE --fail-under-decision $MIN_DECISION_COVERAGE
+    - test "${TEST_STATUS:-0}" -eq 0
   artifacts:
     name: "$CI_PROJECT_NAME-$CI_COMMIT_SHORT_SHA"
     expire_in: 7 days

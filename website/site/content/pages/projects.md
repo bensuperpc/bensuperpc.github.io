@@ -14,26 +14,31 @@ I am French and autistic, I am passionate about technology, video games, astrono
 
 ### Top repositories and organizations
 
-[![Readme Card](https://github-readme-stats.vercel.app/api/pin/?username=dockcross&repo=dockcross&theme=radical)](https://github.com/dockcross/dockcross) [![Readme Card](https://github-readme-stats.vercel.app/api/pin/?username=bensuperpc&repo=docker-multimedia&theme=radical)](https://github.com/bensuperpc/docker-multimedia) [![Readme Card](https://github-readme-stats.vercel.app/api/pin/?username=bensuperpc&repo=astar&theme=radical)](https://github.com/bensuperpc/astar) [![Readme Card](https://github-readme-stats.vercel.app/api/pin/?username=bensuperpc&repo=infrastructure&theme=radical)](https://github.com/bensuperpc/infrastructure) [![Readme Card](https://github-readme-stats.vercel.app/api/pin/?username=bensuperpc&repo=benlib&theme=radical)](https://github.com/bensuperpc/benlib) [![Readme Card](https://github-readme-stats.vercel.app/api/pin/?username=bensuperpc&repo=RTL9210&theme=radical)](https://github.com/bensuperpc/RTL9210) [![Readme Card](https://github-readme-stats.vercel.app/api/pin/?username=bensuperpc&repo=docker-minecraft-server&theme=radical)](https://github.com/bensuperpc/docker-minecraft-server) [![Readme Card](https://github-readme-stats.vercel.app/api/pin/?username=bensuperpc&repo=crc32&theme=radical)](https://github.com/bensuperpc/crc32) [![Readme Card](https://github-readme-stats.vercel.app/api/pin/?username=bensuperpc&repo=scripts&theme=radical)](https://github.com/bensuperpc/scripts) [![Readme Card](https://github-readme-stats.vercel.app/api/pin/?username=bensuperpc&repo=GTASA_code_alternatives&theme=radical)](https://github.com/bensuperpc/GTASA_code_alternatives) [![Readme Card](https://github-readme-stats.vercel.app/api/pin/?username=bensuperpc&repo=experimentation&theme=radical)](https://github.com/bensuperpc/experimentation) [![Readme Card](https://github-readme-stats.vercel.app/api/pin/?username=bensuperpc&repo=world_of_blocks&theme=radical)](https://github.com/bensuperpc/world_of_blocks)
-
-### GitHub stats
-
-[![GitHub stats](https://github-readme-stats.vercel.app/api/top-langs/?username=bensuperpc&langs_count=9&layout=compact&hide=css&theme=radical)](https://github.com/anuraghazra/github-readme-stats) [![GitHub stats](https://github-readme-stats.vercel.app/api?username=bensuperpc&show_icons=true&count_private=true&theme=radical)](https://github.com/anuraghazra/github-readme-stats)
-
-[![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=bensuperpc&layout=compact&theme=radical)](https://github.com/anuraghazra/github-readme-stats)
+- [dockcross](https://github.com/dockcross/dockcross): Cross-compiling toolchains in Docker images
+- [docker-multimedia](https://github.com/bensuperpc/docker-multimedia): Multimedia tools (FFmpeg, ImageMagick, AV1 encoders, etc.) in a Docker container
+- [astar](https://github.com/bensuperpc/astar): Header-only 2D A* pathfinding library in C++20
+- [infrastructure](https://github.com/bensuperpc/infrastructure): Self-hosted home infrastructure for web services, games and AI
+- [BenLib](https://github.com/bensuperpc/benlib): Header-only library in C++20/C++23
+- [RTL9210](https://github.com/bensuperpc/RTL9210): Firmwares, tools and information for the RTL9210(A/B) bridge
+- [docker-minecraft-server](https://github.com/bensuperpc/docker-minecraft-server): Minecraft server in Docker (PaperMC + Velocity)
+- [crc32](https://github.com/bensuperpc/crc32): Fast C++17 and C11 CRC32 library
+- [scripts](https://github.com/bensuperpc/scripts): Useful Linux scripts (git, Docker, LUKS, Arch Linux, etc.)
+- [GTASA_alternative_code](https://github.com/bensuperpc/GTASA_alternative_code): Brute-force search for alternative GTA San Andreas cheat codes (C++17, Qt 6, CUDA 11)
+- [experimentation](https://github.com/bensuperpc/experimentation): C and C++ experiments
+- [world_of_blocks](https://github.com/bensuperpc/world_of_blocks): Minecraft-like game in C++ and Raylib
 
 ### Social networks (Hyperlinks)
 
 [![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/bensuperpc) [![GitLab](https://img.shields.io/badge/GitLab-330F63?style=for-the-badge&logo=gitlab&logoColor=white)](https://gitlab.com/Bensuperpc) [![Stack Overflow](https://img.shields.io/badge/Stack_Overflow-FE7A16?style=for-the-badge&logo=stack-overflow&logoColor=white)](https://stackoverflow.com/users/10152334/bensuperpc) [![Stack Exchange](https://img.shields.io/badge/StackExchange-%23ffffff.svg?&style=for-the-badge&logo=StackExchange&logoColor=white)](https://stackexchange.com/users/14054581/bensuperpc) [![Bluesky](https://img.shields.io/badge/Bluesky-100000?style=for-the-badge&logo=bluesky&logoColor=white)](https://bsky.app/profile/bensuperpc.bsky.social) 
 
 
-[![Twitter](https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white)](https://twitter.com/Bensuperpc) [![Youtube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/channel/UCJsQFFL7QW4LSX9eskq-9Yg) [![Reddit](https://img.shields.io/badge/Reddit-FF4500?style=for-the-badge&logo=reddit&logoColor=white)](https://www.reddit.com/user/Bensuperpc) [![Telegram](https://img.shields.io/badge/Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/bensuperpc) [![Mastodon](https://img.shields.io/badge/-MASTODON-%232B90D9?style=for-the-badge&logo=mastodon&logoColor=white)](https://mastodon.social/@bensuperpc)
+[![Twitter](https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=x&logoColor=white)](https://twitter.com/Bensuperpc) [![Youtube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/channel/UCJsQFFL7QW4LSX9eskq-9Yg) [![Reddit](https://img.shields.io/badge/Reddit-FF4500?style=for-the-badge&logo=reddit&logoColor=white)](https://www.reddit.com/user/Bensuperpc) [![Telegram](https://img.shields.io/badge/Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/bensuperpc) [![Mastodon](https://img.shields.io/badge/-MASTODON-%232B90D9?style=for-the-badge&logo=mastodon&logoColor=white)](https://mastodon.social/@bensuperpc)
 
 [![Twitch](https://img.shields.io/badge/Twitch-9146FF?style=for-the-badge&logo=twitch&logoColor=white)](https://www.twitch.tv/bensuperpc) [![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/bensuperpc) [![Quora](https://img.shields.io/badge/Quora-%23B92B27.svg?&style=for-the-badge&logo=Quora&logoColor=white)](https://fr.quora.com/profile/Bensuperpc) [![TikTok](https://img.shields.io/badge/Bensuperpc-%23000000.svg?style=for-the-badge&logo=TikTok&logoColor=white)](https://www.tiktok.com/@bensuperpc) [![Facebook](https://img.shields.io/badge/Facebook-%231877F2.svg?style=for-the-badge&logo=Facebook&logoColor=white)](https://www.facebook.com/Bensuperpc) 
 
 ### Main OS
 
-![Archlinux](https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white) ![Manjaro](https://img.shields.io/badge/manjaro-35BF5C?style=for-the-badge&logo=manjaro&logoColor=white)  ![Windows 10](https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)
+![NixOS](https://img.shields.io/badge/NixOS-5277C3?style=for-the-badge&logo=nixos&logoColor=white) ![Archlinux](https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white) ![Manjaro](https://img.shields.io/badge/manjaro-35BF5C?style=for-the-badge&logo=manjaro&logoColor=white)  ![Windows](https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)
 
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black) ![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white) ![Debian](https://img.shields.io/badge/Debian-A81D33?style=for-the-badge&logo=debian&logoColor=white)
 
@@ -51,8 +56,8 @@ I am French and autistic, I am passionate about technology, video games, astrono
 
 ### My working station
 
-#### Lenovo Legion 5 Pro
-![AMD](https://img.shields.io/badge/AMD-Ryzen_7_5800H-ED1C24?style=for-the-badge&logo=amd&logoColor=white) ![Nvidia](https://img.shields.io/badge/NVIDIA-RTX3070-76B900?style=for-the-badge&logo=nvidia&logoColor=white) ![AMD](https://img.shields.io/badge/AMD-Radeon_VEGA_8-ED1C24?style=for-the-badge&logo=amd&logoColor=white)
+#### Custom desktop
+![AMD](https://img.shields.io/badge/AMD-Ryzen_7_5700X-ED1C24?style=for-the-badge&logo=amd&logoColor=white) ![AMD](https://img.shields.io/badge/AMD-Radeon_RX_9060_XT-ED1C24?style=for-the-badge&logo=amd&logoColor=white)
 
 ### Other devices
 
@@ -68,6 +73,3 @@ I am French and autistic, I am passionate about technology, video games, astrono
 -   https://dev.to/envoy_/150-badges-for-github-pnk
 -   https://github.com/Naereen/badges
 -   https://shields.io/
-
-
-## My projects

@@ -93,6 +93,8 @@ cmake -S . -B build -G Ninja -DCMAKE_CXX_FLAGS="-O0 -g --coverage" -DCMAKE_EXE_L
 
 The `--coverage` option is equivalent to `-fprofile-arcs -ftest-coverage` for GCC/Clang, in a classic project, it is preferable to use CMake presets rather than specifying the options manually.
 
+**With Clang:** add `CXX=clang++` before the `cmake` command, and `--gcov-executable "llvm-cov gcov"` to every `gcovr` command, otherwise GCOVR cannot read the coverage data (`llvm-cov` comes with the `llvm` package).
+
 ### Running Tests
 
 Once the project is compiled, you can run the tests, this will generate files on which GCOVR relies to generate coverage reports:
@@ -185,8 +187,6 @@ gcovr --root "." --decisions --calls --exclude "tests/" --exclude "build/" --exc
 
 You can integrate code coverage generation into your CI/CD pipeline to automatically generate reports on each commit or merge request.
 
-Here is an example of a GitLab CI to generate a coverage report and fail the pipeline if the coverage is below a certain threshold:
-
 ```yaml
 variables:
   # If someone forgets to add tests on new feature, the pipeline will fail if coverage is below these thresholds
@@ -204,7 +204,7 @@ coverage_stage:
     # Compile the project with coverage flags
     - cmake -S . -B build -G Ninja -DCMAKE_CXX_FLAGS="-O0 -g --coverage" -DCMAKE_EXE_LINKER_FLAGS="--coverage" && cmake --build build
     # Run tests to generate coverage data
-    - ctest --verbose --repeat until-fail:1 --parallel 1 --schedule-random --test-dir build || true
+    - ctest --verbose --repeat until-fail:1 --parallel 1 --schedule-random --test-dir build || TEST_STATUS=$?
     # Create directory for HTML coverage reports
     - mkdir -p "coverage_html_$CI_COMMIT_SHORT_SHA"
     # Generate HTML coverage reports
@@ -213,6 +213,7 @@ coverage_stage:
     - gcovr --root "." --exclude "tests/" --exclude "build/" --exclude "main.cpp" --decisions --calls --xml-pretty -o coverage.xml
     # Check minimum coverage thresholds
     - gcovr --root "." --exclude "tests/" --exclude "build/" --exclude "main.cpp" --decisions --calls --print-summary --fail-under-line $MIN_LINE_COVERAGE --fail-under-branch $MIN_BRANCH_COVERAGE --fail-under-function $MIN_FUNCTION_COVERAGE --fail-under-decision $MIN_DECISION_COVERAGE
+    - test "${TEST_STATUS:-0}" -eq 0
   artifacts:
     name: "$CI_PROJECT_NAME-$CI_COMMIT_SHORT_SHA"
     expire_in: 7 days
