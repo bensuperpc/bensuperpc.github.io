@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>Bensuperpc - bus</title>
+    <subtitle>Bensuperpc website, talk about software and hardware stuff.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://www.bensuperpc.org/tags/bus/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://www.bensuperpc.org"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2025-02-01T00:00:00+00:00</updated>
+    <id>https://www.bensuperpc.org/tags/bus/atom.xml</id>
+    <entry xml:lang="en">
+        <title>CAN bus under Linux (WIP)</title>
+        <published>2025-02-01T00:00:00+00:00</published>
+        <updated>2025-02-01T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Bensuperpc</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://www.bensuperpc.org/tutorial/canbus/"/>
+        <id>https://www.bensuperpc.org/tutorial/canbus/</id>
+        
+        <content type="html" xml:base="https://www.bensuperpc.org/tutorial/canbus/">&lt;p&gt;This page provides a brief overview of the CAN bus protocol and how to use it under Linux.&lt;/p&gt;
+&lt;h2 id=&quot;install-tools-for-can-bus-and-setup&quot;&gt;Install tools for CAN bus and setup&lt;/h2&gt;
+&lt;p&gt;On debian/ubuntu based systems:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;sudo&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; apt install can-utils&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;On arch based systems (AUR package):&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;yay&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; -S&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; can-utils&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;From source: &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/linux-can/can-utils&quot;&gt;can-utils&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&quot;setup-virtual-interfaces&quot;&gt;Setup virtual interfaces&lt;/h3&gt;
+&lt;p&gt;Create a virtual CAN interface:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;sudo&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; ip link add dev vcan0 type vcan&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Enable standard CAN interface:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;sudo&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; ip link set up vcan0&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Or enable it as a CAN FD interface (the MTU can only be changed while the interface is down):&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;sudo&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; ip link set down vcan0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;sudo&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; ip link set vcan0 mtu&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; 72&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;sudo&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; ip link set up vcan0&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;setup-hardware-interfaces&quot;&gt;Setup hardware interfaces&lt;/h3&gt;
+&lt;p&gt;The bitrate must be configured before the interface is enabled.&lt;/p&gt;
+&lt;p&gt;Set standard CAN interface:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;sudo&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; ip link set can0 type can bitrate&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; 125000&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Or set CAN FD interface:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;sudo&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; ip link set can0 type can bitrate&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; 125000&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; dbitrate&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; 5000000&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; fd on&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then enable the hardware CAN interface:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;sudo&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; ip link set up can0&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;receiving-data&quot;&gt;Receiving data&lt;/h2&gt;
+&lt;p&gt;To read received data from a CAN interface:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;candump&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; -cexdtA&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; any&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;sending-data&quot;&gt;Sending data&lt;/h2&gt;
+&lt;p&gt;To send data to a CAN interface (replace &lt;code&gt;can0&lt;/code&gt; with &lt;code&gt;vcan0&lt;/code&gt; for the virtual interface):&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;cansend&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; can0 217#1234567890ABCDEF&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;For CAN FD frames:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;cansend&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; can0 112##01234567890ABCDEF&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Or with extended data:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;cansend&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; can0 112##01234567890ABCDEF1234567890ABCDEF&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;For CAN FD and BRS (Baud Rate Switch):&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;cansend&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; can0 112##11234567890ABCDEF&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;You should see the sent frame in the &lt;code&gt;candump&lt;/code&gt; output:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;2026-01-31&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; 14:51:04.623452&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;  can0&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;  TX - -&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt;  217&lt;/span&gt;&lt;span&gt;   [8]  12 34 56 78 90 AB CD EF&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;2026-01-31&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; 14:51:12.489300&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;  can0&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;  TX - -&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt;  112&lt;/span&gt;&lt;span&gt;  [08]  12 34 56 78 90 AB CD EF&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;2026-01-31&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; 14:51:19.698954&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;  can0&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;  TX - -&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt;  112&lt;/span&gt;&lt;span&gt;  [16]  12 34 56 78 90 AB CD EF 12 34 56 78 90 AB CD EF&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;2026-01-31&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; 14:51:29.358900&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;  can0&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;  TX B -&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt;  112&lt;/span&gt;&lt;span&gt;  [08]  12 34 56 78 90 AB CD EF&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;remove-interfaces&quot;&gt;Remove interfaces&lt;/h2&gt;
+&lt;p&gt;To disable the hardware CAN interface:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;sudo&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; ip link set down can0&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To delete the virtual CAN interface:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;sudo&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; ip link delete vcan0&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;sources&quot;&gt;Sources&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://en.wikipedia.org/wiki/CAN_bus&quot;&gt;CAN bus&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/linux-can/can-utils&quot;&gt;can-utils&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://en.wikipedia.org/wiki/SocketCAN&quot;&gt;SocketCAN&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://en.wikipedia.org/wiki/CAN_FD&quot;&gt;CAN FD&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.kernel.org/doc/html/latest/networking/can.html&quot;&gt;SocketCAN on Linux&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+        
+    </entry>
+</feed>
