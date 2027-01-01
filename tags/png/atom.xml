@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>Bensuperpc - png</title>
+    <subtitle>Bensuperpc website, talk about software and hardware stuff.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://bensuperpc.github.io/tags/png/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://bensuperpc.github.io"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2025-02-16T00:00:00+00:00</updated>
+    <id>https://bensuperpc.github.io/tags/png/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Benchmarking Webp format (WIP)</title>
+        <published>2025-02-16T00:00:00+00:00</published>
+        <updated>2025-02-16T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Bensuperpc</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://bensuperpc.github.io/benchmark/webp/"/>
+        <id>https://bensuperpc.github.io/benchmark/webp/</id>
+        
+        <content type="html" xml:base="https://bensuperpc.github.io/benchmark/webp/">&lt;h2 id=&quot;introduction&quot;&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;Webp is an image format created by Google in the early 2010s, in this article, we will benchmark it against other lossless formats like avif, png, jpegxl.&lt;/p&gt;
+&lt;p&gt;The benchmark is done using the &lt;strong&gt;PNG&lt;/strong&gt; format as input, and the output formats are &lt;strong&gt;Webp&lt;/strong&gt;, &lt;strong&gt;Avif&lt;/strong&gt;, and &lt;strong&gt;JpegXL&lt;/strong&gt;.&lt;/p&gt;
+&lt;h2 id=&quot;setup&quot;&gt;Setup&lt;/h2&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;text-align: center&quot;&gt;Specification&lt;/th&gt;&lt;th style=&quot;text-align: center&quot;&gt;Value&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;CPU&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;AMD Ryzen 7 5700X 8c16t (3.4 GHz / 4.6 GHz)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;GPU&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;NVIDIA GeForce RTX 3060 Ti 8GB GDDR6&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;RAM&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;64GB DDR4 3200MHz&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;OS&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;Manjaro&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;Compiler&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;GCC 15.2.1&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;cwebp&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://archlinux.org/packages/extra/x86_64/libwebp/&quot;&gt;1.6.0&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;avifenc&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://archlinux.org/packages/extra/x86_64/libavif/&quot;&gt;1.3.0&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;cjxl&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://archlinux.org/packages/extra/x86_64/libjxl/&quot;&gt;0.11.1&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;ffmpeg&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://archlinux.org/packages/extra/x86_64/ffmpeg/&quot;&gt;8.0.1&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;Docker Image&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/bensuperpc/docker-multimedia&quot;&gt;docker.io/bensuperpc/multimedia:1.0.0-archlinux-base-20260101&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h2 id=&quot;lossless-compression&quot;&gt;Lossless compression&lt;/h2&gt;
+&lt;p&gt;The dataset for the &lt;strong&gt;lossless&lt;/strong&gt; benchmark is:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.kaggle.com/datasets/awsaf49/scd-768x768-png-image-dataset&quot;&gt;SCD dataset&lt;/a&gt; (7597 PNG images (768x768), 4.2 GB)&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.kaggle.com/datasets/theoviel/rsna-breast-cancer-1024-pngs&quot;&gt;RSNA Breast Cancer dataset&lt;/a&gt; (54706 PNG images (1024x1024), 13.62 GB)&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.kaggle.com/datasets/swaroopkml/cifar10-pngs-in-folders&quot;&gt;CIFAR-10 dataset&lt;/a&gt; (60000 PNG images (32x32), 135 MB)&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.kaggle.com/datasets/andhikawb/fashion-mnist-png&quot;&gt;Fashion MNIST dataset&lt;/a&gt; (70000 PNG images (28x28), 36 MB)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The PNG to Webp lossless compression command is:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;cwebp&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; -quiet -metadata&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; all&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; -lossless -exact -z&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt; &amp;lt;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;Compressio&lt;/span&gt;&lt;span&gt;n&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;&amp;gt; &amp;lt;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;Inpu&lt;/span&gt;&lt;span&gt;t&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; -o&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt; &amp;lt;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;Outpu&lt;/span&gt;&lt;span&gt;t&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The options are:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;-quiet&lt;/code&gt;: Quiet mode.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;-metadata all&lt;/code&gt;: Copy all metadata.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;-lossless&lt;/code&gt;: Lossless compression.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;-exact&lt;/code&gt;: Use exact mode, keep invisible pixels.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;-z &amp;lt;Compression&amp;gt;&lt;/code&gt;: Compression level, from 0 to 9, 9 best compression.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;-mt&lt;/code&gt;: Use multi-threading (we don&#39;t use it for the benchmark, gnu parallel is used).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;&amp;lt;Input&amp;gt;&lt;/code&gt;: Input PNG file.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;&amp;lt;Output&amp;gt;&lt;/code&gt;: Output Webp file.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;For PNG to Avif lossless compression:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;avifenc&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; --jobs 1 --lossless --speed&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt; &amp;lt;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;Spee&lt;/span&gt;&lt;span&gt;d&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; --codec&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt; &amp;lt;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;code&lt;/span&gt;&lt;span&gt;c&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;&amp;gt; &amp;lt;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;Inpu&lt;/span&gt;&lt;span&gt;t&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; --output&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt; &amp;lt;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;Outpu&lt;/span&gt;&lt;span&gt;t&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The options are:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;--lossless&lt;/code&gt;: Lossless compression.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--speed &amp;lt;Speed&amp;gt;&lt;/code&gt;: Encoder speed, from 0 to 10, 0 is the slowest (best compression), 10 the fastest.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--jobs 1&lt;/code&gt;: Number of jobs.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--codec&lt;/code&gt;: Use the &lt;em&gt;aom&lt;/em&gt; codec, only codec available for lossless compression (11-2024).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;&amp;lt;Input&amp;gt;&lt;/code&gt;: Input PNG file.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;&amp;lt;Output&amp;gt;&lt;/code&gt;: Output Avif file.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;For PNG to JPGXL lossless compression:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;cjxl&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; --num_threads 1 --quiet --effort&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt; &amp;lt;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;Compressio&lt;/span&gt;&lt;span&gt;n&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; --distance 0.0 --brotli_effort 11&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt; &amp;lt;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;Inpu&lt;/span&gt;&lt;span&gt;t&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;&amp;gt; &amp;lt;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;Outpu&lt;/span&gt;&lt;span&gt;t&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The options are:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;--quiet&lt;/code&gt;: Quiet mode.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--num_threads 1&lt;/code&gt;: Number of threads.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--effort &amp;lt;Compression&amp;gt;&lt;/code&gt;: Compression level, from 1 to 10, 10 best compression (slowest).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--distance 0.0&lt;/code&gt;: The quality, 0.0 is &quot;mathematically lossless&quot;.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--brotli_effort 11&lt;/code&gt;: Brotli compression level, 11 best compression.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;&amp;lt;Input&amp;gt;&lt;/code&gt;: Input PNG file.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;&amp;lt;Output&amp;gt;&lt;/code&gt;: Output JPGXL file.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;For the final command, we use GNU Parallel to speed up the process (for Webp):&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-8&quot;&gt;time&lt;/span&gt;&lt;span&gt; find &lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;.&lt;/span&gt;&lt;span&gt; -iname &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;*.png&lt;/span&gt;&lt;span&gt;&amp;quot; -type f -print0 &lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; parallel&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; --jobs 16 --null&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; cwebp&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; -quiet -metadata&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; all&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; -lossless -exact -z 9&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {}&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; -o&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {.}.webp&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The command to get the size of the output files is:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;find&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; .&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; -type&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; f&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; -iname&lt;/span&gt;&lt;span&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;*.webp&lt;/span&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; -printf&lt;/span&gt;&lt;span&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;%s\n&lt;/span&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt; |&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; awk&lt;/span&gt;&lt;span&gt; &amp;#39;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;{sum+=$1} END {printf &amp;quot;%.2f MiB\n&amp;quot;, sum/1024/1024}&lt;/span&gt;&lt;span&gt;&amp;#39;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;results&quot;&gt;Results&lt;/h2&gt;
+&lt;p&gt;For CIFAR-10:&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;text-align: center&quot;&gt;Format&lt;/th&gt;&lt;th style=&quot;text-align: center&quot;&gt;Compression&lt;/th&gt;&lt;th style=&quot;text-align: center&quot;&gt;Size (MiB)&lt;/th&gt;&lt;th style=&quot;text-align: center&quot;&gt;Ratio (%)&lt;/th&gt;&lt;th style=&quot;text-align: center&quot;&gt;Time (s)&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;png&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;-&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;100.0&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;-&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;webp&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;0&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;298&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;webp&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;1&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;299&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;webp&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;2&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;300&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;webp&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;3&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;302&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;webp&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;4&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;295&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;webp&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;5&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;291&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;webp&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;6&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;295&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;webp&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;7&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;293&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;webp&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;8&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;293&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;webp&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;9&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;103.29&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;286&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;jpegxl&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;1&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;jpegxl&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;2&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;jpegxl&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;3&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;jpegxl&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;4&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;jpegxl&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;5&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;jpegxl&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;6&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;jpegxl&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;7&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;jpegxl&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;8&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;jpegxl&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;9&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center&quot;&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h2 id=&quot;cleanup&quot;&gt;Cleanup&lt;/h2&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;find&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; .&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; -type&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; f&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; -name&lt;/span&gt;&lt;span&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;*.webp&lt;/span&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-1&quot;&gt; -delete&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;sources&quot;&gt;Sources&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://developers.google.com/speed/webp/docs/cwebp&quot;&gt;cWebp&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://aomediacodec.github.io/av1-avif/&quot;&gt;Avif&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://jpegxl.info/&quot;&gt;JpegXL&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+        
+    </entry>
+</feed>
